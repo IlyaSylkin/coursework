@@ -1,0 +1,8 @@
+.git
+.venv
+.env*
+**/__pycache__
+docs
+chat_history
+tests
+tools
