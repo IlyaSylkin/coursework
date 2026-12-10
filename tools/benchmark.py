@@ -1,0 +1,98 @@
+"""Сравнение трёх планов на отдельной учебной базе. Удаление индексов откатывается."""
+import argparse
+import os
+from datetime import timedelta
+from pathlib import Path
+
+import psycopg
+from psycopg import sql
+
+
+CASES = (
+    ("Заказы одного покупателя", "orders_user_idx", """
+        SELECT id, status, created_at FROM orders WHERE user_id = %s ORDER BY id DESC LIMIT 20
+    """),
+    ("Списания за выбранные сутки", "payments_captured_date_idx", """
+        SELECT loc.event_id, count(*), sum(i.price - i.discount)
+        FROM payments p JOIN order_items i ON i.order_id = p.order_id
+        JOIN v_order_item_locations loc ON loc.order_item_id = i.id
+        WHERE p.status = 'captured' AND p.captured_at >= %s AND p.captured_at < %s
+        GROUP BY loc.event_id ORDER BY loc.event_id
+    """),
+    ("Старые возвраты в обработке", "refunds_pending_age_idx", """
+        SELECT id, payment_id, requested_at, amount FROM refunds WHERE status = 'pending' AND requested_at <= %s
+        ORDER BY requested_at, id LIMIT 30
+    """),
+)
+
+
+def measure(conn, query, values, runs):
+    explain = "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + query
+    conn.execute(explain, values).fetchone()  # прогрев
+    plans = [conn.execute(explain, values).fetchone()[0][0] for _ in range(runs)]
+    return sorted(plans, key=lambda plan: plan["Execution Time"])[runs // 2]
+
+
+def nodes(plan):
+    if plan.get("Relation Name") in {"orders", "payments", "refunds"} or plan.get("Index Name") in {
+        index for _, index, _ in CASES
+    }:
+        yield plan["Node Type"] + (f" ({plan['Index Name']})" if plan.get("Index Name") else "")
+    for child in plan.get("Plans", []):
+        yield from nodes(child)
+
+
+def render(execution):
+    plan = execution["Plan"]
+    paths = " + ".join(dict.fromkeys(nodes(plan)))
+    hits = plan.get("Shared Hit Blocks", 0)
+    reads = plan.get("Shared Read Blocks", 0)
+    return f"{execution['Execution Time']:.3f} мс · {hits} hit / {reads} read · {paths}"
+
+
+def run(conn, runs):
+    marker, size = conn.execute("""
+        SELECT EXISTS (SELECT FROM users WHERE email = 'fixture-organizer@example.test'),
+               (SELECT count(*) FROM orders) + (SELECT count(*) FROM order_items)
+                 + (SELECT count(*) FROM event_seats) + (SELECT count(*) FROM payments)
+    """).fetchone()
+    if not marker or size < 100_000:
+        raise SystemExit("Нужна отдельная база с большим набором seed_scenarios.sql")
+    buyer = conn.execute("SELECT user_id FROM orders GROUP BY user_id ORDER BY abs(count(*) - 10), user_id LIMIT 1").fetchone()[0]
+    day = conn.execute("SELECT date_trunc('day', max(captured_at)) FROM payments WHERE status = 'captured'").fetchone()[0]
+    cutoff = conn.execute("SELECT statement_timestamp() - interval '24 hours'").fetchone()[0]
+    version = conn.execute("SHOW server_version").fetchone()[0]
+    formatted_size = f"{size:,}".replace(",", " ")
+    counts = conn.execute("SELECT count(*) FROM orders").fetchone()[0]
+    formatted_count = f"{counts:,}".replace(",", " ")
+    lines = ["# Замеры PostgreSQL", "", f"PostgreSQL {version}. {formatted_size} строк в местах, заказах, позициях и платежах. "
+             f"Заказов {formatted_count}. По {runs} измерений после прогрева каждого варианта.", "",
+             "| Запрос и индекс | Без выбранного индекса | С индексом |", "| --- | --- | --- |"]
+    for (name, index, query), values in zip(CASES, [(buyer,), (day, day + timedelta(days=1)), (cutoff,)], strict=True):
+        with conn.transaction():
+            indexed = measure(conn, query, values, runs)
+        with conn.transaction(force_rollback=True):
+            conn.execute(sql.SQL("DROP INDEX {} ").format(sql.Identifier(index)))
+            baseline = measure(conn, query, values, runs)
+        lines.append(f"| {name} · `{index}` | {render(baseline)} | {render(indexed)} |")
+    lines.extend(["", "В первом запросе индекс ограничивает чтение заказами одного пользователя. PostgreSQL собирает адреса через Bitmap Index Scan и читает нужные страницы таблицы. Во втором случае индекс с условием `captured` отбирает списания нужных суток, поэтому соединения обрабатывают меньше строк. В третьем частичный индекс упорядочивает только открытые возвраты и позволяет остановиться по `LIMIT`.",
+                  "", "Эти индексы занимают место и обслуживаются при изменении заказов, списаний и возвратов. Для последних двух индексов расходы затрагивают только строки, попадающие в их условие.", "", "Буферы приведены для корня плана, без повторного суммирования дочерних узлов. "
+                  "Каждый индекс отключался отдельно с откатом транзакции. Время зависит от кеша и машины.", ""])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=int, default=5, choices=range(3, 10, 2))
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    with psycopg.connect(os.environ["COURSEWORK_BENCHMARK_DSN"], autocommit=True) as conn:
+        report = run(conn, args.runs)
+    if args.output:
+        args.output.write_text(report)
+    else:
+        print(report)
+
+
+if __name__ == "__main__":
+    main()

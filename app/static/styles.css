@@ -1,0 +1,32 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172d35; background: #f2f5ee; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main { max-width: 62rem; margin: auto; padding: 2rem 1rem 5rem; }
+header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .75rem; border-bottom: 1px solid #b7c8c0; }
+header h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(2.4rem, 7vw, 4rem); margin: .2em 0; }
+nav, .inline, .seat-row { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+nav button { background: transparent; color: #174e42; }
+nav button[aria-current] { background: #174e42; color: white; }
+.panel h2 { font-family: Georgia, serif; font-weight: 500; font-size: 2rem; }
+button, input, select { font: inherit; border: 1px solid #9aada2; border-radius: .4rem; padding: .6rem .8rem; }
+button { color: white; border-color: #174e42; background: #174e42; cursor: pointer; }
+button:disabled { background: #e4e9e4; border-color: #aab9af; color: #52635a; cursor: default; }
+input, select { display: block; width: 100%; margin-top: .2rem; background: white; color: #172d35; }
+label { font-size: .9rem; }
+.events { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin: 1rem 0; }
+.events article, #seat-picker, #receipt:not(:empty), #organizer form, #account form { background: #fff; padding: 1rem; border: 1px solid #cfdad1; border-radius: .7rem; margin: .7rem 0; }
+.events h3 { margin-top: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin-bottom: .7rem; }
+.seat-row { margin-bottom: .55rem; align-items: center; }
+.seat-row span { min-width: 4.5rem; }
+.seat-row button { min-width: 2.7rem; background: white; color: #174e42; }
+.seat-row button:disabled { background: #e4e9e4; color: #52635a; }
+.seat-row button[aria-pressed="true"] { background: #174e42; color: white; }
+#status { color: #8a3525; min-height: 1.4em; }
+#receipt { margin: 1rem 0; }
+pre { white-space: pre-wrap; }
+
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; background: white; font-size: .88rem; }
+td, th { text-align: left; padding: .6rem; border-bottom: 1px solid #cfdad1; white-space: nowrap; }
+#order-history button { margin: 0 .4rem .4rem 0; }
