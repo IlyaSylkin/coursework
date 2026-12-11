@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1705" height="1109" viewBox="0 0 1705 1109">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="600" y="62" width="1080" height="972" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="10,6"/>
+<text x="852.5" y="36.0" font-family="DejaVu Sans" font-size="19" text-anchor="middle" fill="#000" font-weight="normal">ДПД-1. Фрагмент F1, F2</text>
+<rect x="30" y="147.0" width="220" height="306.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="296.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E2</text>
+<text x="140.0" y="313.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Организатор</text>
+<line x1="230.0" y1="453.0" x2="250.0" y2="433.0" stroke="#000" stroke-width="2"/>
+<line x1="250.0" y1="178.0" x2="670.0" y2="178.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,178.0 669.0,182.5 669.0,173.5" fill="#3a3a3a"/>
+<text x="465.0" y="173.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P01 CSV рассадки или запрос копирования шаблона</text>
+<line x1="680.0" y1="215.0" x2="260.0" y2="215.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,215.0 261.0,210.5 261.0,219.5" fill="#3a3a3a"/>
+<text x="465.0" y="210.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P02 Протокол загрузки мест</text>
+<line x1="250.0" y1="252.0" x2="670.0" y2="252.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,252.0 669.0,256.5 669.0,247.5" fill="#3a3a3a"/>
+<text x="465.0" y="247.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P03 Запрос работы с черновиком</text>
+<line x1="680.0" y1="289.0" x2="260.0" y2="289.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,289.0 261.0,284.5 261.0,293.5" fill="#3a3a3a"/>
+<text x="465.0" y="284.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P04 Карточка, состояние или отказ</text>
+<line x1="250.0" y1="326.0" x2="670.0" y2="326.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,326.0 669.0,330.5 669.0,321.5" fill="#3a3a3a"/>
+<text x="465.0" y="321.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P05 Распоряжение об отмене</text>
+<line x1="250.0" y1="363.0" x2="670.0" y2="363.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,363.0 669.0,367.5 669.0,358.5" fill="#3a3a3a"/>
+<text x="465.0" y="358.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P23 Данные входа в кабинет</text>
+<line x1="680.0" y1="400.0" x2="260.0" y2="400.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,400.0 261.0,395.5 261.0,404.5" fill="#3a3a3a"/>
+<text x="465.0" y="395.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P24 Токен доступа или отказ</text>
+<line x1="250.0" y1="437.0" x2="670.0" y2="437.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,437.0 669.0,441.5 669.0,432.5" fill="#3a3a3a"/>
+<text x="465.0" y="432.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P28 Запрос публикации</text>
+<rect x="30" y="475.0" width="220" height="84.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="513.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
+<text x="140.0" y="530.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
+<line x1="230.0" y1="559.0" x2="250.0" y2="539.0" stroke="#000" stroke-width="2"/>
+<line x1="250.0" y1="506.0" x2="670.0" y2="506.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,506.0 669.0,510.5 669.0,501.5" fill="#3a3a3a"/>
+<text x="465.0" y="501.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P21 Данные регистрации или входа</text>
+<line x1="680.0" y1="543.0" x2="260.0" y2="543.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,543.0 261.0,538.5 261.0,547.5" fill="#3a3a3a"/>
+<text x="465.0" y="538.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P22 Токен доступа или отказ</text>
+<rect x="1410" y="110.0" width="240" height="380.0" fill="#f4f4f4"/>
+<path d="M 1650 110.0 H 1410 V 490.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="110.0" x2="1452.0" y2="490.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="110.0" x2="1417.0" y2="490.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="305.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D1</text>
+<text x="1551.0" y="289.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Участники,</text>
+<text x="1551.0" y="305.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">площадки и</text>
+<text x="1551.0" y="321.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">мероприятия</text>
+<line x1="960.0" y1="141.0" x2="1400.0" y2="141.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,141.0 1399.0,145.5 1399.0,136.5" fill="#1f5fbf"/>
+<text x="1185.0" y="136.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q01 Запись зон и мест черновика</text>
+<line x1="1410.0" y1="178.0" x2="970.0" y2="178.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,178.0 971.0,173.5 971.0,182.5" fill="#2e8b3d"/>
+<text x="1185.0" y="173.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A01 Число записанных мест и ошибки</text>
+<line x1="960.0" y1="215.0" x2="1400.0" y2="215.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,215.0 1399.0,219.5 1399.0,210.5" fill="#1f5fbf"/>
+<text x="1185.0" y="210.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q16 Чтение или запись черновика и цен</text>
+<line x1="1410.0" y1="252.0" x2="970.0" y2="252.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,252.0 971.0,247.5 971.0,256.5" fill="#2e8b3d"/>
+<text x="1185.0" y="247.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A16 Карточка или подтверждение удаления</text>
+<line x1="960.0" y1="289.0" x2="1400.0" y2="289.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,289.0 1399.0,293.5 1399.0,284.5" fill="#1f5fbf"/>
+<text x="1185.0" y="284.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q17 Проверка или запись учётной записи</text>
+<line x1="1410.0" y1="326.0" x2="970.0" y2="326.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,326.0 971.0,321.5 971.0,330.5" fill="#2e8b3d"/>
+<text x="1185.0" y="321.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A17 Пользователь или отказ</text>
+<line x1="960.0" y1="363.0" x2="1400.0" y2="363.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,363.0 1399.0,367.5 1399.0,358.5" fill="#1f5fbf"/>
+<text x="1185.0" y="358.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q22 Отметка о публикации мероприятия</text>
+<line x1="1410.0" y1="400.0" x2="970.0" y2="400.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,400.0 971.0,395.5 971.0,404.5" fill="#2e8b3d"/>
+<text x="1185.0" y="395.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A22 Квитанция публикации</text>
+<line x1="960.0" y1="437.0" x2="1400.0" y2="437.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,437.0 1399.0,441.5 1399.0,432.5" fill="#1f5fbf"/>
+<text x="1185.0" y="432.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q23 Отметка об отмене мероприятия</text>
+<line x1="1410.0" y1="474.0" x2="970.0" y2="474.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,474.0 971.0,469.5 971.0,478.5" fill="#2e8b3d"/>
+<text x="1185.0" y="469.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A23 Квитанция отмены мероприятия</text>
+<rect x="1410" y="512.0" width="240" height="84.0" fill="#f4f4f4"/>
+<path d="M 1650 512.0 H 1410 V 596.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="512.0" x2="1452.0" y2="596.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="512.0" x2="1417.0" y2="596.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="559.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D3</text>
+<text x="1551.0" y="543.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Платежи,</text>
+<text x="1551.0" y="559.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">возвраты и</text>
+<text x="1551.0" y="575.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">задания</text>
+<line x1="960.0" y1="543.0" x2="1400.0" y2="543.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,543.0 1399.0,547.5 1399.0,538.5" fill="#1f5fbf"/>
+<text x="1185.0" y="538.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q29 Запись задания F4.2</text>
+<line x1="1410.0" y1="580.0" x2="970.0" y2="580.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,580.0 971.0,575.5 971.0,584.5" fill="#2e8b3d"/>
+<text x="1185.0" y="575.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A29 Номер задания на возвраты</text>
+<rect x="30" y="754.0" width="220" height="158.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="829.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
+<text x="140.0" y="846.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
+<line x1="230.0" y1="912.0" x2="250.0" y2="892.0" stroke="#000" stroke-width="2"/>
+<line x1="250.0" y1="785.0" x2="670.0" y2="785.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,785.0 669.0,789.5 669.0,780.5" fill="#3a3a3a"/>
+<text x="465.0" y="780.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P06 Запрос афиши и доступности мест</text>
+<line x1="680.0" y1="822.0" x2="260.0" y2="822.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,822.0 261.0,817.5 261.0,826.5" fill="#3a3a3a"/>
+<text x="465.0" y="817.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P07 Афиша и доступные места</text>
+<line x1="250.0" y1="859.0" x2="670.0" y2="859.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,859.0 669.0,863.5 669.0,854.5" fill="#3a3a3a"/>
+<text x="465.0" y="854.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P08 Заявка на бронирование</text>
+<line x1="680.0" y1="896.0" x2="260.0" y2="896.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,896.0 261.0,891.5 261.0,900.5" fill="#3a3a3a"/>
+<text x="465.0" y="891.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P09 Квитанция брони или отказ</text>
+<rect x="1410" y="664.0" width="240" height="158.0" fill="#f4f4f4"/>
+<path d="M 1650 664.0 H 1410 V 822.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="664.0" x2="1452.0" y2="822.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="664.0" x2="1417.0" y2="822.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="748.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D1</text>
+<text x="1551.0" y="732.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Участники,</text>
+<text x="1551.0" y="748.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">площадки и</text>
+<text x="1551.0" y="764.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">мероприятия</text>
+<line x1="960.0" y1="695.0" x2="1400.0" y2="695.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,695.0 1399.0,699.5 1399.0,690.5" fill="#1f5fbf"/>
+<text x="1185.0" y="690.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q02 Запрос афиши и рассадки события</text>
+<line x1="1410.0" y1="732.0" x2="970.0" y2="732.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,732.0 971.0,727.5 971.0,736.5" fill="#2e8b3d"/>
+<text x="1185.0" y="727.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A02 Схема и цены мероприятия</text>
+<line x1="960.0" y1="769.0" x2="1400.0" y2="769.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,769.0 1399.0,773.5 1399.0,764.5" fill="#1f5fbf"/>
+<text x="1185.0" y="764.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q21 Запрос условий продажи</text>
+<line x1="1410.0" y1="806.0" x2="970.0" y2="806.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,806.0 971.0,801.5 971.0,810.5" fill="#2e8b3d"/>
+<text x="1185.0" y="801.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A21 Окно продаж, цены зон и промокод</text>
+<rect x="1410" y="844.0" width="240" height="158.0" fill="#f4f4f4"/>
+<path d="M 1650 844.0 H 1410 V 1002.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="844.0" x2="1452.0" y2="1002.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="844.0" x2="1417.0" y2="1002.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="928.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D2</text>
+<text x="1551.0" y="920.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Заказы, позиции</text>
+<text x="1551.0" y="936.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">и билеты</text>
+<line x1="960.0" y1="875.0" x2="1400.0" y2="875.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,875.0 1399.0,879.5 1399.0,870.5" fill="#1f5fbf"/>
+<text x="1185.0" y="870.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q03 Запрос занятости мест события</text>
+<line x1="1410.0" y1="912.0" x2="970.0" y2="912.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,912.0 971.0,907.5 971.0,916.5" fill="#2e8b3d"/>
+<text x="1185.0" y="907.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A03 Занятые места мероприятия</text>
+<line x1="960.0" y1="949.0" x2="1400.0" y2="949.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,949.0 1399.0,953.5 1399.0,944.5" fill="#1f5fbf"/>
+<text x="1185.0" y="944.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q04 Запись заказа и всех позиций</text>
+<line x1="1410.0" y1="986.0" x2="970.0" y2="986.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,986.0 971.0,981.5 971.0,990.5" fill="#2e8b3d"/>
+<text x="1185.0" y="981.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A04 Квитанция брони или отказ</text>
+<text x="612.0" y="82.0" font-family="DejaVu Sans" font-size="13" text-anchor="start" fill="#555" font-weight="normal">F0 Продажа билетов на мероприятия — раскрытие</text>
+<rect x="680" y="104.0" width="280" height="498.0" rx="12" fill="#e8f1fb" stroke="#000" stroke-width="1.6"/>
+<line x1="680.0" y1="134.0" x2="960.0" y2="134.0" stroke="#000" stroke-width="1.2"/>
+<text x="820.0" y="125.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">F1</text>
+<text x="820.0" y="364.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#000" font-weight="bold">Участники, площадки</text>
+<text x="820.0" y="382.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#000" font-weight="bold">и мероприятия</text>
+<rect x="680" y="658.0" width="280" height="350.0" rx="12" fill="#e8f1fb" stroke="#000" stroke-width="1.6"/>
+<line x1="680.0" y1="688.0" x2="960.0" y2="688.0" stroke="#000" stroke-width="1.2"/>
+<text x="820.0" y="679.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">F2</text>
+<text x="820.0" y="853.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#000" font-weight="bold">Афиша и бронирование</text>
+<text x="852.5" y="1069.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">Синие стрелки — запросы к хранилищам (Q), зелёные — ответы (A), фиолетовые — внутренние потоки (I).</text>
+<text x="852.5" y="1089.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">Внешняя сущность или хранилище, нужные нескольким функциям, повторены в строке каждой функции: косая черта в углу сущности и вторая черта у номера хранилища — знаки повтора.</text>
+</svg>

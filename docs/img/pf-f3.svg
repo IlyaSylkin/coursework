@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2307" height="1051" viewBox="2052 0 2307 1051">
+<rect x="2052" y="0" width="2307" height="1051" fill="#ffffff"/>
+<text x="3206.2" y="40.0" font-family="DejaVu Sans" font-size="20" text-anchor="middle" fill="#000" font-weight="bold">ПФ-3. Путь функции F3 «Двухстадийная оплата и выдача билетов» по архитектуре</text>
+<defs><clipPath id="part"><rect x="2052.5" y="0" width="2307.5" height="1051"/></clipPath></defs><g clip-path="url(#part)">
+<rect x="45.0" y="180.0" width="3760.0" height="757.0" rx="6" fill="#f3f9f1" stroke="#2e8b3d" stroke-width="1.6"/>
+<text x="2066.5" y="923.0" font-family="DejaVu Sans" font-size="15" text-anchor="start" fill="#2e8b3d" font-weight="bold">Комплекс программ «Сервис продажи билетов на мероприятия»</text>
+<polyline points="2332.5,150.0 2332.5,302.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="1062.5,150.0 1062.5,302.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="205.0,358.0 205.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="1490.0,358.0 1490.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="1100.0,358.0 1100.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="1880.0,358.0 1880.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="2665.0,358.0 2665.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="3205.0,358.0 3205.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="635.0,358.0 635.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="2850.0,588.0 2850.0,556.0 3560.0,556.0 3560.0,588.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="3430.0,630.0 3520.0,630.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<polyline points="3750.0,630.0 4050.0,630.0" fill="none" stroke="#d0d0d0" stroke-width="1.3"/>
+<line x1="1415.0" y1="672.0" x2="1415.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M1367.0,841.0 A48.0,8 0 0,1 1463.0,841.0 L1463.0,889.0 A48.0,8 0 0,1 1367.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M1367.0,841.0 A48.0,8 0 0,0 1463.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="1415.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="1025.0" y1="672.0" x2="1025.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M977.0,841.0 A48.0,8 0 0,1 1073.0,841.0 L1073.0,889.0 A48.0,8 0 0,1 977.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M977.0,841.0 A48.0,8 0 0,0 1073.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="1025.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="1175.0" y1="672.0" x2="1175.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M1127.0,841.0 A48.0,8 0 0,1 1223.0,841.0 L1223.0,889.0 A48.0,8 0 0,1 1127.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M1127.0,841.0 A48.0,8 0 0,0 1223.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="1175.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД2</text>
+<line x1="1955.0" y1="672.0" x2="1955.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M1907.0,841.0 A48.0,8 0 0,1 2003.0,841.0 L2003.0,889.0 A48.0,8 0 0,1 1907.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M1907.0,841.0 A48.0,8 0 0,0 2003.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="1955.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД2</text>
+<line x1="2815.0" y1="672.0" x2="2815.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M2767.0,841.0 A48.0,8 0 0,1 2863.0,841.0 L2863.0,889.0 A48.0,8 0 0,1 2767.0,889.0 Z" fill="#e2e2e2" stroke="#000" stroke-width="1.4"/>
+<path d="M2767.0,841.0 A48.0,8 0 0,0 2863.0,841.0" fill="none" stroke="#000" stroke-width="1.4"/>
+<text x="2815.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">БД3</text>
+<line x1="2665.0" y1="672.0" x2="2665.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M2617.0,841.0 A48.0,8 0 0,1 2713.0,841.0 L2713.0,889.0 A48.0,8 0 0,1 2617.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M2617.0,841.0 A48.0,8 0 0,0 2713.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="2665.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД2</text>
+<line x1="2235.0" y1="672.0" x2="2235.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M2187.0,841.0 A48.0,8 0 0,1 2283.0,841.0 L2283.0,889.0 A48.0,8 0 0,1 2187.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M2187.0,841.0 A48.0,8 0 0,0 2283.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="2235.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД2</text>
+<line x1="3205.0" y1="672.0" x2="3205.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M3157.0,841.0 A48.0,8 0 0,1 3253.0,841.0 L3253.0,889.0 A48.0,8 0 0,1 3157.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M3157.0,841.0 A48.0,8 0 0,0 3253.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="3205.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД2</text>
+<line x1="3355.0" y1="672.0" x2="3355.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M3307.0,841.0 A48.0,8 0 0,1 3403.0,841.0 L3403.0,889.0 A48.0,8 0 0,1 3307.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M3307.0,841.0 A48.0,8 0 0,0 3403.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="3355.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД3</text>
+<line x1="485.0" y1="672.0" x2="485.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M437.0,841.0 A48.0,8 0 0,1 533.0,841.0 L533.0,889.0 A48.0,8 0 0,1 437.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M437.0,841.0 A48.0,8 0 0,0 533.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="485.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="635.0" y1="672.0" x2="635.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M587.0,841.0 A48.0,8 0 0,1 683.0,841.0 L683.0,889.0 A48.0,8 0 0,1 587.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M587.0,841.0 A48.0,8 0 0,0 683.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="635.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД2</text>
+<line x1="785.0" y1="672.0" x2="785.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M737.0,841.0 A48.0,8 0 0,1 833.0,841.0 L833.0,889.0 A48.0,8 0 0,1 737.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M737.0,841.0 A48.0,8 0 0,0 833.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="785.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД3</text>
+<line x1="205.0" y1="672.0" x2="205.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M157.0,841.0 A48.0,8 0 0,1 253.0,841.0 L253.0,889.0 A48.0,8 0 0,1 157.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M157.0,841.0 A48.0,8 0 0,0 253.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="205.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="3055.0" y1="672.0" x2="3055.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M3007.0,841.0 A48.0,8 0 0,1 3103.0,841.0 L3103.0,889.0 A48.0,8 0 0,1 3007.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M3007.0,841.0 A48.0,8 0 0,0 3103.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="3055.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="1805.0" y1="672.0" x2="1805.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M1757.0,841.0 A48.0,8 0 0,1 1853.0,841.0 L1853.0,889.0 A48.0,8 0 0,1 1757.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M1757.0,841.0 A48.0,8 0 0,0 1853.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="1805.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="2515.0" y1="672.0" x2="2515.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M2467.0,841.0 A48.0,8 0 0,1 2563.0,841.0 L2563.0,889.0 A48.0,8 0 0,1 2467.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M2467.0,841.0 A48.0,8 0 0,0 2563.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="2515.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД1</text>
+<line x1="1565.0" y1="672.0" x2="1565.0" y2="833.0" stroke="#d0d0d0" stroke-width="1.3"/>
+<path d="M1517.0,841.0 A48.0,8 0 0,1 1613.0,841.0 L1613.0,889.0 A48.0,8 0 0,1 1517.0,889.0 Z" fill="#f4f4f4" stroke="#d0d0d0" stroke-width="1.4"/>
+<path d="M1517.0,841.0 A48.0,8 0 0,0 1613.0,841.0" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>
+<text x="1565.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">БД3</text>
+<rect x="90.0" y="302.0" width="3660.0" height="56.0" fill="#ffffff" stroke="#000" stroke-width="1.6"/>
+<rect x="82.0" y="314.0" width="16" height="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<rect x="82.0" y="334.0" width="16" height="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="2901.2" y="335.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">K1  HTTP-слой FastAPI</text>
+<rect x="90.0" y="588.0" width="230.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="82.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="82.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="205.0" y="610.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K9</text>
+<text x="205.0" y="626.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Регистрация и</text>
+<text x="205.0" y="642.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">аутентификация</text>
+<text x="205.0" y="658.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F1)</text>
+<rect x="410.0" y="588.0" width="450.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="402.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="402.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="635.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K11</text>
+<text x="635.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">SQL-отчёты</text>
+<text x="635.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F6)</text>
+<rect x="950.0" y="588.0" width="300.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="942.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="942.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="1100.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K3</text>
+<text x="1100.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Афиша и доступность</text>
+<text x="1100.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F2)</text>
+<rect x="1340.0" y="588.0" width="300.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="1332.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="1332.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="1490.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K2</text>
+<text x="1490.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Мероприятия и рассадка</text>
+<text x="1490.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F1)</text>
+<rect x="1730.0" y="588.0" width="300.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="1722.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="1722.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="1880.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K4</text>
+<text x="1880.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Бронирование и заказ</text>
+<text x="1880.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F2)</text>
+<rect x="2120.0" y="588.0" width="230.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="2112.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="2112.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="2235.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K10</text>
+<text x="2235.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Снятие просроченной брони</text>
+<text x="2235.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F3)</text>
+<rect x="2440.0" y="588.0" width="450.0" height="84.0" fill="#ffffff" stroke="#000" stroke-width="1.6"/>
+<rect x="2432.0" y="600.0" width="16" height="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<rect x="2432.0" y="648.0" width="16" height="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="2665.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">K5</text>
+<text x="2665.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Списания и выдача</text>
+<text x="2665.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">(F3)</text>
+<rect x="2980.0" y="588.0" width="450.0" height="84.0" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.6"/>
+<rect x="2972.0" y="600.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<rect x="2972.0" y="648.0" width="16" height="10" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.2"/>
+<text x="3205.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">K6</text>
+<text x="3205.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Возвраты и задания отмены</text>
+<text x="3205.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">(F4)</text>
+<rect x="3520.0" y="588.0" width="230.0" height="84.0" fill="#ffffff" stroke="#000" stroke-width="1.6"/>
+<rect x="3512.0" y="600.0" width="16" height="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<rect x="3512.0" y="648.0" width="16" height="10" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="3635.0" y="618.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">K7</text>
+<text x="3635.0" y="634.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Платёжный адаптер</text>
+<text x="3635.0" y="650.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">(F3, F4)</text>
+<rect x="932.5" y="90.0" width="260.0" height="60.0" fill="#f7f7f7" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="1062.5" y="114.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">ESO2</text>
+<text x="1062.5" y="131.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Браузер организатора</text>
+<rect x="2202.5" y="90.0" width="260.0" height="60.0" fill="#fde9d0" stroke="#000" stroke-width="1.5"/>
+<text x="2332.5" y="114.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">ESO1</text>
+<text x="2332.5" y="131.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Браузер покупателя</text>
+<rect x="4050.0" y="594.0" width="250.0" height="72.0" fill="#fde9d0" stroke="#000" stroke-width="1.5"/>
+<text x="4175.0" y="624.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">ESO5</text>
+<text x="4175.0" y="641.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Эмулятор или тестовая ЮKassa</text>
+<polyline points="2326.5,150.0 2326.5,302.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2326.5,302.0 2321.2,289.4 2331.8,289.4" fill="#d35400"/>
+<rect x="2271.3" y="217.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2316.5" y="229.0" font-family="DejaVu Sans" font-size="12" text-anchor="end" fill="#d35400" font-weight="normal">1. P34</text>
+<polyline points="2659.0,358.0 2659.0,588.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2659.0,588.0 2653.7,575.4 2664.3,575.4" fill="#d35400"/>
+<rect x="2603.8" y="464.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2649.0" y="476.0" font-family="DejaVu Sans" font-size="12" text-anchor="end" fill="#d35400" font-weight="normal">2. P34</text>
+<polyline points="2809.0,672.0 2809.0,833.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2809.0,833.0 2803.7,820.4 2814.3,820.4" fill="#d35400"/>
+<rect x="2753.8" y="726.5" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2799.0" y="738.5" font-family="DejaVu Sans" font-size="12" text-anchor="end" fill="#d35400" font-weight="normal">3. Q31</text>
+<polyline points="2821.0,833.0 2821.0,672.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2821.0,672.0 2826.3,684.6 2815.7,684.6" fill="#d35400"/>
+<rect x="2829.0" y="754.5" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2831.0" y="766.5" font-family="DejaVu Sans" font-size="12" text-anchor="start" fill="#d35400" font-weight="normal">4. A31</text>
+<polyline points="2844.0,588.0 2844.0,550.0 3554.0,550.0 3554.0,588.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="3554.0,588.0 3548.7,575.4 3559.3,575.4" fill="#d35400"/>
+<rect x="2862.0" y="528.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2864.0" y="540.0" font-family="DejaVu Sans" font-size="12" text-anchor="start" fill="#d35400" font-weight="normal">5. P10</text>
+<polyline points="3750.0,624.0 4050.0,624.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="4050.0,624.0 4037.4,629.3 4037.4,618.7" fill="#d35400"/>
+<rect x="3876.4" y="602.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="3900.0" y="614.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#d35400" font-weight="normal">6. P10</text>
+<polyline points="4050.0,636.0 3750.0,636.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="3750.0,636.0 3762.6,630.7 3762.6,641.3" fill="#d35400"/>
+<rect x="3876.4" y="648.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="3900.0" y="660.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#d35400" font-weight="normal">7. P32</text>
+<polyline points="3566.0,588.0 3566.0,562.0 2856.0,562.0 2856.0,588.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2856.0,588.0 2850.7,575.4 2861.3,575.4" fill="#d35400"/>
+<rect x="2935.2" y="528.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2937.2" y="540.0" font-family="DejaVu Sans" font-size="12" text-anchor="start" fill="#d35400" font-weight="normal">8. P32</text>
+<polyline points="2671.0,588.0 2671.0,358.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2671.0,358.0 2676.3,370.6 2665.7,370.6" fill="#d35400"/>
+<rect x="2679.0" y="464.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2681.0" y="476.0" font-family="DejaVu Sans" font-size="12" text-anchor="start" fill="#d35400" font-weight="normal">9. P33</text>
+<polyline points="2338.5,302.0 2338.5,150.0" fill="none" stroke="#d35400" stroke-width="2.6"/>
+<polygon points="2338.5,150.0 2343.8,162.6 2333.2,162.6" fill="#d35400"/>
+<rect x="2346.5" y="217.0" width="54.4" height="17.0" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2348.5" y="229.0" font-family="DejaVu Sans" font-size="12" text-anchor="start" fill="#d35400" font-weight="normal">10. P33</text>
+</g>
+<text x="2076.5" y="983.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="start" fill="#666" font-weight="normal">Служит назначению: F3 — Двухстадийная оплата и выдача билетов.</text>
+<text x="2076.5" y="1002.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="start" fill="#666" font-weight="normal">Способ: Настоящая последовательность обращений компонентов данного сценария.</text>
+<text x="2076.5" y="1027.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="start" fill="#555" font-weight="normal">Цветная стрелка — шаг функции; номер = номер шага в таблице шагов (таблицы путей функций). Серое — остальная архитектура (общая схема — рис. 3.1). Группы данных — части одной БД PostgreSQL 17.</text>
+</svg>

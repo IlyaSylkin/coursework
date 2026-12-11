@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1705" height="883" viewBox="0 0 1705 883">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="600" y="62" width="1080" height="746" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="10,6"/>
+<text x="852.5" y="36.0" font-family="DejaVu Sans" font-size="19" text-anchor="middle" fill="#000" font-weight="normal">ДПД-1. Фрагмент F3</text>
+<rect x="30" y="237.0" width="220" height="232.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="349.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E5</text>
+<text x="140.0" y="366.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Платёжный сервис</text>
+<line x1="230.0" y1="469.0" x2="250.0" y2="449.0" stroke="#000" stroke-width="2"/>
+<line x1="680.0" y1="268.0" x2="260.0" y2="268.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,268.0 261.0,263.5 261.0,272.5" fill="#3a3a3a"/>
+<text x="465.0" y="263.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P10 Запрос создания двухстадийного платежа</text>
+<line x1="250.0" y1="305.0" x2="670.0" y2="305.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,305.0 669.0,309.5 669.0,300.5" fill="#3a3a3a"/>
+<text x="465.0" y="300.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P11 Состояние блокировки оплаты</text>
+<line x1="680.0" y1="342.0" x2="260.0" y2="342.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,342.0 261.0,337.5 261.0,346.5" fill="#3a3a3a"/>
+<text x="465.0" y="337.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P27 Команда списания или отмены блокировки</text>
+<line x1="250.0" y1="379.0" x2="670.0" y2="379.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,379.0 669.0,383.5 669.0,374.5" fill="#3a3a3a"/>
+<text x="465.0" y="374.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P29 Окончательный результат списания</text>
+<line x1="250.0" y1="416.0" x2="670.0" y2="416.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,416.0 669.0,420.5 669.0,411.5" fill="#3a3a3a"/>
+<text x="465.0" y="411.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P32 Внешний ID платежа и ссылка подтверждения</text>
+<line x1="680.0" y1="453.0" x2="260.0" y2="453.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,453.0 261.0,448.5 261.0,457.5" fill="#3a3a3a"/>
+<text x="465.0" y="448.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P36 Запрос состояния платежа</text>
+<rect x="30" y="491.0" width="220" height="158.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="566.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
+<text x="140.0" y="583.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
+<line x1="230.0" y1="649.0" x2="250.0" y2="629.0" stroke="#000" stroke-width="2"/>
+<line x1="680.0" y1="522.0" x2="260.0" y2="522.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,522.0 261.0,517.5 261.0,526.5" fill="#3a3a3a"/>
+<text x="465.0" y="517.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P12 Состояние заказа, билеты и возвраты</text>
+<line x1="680.0" y1="559.0" x2="260.0" y2="559.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,559.0 261.0,554.5 261.0,563.5" fill="#3a3a3a"/>
+<text x="465.0" y="554.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P33 Ссылка на страницу тестовой оплаты</text>
+<line x1="250.0" y1="596.0" x2="670.0" y2="596.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,596.0 669.0,600.5 669.0,591.5" fill="#3a3a3a"/>
+<text x="465.0" y="591.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P34 Запрос оплаты заказа</text>
+<line x1="250.0" y1="633.0" x2="670.0" y2="633.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,633.0 669.0,637.5 669.0,628.5" fill="#3a3a3a"/>
+<text x="465.0" y="628.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P35 Запрос состояния заказа</text>
+<rect x="1410" y="110.0" width="240" height="84.0" fill="#f4f4f4"/>
+<path d="M 1650 110.0 H 1410 V 194.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="110.0" x2="1452.0" y2="194.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="110.0" x2="1417.0" y2="194.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="157.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D1</text>
+<text x="1551.0" y="141.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Участники,</text>
+<text x="1551.0" y="157.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">площадки и</text>
+<text x="1551.0" y="173.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">мероприятия</text>
+<line x1="960.0" y1="141.0" x2="1400.0" y2="141.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,141.0 1399.0,145.5 1399.0,136.5" fill="#1f5fbf"/>
+<text x="1185.0" y="136.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q24 Запрос актуальных статусов мероприятий</text>
+<line x1="1410.0" y1="178.0" x2="970.0" y2="178.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,178.0 971.0,173.5 971.0,182.5" fill="#2e8b3d"/>
+<text x="1185.0" y="173.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A24 Статусы мероприятий и сведения для билетов</text>
+<rect x="1410" y="216.0" width="240" height="232.0" fill="#f4f4f4"/>
+<path d="M 1650 216.0 H 1410 V 448.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="216.0" x2="1452.0" y2="448.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="216.0" x2="1417.0" y2="448.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="337.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D2</text>
+<text x="1551.0" y="329.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Заказы, позиции</text>
+<text x="1551.0" y="345.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">и билеты</text>
+<line x1="960.0" y1="247.0" x2="1400.0" y2="247.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,247.0 1399.0,251.5 1399.0,242.5" fill="#1f5fbf"/>
+<text x="1185.0" y="242.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q06 Запись итога по заказу и позициям</text>
+<line x1="1410.0" y1="284.0" x2="970.0" y2="284.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,284.0 971.0,279.5 971.0,288.5" fill="#2e8b3d"/>
+<text x="1185.0" y="279.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A06 Состояния позиций и выданные билеты</text>
+<line x1="960.0" y1="321.0" x2="1400.0" y2="321.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,321.0 1399.0,325.5 1399.0,316.5" fill="#1f5fbf"/>
+<text x="1185.0" y="316.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q07 Истечение заказа и позиций</text>
+<line x1="1410.0" y1="358.0" x2="970.0" y2="358.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,358.0 971.0,353.5 971.0,362.5" fill="#2e8b3d"/>
+<text x="1185.0" y="353.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A07 Квитанция снятия брони</text>
+<line x1="960.0" y1="395.0" x2="1400.0" y2="395.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,395.0 1399.0,399.5 1399.0,390.5" fill="#1f5fbf"/>
+<text x="1185.0" y="390.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q25 Отметка «заказ оплачивается»</text>
+<line x1="1410.0" y1="432.0" x2="970.0" y2="432.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,432.0 971.0,427.5 971.0,436.5" fill="#2e8b3d"/>
+<text x="1185.0" y="427.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A25 Квитанция: места удержаны / бронь истекла</text>
+<rect x="1410" y="470.0" width="240" height="306.0" fill="#f4f4f4"/>
+<path d="M 1650 470.0 H 1410 V 776.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
+<line x1="1452.0" y1="470.0" x2="1452.0" y2="776.0" stroke="#000" stroke-width="1.2"/>
+<line x1="1417.0" y1="470.0" x2="1417.0" y2="776.0" stroke="#000" stroke-width="1.2"/>
+<text x="1434.0" y="628.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">D3</text>
+<text x="1551.0" y="612.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">Платежи,</text>
+<text x="1551.0" y="628.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">возвраты и</text>
+<text x="1551.0" y="644.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">задания</text>
+<line x1="960.0" y1="501.0" x2="1400.0" y2="501.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,501.0 1399.0,505.5 1399.0,496.5" fill="#1f5fbf"/>
+<text x="1185.0" y="496.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q05 Запись попытки и команды списания</text>
+<line x1="1410.0" y1="538.0" x2="970.0" y2="538.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,538.0 971.0,533.5 971.0,542.5" fill="#2e8b3d"/>
+<text x="1185.0" y="533.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A05 Попытка с ключом списания</text>
+<line x1="960.0" y1="575.0" x2="1400.0" y2="575.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,575.0 1399.0,579.5 1399.0,570.5" fill="#1f5fbf"/>
+<text x="1185.0" y="570.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q26 Отметка платежа по результату списания</text>
+<line x1="1410.0" y1="612.0" x2="970.0" y2="612.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,612.0 971.0,607.5 971.0,616.5" fill="#2e8b3d"/>
+<text x="1185.0" y="607.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A26 Квитанция: платёж списан / отменён</text>
+<line x1="960.0" y1="649.0" x2="1400.0" y2="649.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,649.0 1399.0,653.5 1399.0,644.5" fill="#1f5fbf"/>
+<text x="1185.0" y="644.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q28 Запись возвратов при позднем списании</text>
+<line x1="1410.0" y1="686.0" x2="970.0" y2="686.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,686.0 971.0,681.5 971.0,690.5" fill="#2e8b3d"/>
+<text x="1185.0" y="681.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A28 Номера распоряжений по позициям</text>
+<line x1="960.0" y1="723.0" x2="1400.0" y2="723.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<polygon points="1410.0,723.0 1399.0,727.5 1399.0,718.5" fill="#1f5fbf"/>
+<text x="1185.0" y="718.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q31 Запись попытки и ключа создания</text>
+<line x1="1410.0" y1="760.0" x2="970.0" y2="760.0" stroke="#2e8b3d" stroke-width="1.4"/>
+<polygon points="960.0,760.0 971.0,755.5 971.0,764.5" fill="#2e8b3d"/>
+<text x="1185.0" y="755.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A31 ID попытки и сумма</text>
+<text x="612.0" y="82.0" font-family="DejaVu Sans" font-size="13" text-anchor="start" fill="#555" font-weight="normal">F0 Продажа билетов на мероприятия — раскрытие</text>
+<rect x="680" y="104.0" width="280" height="678.0" rx="12" fill="#e8f1fb" stroke="#000" stroke-width="1.6"/>
+<line x1="680.0" y1="134.0" x2="960.0" y2="134.0" stroke="#000" stroke-width="1.2"/>
+<text x="820.0" y="125.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="bold">F3</text>
+<text x="820.0" y="454.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#000" font-weight="bold">Двухстадийная оплата</text>
+<text x="820.0" y="472.2" font-family="DejaVu Sans" font-size="15" text-anchor="middle" fill="#000" font-weight="bold">и выдача билетов</text>
+<text x="852.5" y="843.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">Синие стрелки — запросы к хранилищам (Q), зелёные — ответы (A), фиолетовые — внутренние потоки (I).</text>
+<text x="852.5" y="863.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">Внешняя сущность или хранилище, нужные нескольким функциям, повторены в строке каждой функции: косая черта в углу сущности и вторая черта у номера хранилища — знаки повтора.</text>
+</svg>
