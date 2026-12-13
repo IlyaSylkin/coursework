@@ -30,13 +30,11 @@ INSERT INTO organizer_members SELECT * FROM lab3_source.organizer_members;
 INSERT INTO venues OVERRIDING SYSTEM VALUE SELECT * FROM lab3_source.venues;
 INSERT INTO venue_zones OVERRIDING SYSTEM VALUE SELECT * FROM lab3_source.venue_zones;
 INSERT INTO seats OVERRIDING SYSTEM VALUE SELECT * FROM lab3_source.seats;
-INSERT INTO artists OVERRIDING SYSTEM VALUE SELECT * FROM lab3_source.artists;
 INSERT INTO events (id, venue_id, name, description, status, sales_start, sales_end, starts_at, ends_at)
 OVERRIDING SYSTEM VALUE
 SELECT id, venue_id, name, description, 'draft', sales_start, sales_end, starts_at, ends_at
 FROM lab3_source.events;
 INSERT INTO event_organizers SELECT * FROM lab3_source.event_organizers;
-INSERT INTO event_artists SELECT * FROM lab3_source.event_artists;
 INSERT INTO promo_codes (id, code, discount_type, discount_value, valid_from, valid_to) OVERRIDING SYSTEM VALUE
 SELECT id, upper(code), discount_type, discount_value, valid_from, valid_to FROM lab3_source.promo_codes;
 
@@ -75,8 +73,8 @@ JOIN event_zones z ON z.event_id = i.event_id AND z.name = vz.name
 JOIN event_seats s ON s.event_zone_id = z.id AND s.row_no IS NOT DISTINCT FROM original.row_no
     AND s.seat_no = original.seat_no;
 
-INSERT INTO payments (id, order_id, provider_txn_id, status, amount, created_at, captured_at, authorization_key, provider) OVERRIDING SYSTEM VALUE
-SELECT p.id, p.order_id, p.provider_txn_id, p.status, p.amount, p.created_at, p.captured_at, NULL, 'legacy'
+INSERT INTO payments (id, order_id, provider_txn_id, status, amount, created_at, captured_at, authorization_key) OVERRIDING SYSTEM VALUE
+SELECT p.id, p.order_id, p.provider_txn_id, p.status, p.amount, p.created_at, p.captured_at, NULL
 FROM lab3_source.payments p JOIN orders o ON o.id = p.order_id;
 
 INSERT INTO tickets (id, access_code, status)
@@ -107,7 +105,7 @@ DECLARE
     last_id integer;
 BEGIN
     FOREACH table_name IN ARRAY ARRAY[
-        'users', 'organizers', 'venues', 'venue_zones', 'seats', 'artists', 'events', 'promo_codes',
+        'users', 'organizers', 'venues', 'venue_zones', 'seats', 'events', 'promo_codes',
         'orders', 'order_items', 'payments', 'refunds'
     ] LOOP
         EXECUTE format('SELECT max(id) FROM public.%I', table_name) INTO last_id;

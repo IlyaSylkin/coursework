@@ -23,6 +23,9 @@ CASES = (
         SELECT id, payment_id, requested_at, amount FROM refunds WHERE status = 'pending' AND requested_at <= %s
         ORDER BY requested_at, id LIMIT 30
     """),
+    ("Отчёт выручки по зонам (аналитика)", "one_capture_per_order", """
+        SELECT * FROM report_zone_performance ORDER BY event_id, revenue_rank, zone_id LIMIT 50
+    """),
 )
 
 
@@ -68,13 +71,26 @@ def run(conn, runs):
     lines = ["# Замеры PostgreSQL", "", f"PostgreSQL {version}. {formatted_size} строк в местах, заказах, позициях и платежах. "
              f"Заказов {formatted_count}. По {runs} измерений после прогрева каждого варианта.", "",
              "| Запрос и индекс | Без выбранного индекса | С индексом |", "| --- | --- | --- |"]
-    for (name, index, query), values in zip(CASES, [(buyer,), (day, day + timedelta(days=1)), (cutoff,)], strict=True):
+    for (name, index, query), values in zip(CASES, [(buyer,), (day, day + timedelta(days=1)), (cutoff,), ()], strict=True):
         with conn.transaction():
             indexed = measure(conn, query, values, runs)
         with conn.transaction(force_rollback=True):
             conn.execute(sql.SQL("DROP INDEX {} ").format(sql.Identifier(index)))
             baseline = measure(conn, query, values, runs)
         lines.append(f"| {name} · `{index}` | {render(baseline)} | {render(indexed)} |")
+
+    # Замер влияния индекса orders_user_idx на пакетную вставку 5 000 заказов.
+    insert_sql = """
+        INSERT INTO orders (user_id, contact_email, status, created_at, held_until)
+        SELECT %s, 'bench-' || g || '@example.test', 'expired', now() - interval '1 day', now() - interval '1 day' + interval '15 minutes'
+        FROM generate_series(1, 5000) AS g
+    """
+    with conn.transaction(force_rollback=True):
+        ins_indexed = conn.execute("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + insert_sql, (buyer,)).fetchone()[0][0]["Execution Time"]
+    with conn.transaction(force_rollback=True):
+        conn.execute("DROP INDEX orders_user_idx")
+        ins_plain = conn.execute("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + insert_sql, (buyer,)).fetchone()[0][0]["Execution Time"]
+    lines.append(f"| Вставка 5 000 заказов (влияние на запись) · `orders_user_idx` | {ins_plain:.3f} мс (без индекса) | {ins_indexed:.3f} мс (с индексом) |")
     lines.extend(["", "В первом запросе индекс ограничивает чтение заказами одного пользователя. PostgreSQL собирает адреса через Bitmap Index Scan и читает нужные страницы таблицы. Во втором случае индекс с условием `captured` отбирает списания нужных суток, поэтому соединения обрабатывают меньше строк. В третьем частичный индекс упорядочивает только открытые возвраты и позволяет остановиться по `LIMIT`.",
                   "", "Эти индексы занимают место и обслуживаются при изменении заказов, списаний и возвратов. Для последних двух индексов расходы затрагивают только строки, попадающие в их условие.", "", "Буферы приведены для корня плана, без повторного суммирования дочерних узлов. "
                   "Каждый индекс отключался отдельно с откатом транзакции. Время зависит от кеша и машины.", ""])

@@ -116,7 +116,7 @@ class MoneyTest(unittest.TestCase):
                 conn.execute("UPDATE events SET status = 'published' WHERE id = %s", (event,))
             order = conn.execute("SELECT book_order(%s, %s)", (buyer, seats)).fetchone()[0]
             payment = conn.execute("SELECT request_payment(%s, %s)", (order, buyer)).fetchone()[0]
-            conn.execute("UPDATE payments SET provider_txn_id = %s, provider = 'legacy' WHERE id = %s", (f"manual-{uuid.uuid4()}", payment))
+            conn.execute("UPDATE payments SET provider_txn_id = %s, authorization_key = NULL WHERE id = %s", (f"manual-{uuid.uuid4()}", payment))
             conn.execute("SELECT record_authorization(%s, true)", (payment,))
         with psycopg.connect(booking.DSN) as conn:
             self.assertEqual(conn.execute("SELECT status FROM orders WHERE id = %s", (order,)).fetchone()[0], "paying")

@@ -7,8 +7,6 @@ import urllib.request
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
-from app.yookassa import ProtocolError, TestCheckout, poll_payments
-
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +26,6 @@ def process_payments(pool: ConnectionPool, url: str) -> None:
             """
             SELECT id, status, provider_txn_id, amount, authorization_key, capture_key FROM payments
             WHERE status IN ('created', 'accepted', 'voiding') AND authorization_key IS NOT NULL
-              AND provider = 'emulator'
             ORDER BY id LIMIT 20
             """
         ).fetchall()
@@ -55,18 +52,19 @@ def process_cancellations(pool: ConnectionPool) -> None:
             conn.execute("SELECT process_cancellation(%s)", (job["event_id"],))
 
 
-def prepare_refund(conn: Connection, providers: list[str]) -> dict | None:
+def prepare_refund(conn: Connection) -> dict | None:
     refund = conn.execute(
         """
-        SELECT r.id, r.amount, p.provider, p.amount AS payment_amount, p.provider_txn_id,
-               p.external_payment_id FROM refunds r JOIN payments p ON p.id = r.payment_id
-        WHERE r.status = 'pending' AND p.provider = ANY(%s)
+        SELECT r.id, r.amount, p.amount AS payment_amount, p.provider_txn_id
+        FROM refunds r JOIN payments p ON p.id = r.payment_id
+        WHERE r.status = 'pending' AND p.provider_txn_id LIKE %s
           AND NOT EXISTS (SELECT 1 FROM refund_attempts a WHERE a.refund_id = r.id AND a.status IN ('review', 'succeeded'))
           AND NOT EXISTS (SELECT 1 FROM refund_attempts a WHERE a.refund_id = r.id AND a.status IN ('pending', 'sent') AND a.next_action_at > now())
           AND (NOT EXISTS (SELECT 1 FROM refund_attempts a WHERE a.refund_id = r.id AND a.status = 'canceled')
                OR EXISTS (SELECT 1 FROM refund_attempts a WHERE a.refund_id = r.id AND a.status IN ('pending', 'sent')))
         ORDER BY r.requested_at, r.id LIMIT 1 FOR UPDATE OF r SKIP LOCKED
-        """, (providers,),
+        """,
+        ("emulator-%",),
     ).fetchone()
     if refund is None:
         return None
@@ -95,23 +93,14 @@ def prepare_refund(conn: Connection, providers: list[str]) -> dict | None:
     return {**refund, **ready}
 
 
-def process_refunds(pool: ConnectionPool, url: str | None, checkout: TestCheckout | None) -> None:
-    providers = [provider for provider, client in (("emulator", url), ("yookassa_test", checkout)) if client]
+def process_refunds(pool: ConnectionPool, url: str) -> None:
     for _ in range(20):
         with pool.connection() as conn:
-            refund = prepare_refund(conn, providers)
+            refund = prepare_refund(conn)
         if refund is None:
             return
         try:
-            if refund["provider"] == "yookassa_test":
-                result = checkout.refund(refund)
-            else:
-                result = send(url, "refund", refund, refund["idempotency_key"])
-        except ProtocolError as exc:
-            with pool.connection() as conn:
-                conn.execute("UPDATE refund_attempts SET status = 'review', failure_reason = %s WHERE id = %s",
-                             (str(exc), refund["attempt_id"]))
-            continue
+            result = send(url, "refund", refund, refund["idempotency_key"])
         except urllib.error.HTTPError as exc:
             if exc.code in {400, 401, 403, 404}:
                 with pool.connection() as conn:
@@ -139,13 +128,10 @@ def process_refunds(pool: ConnectionPool, url: str | None, checkout: TestCheckou
                 conn.execute("UPDATE refunds SET status = 'done', completed_at = now() WHERE id = %s AND status = 'pending'", (refund["id"],))
 
 
-def process_jobs(pool: ConnectionPool, url: str | None, checkout: TestCheckout | None = None) -> None:
+def process_jobs(pool: ConnectionPool, url: str | None) -> None:
     with pool.connection() as conn:
         conn.execute("SELECT expire_orders()")
     process_cancellations(pool)
     if url:
         process_payments(pool, url)
-    if checkout:
-        poll_payments(pool, checkout)
-    if url or checkout:
-        process_refunds(pool, url, checkout)
+        process_refunds(pool, url)

@@ -108,4 +108,4 @@ CREATE INDEX refunds_pending_age_idx ON refunds (requested_at, id) WHERE status 
 CREATE INDEX payments_captured_date_idx ON payments (captured_at, order_id) WHERE status = 'captured';
 CREATE INDEX refund_attempts_refund_recent_idx ON refund_attempts (refund_id, id DESC);
 
-INSERT INTO schema_migrations (version) VALUES (6);
+INSERT INTO schema_migrations (version) VALUES (5);

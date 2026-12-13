@@ -56,10 +56,19 @@ INSERT INTO event_seats (event_zone_id, row_no, seat_no)
 SELECT z.id, r.row_no, s.seat_no FROM event_zones z
 CROSS JOIN generate_series(1, 5) r(row_no) CROSS JOIN generate_series(1, 16) s(seat_no);
 
-UPDATE events e SET status = CASE WHEN d.n % 31 = 0 THEN 'cancelled'
+INSERT INTO promo_codes (code, discount_type, discount_value, valid_from, valid_to) VALUES
+    ('FIX100', 'fixed', 100, current_date - 365, current_date + 365),
+    ('WELCOME10', 'percent', 10, current_date - 365, current_date + 365);
+
+UPDATE events e SET status = CASE WHEN d.n = 7 OR d.n % 31 = 0 THEN 'cancelled'
             WHEN d.starts < d.anchor THEN 'completed'
             WHEN d.n % 23 = 0 THEN 'draft' ELSE 'published' END
 FROM seed_event_dates d WHERE e.starts_at = d.starts;
+
+INSERT INTO event_cancellations (event_id, reason, created_at, processed_at)
+SELECT id, 'Отмена по решению организатора', least(starts_at - interval '5 days', now() - interval '2 hours'),
+       least(starts_at - interval '5 days', now() - interval '1 hour')
+FROM events WHERE status = 'cancelled';
 
 
 CREATE TEMP TABLE seed_positions ON COMMIT DROP AS
@@ -74,11 +83,14 @@ SELECT s.id AS seat_id, e.id AS event_id, z.price, e.starts_at,
 FROM event_seats s JOIN event_zones z ON z.id = s.event_zone_id JOIN events e ON e.id = z.event_id
 CROSS JOIN seed_parameters p
 JOIN seed_buyers u ON u.seq = 1 + (s.id * 31 + s.id / 11) % greatest(35, p.events_count * 14)
-WHERE e.status <> 'draft' AND s.seat_no <= 9 + (e.id % 4);
+WHERE e.status <> 'draft'
+  AND s.seat_no <= CASE WHEN e.status = 'published' AND e.id % 5 = 0 THEN 2 ELSE 9 + (e.id % 4) END;
 CREATE INDEX ON seed_positions (seat_id);
 
-INSERT INTO orders (user_id, contact_email, status, created_at, held_until)
-SELECT user_id, 'fixture-seat-' || seat_id || '@example.test', order_status, created_at, created_at + interval '15 minutes'
+INSERT INTO orders (user_id, promo_code_id, contact_email, status, created_at, held_until)
+SELECT user_id,
+       CASE WHEN seat_id % 9 = 0 THEN (SELECT id FROM promo_codes WHERE code = 'FIX100') END,
+       'fixture-seat-' || seat_id || '@example.test', order_status, created_at, created_at + interval '15 minutes'
 FROM seed_positions ORDER BY seat_id;
 INSERT INTO order_items (order_id, event_seat_id, holder_first_name, holder_last_name, price, discount, status)
 SELECT o.id, s.seat_id, s.first_name, s.last_name, s.price,
@@ -86,12 +98,12 @@ SELECT o.id, s.seat_id, s.first_name, s.last_name, s.price,
        CASE WHEN s.order_status = 'paid' THEN 'sold' ELSE s.order_status END
 FROM orders o JOIN seed_positions s ON s.seat_id = split_part(split_part(o.contact_email, '@', 1), '-', 3)::integer;
 
-INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, captured_at, provider, authorization_key)
+INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, captured_at, authorization_key)
 SELECT o.id, 'fixture-payment-' || o.id, 'captured', i.price - i.discount, o.created_at + interval '2 minutes',
-       o.created_at + interval '3 minutes', 'legacy', NULL
+       o.created_at + interval '3 minutes', NULL
 FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.status = 'paid';
-INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, provider, authorization_key)
-SELECT o.id, 'fixture-declined-' || o.id, 'declined', i.price - i.discount, o.created_at + interval '1 minute', 'legacy', NULL
+INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, authorization_key)
+SELECT o.id, 'fixture-declined-' || o.id, 'declined', i.price - i.discount, o.created_at + interval '1 minute', NULL
 FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.status = 'paid' AND o.id % 29 = 0;
 INSERT INTO tickets (id) SELECT id FROM order_items WHERE status = 'sold';
 
@@ -119,6 +131,66 @@ SELECT item_id, payment_id, order_id, rate, round(paid * rate / 100, 2), request
        CASE WHEN finished THEN requested_at + interval '30 minutes' END,
        CASE WHEN finished THEN 'done' ELSE 'pending' END, reason
 FROM seed_returns;
+
+INSERT INTO refund_attempts (refund_id, provider_refund_id, status, created_at, first_sent_at, last_sent_at, send_count)
+SELECT r.id, 'fixture-ref-' || r.id,
+       CASE WHEN r.status = 'done' THEN 'succeeded' ELSE 'sent' END,
+       r.requested_at, r.requested_at + interval '1 minute', r.requested_at + interval '1 minute', 1
+FROM refunds r
+WHERE r.status = 'done' OR r.id % 2 = 0;
+
+-- Несколько мультипозиционных оплаченных заказов (по 2 места) и один заказ в процессе оплаты (paying).
+DO $$
+DECLARE
+    pub_event integer;
+    buyer record;
+    pair record;
+    ord_id integer;
+    pay_seat integer;
+    pay_price numeric;
+    ts timestamptz;
+BEGIN
+    SELECT id INTO pub_event FROM events WHERE status = 'published' ORDER BY id LIMIT 1;
+    SELECT id, first_name, last_name, email INTO buyer FROM users WHERE email LIKE 'fixture-buyer-%' ORDER BY id LIMIT 1;
+    SELECT anchor - interval '10 minutes' INTO ts FROM seed_parameters;
+    IF pub_event IS NOT NULL AND buyer.id IS NOT NULL THEN
+        FOR pair IN
+            SELECT s1.id AS seat1, s2.id AS seat2, z.price
+            FROM event_zones z
+            JOIN event_seats s1 ON s1.event_zone_id = z.id AND s1.seat_no = 15
+            JOIN event_seats s2 ON s2.event_zone_id = z.id AND s2.seat_no = 16 AND s2.row_no = s1.row_no
+            WHERE z.event_id = pub_event
+              AND NOT EXISTS (SELECT 1 FROM order_items i WHERE i.event_seat_id IN (s1.id, s2.id) AND i.status IN ('held', 'sold'))
+            ORDER BY z.id, s1.row_no LIMIT 5
+        LOOP
+            INSERT INTO orders (user_id, contact_email, status, created_at, held_until)
+            VALUES (buyer.id, buyer.email, 'paid', ts - interval '1 day', ts - interval '1 day' + interval '15 minutes')
+            RETURNING id INTO ord_id;
+            INSERT INTO order_items (order_id, event_seat_id, holder_first_name, holder_last_name, price, discount, status)
+            VALUES (ord_id, pair.seat1, buyer.first_name, buyer.last_name, pair.price, 0, 'sold'),
+                   (ord_id, pair.seat2, buyer.first_name, buyer.last_name, pair.price, 0, 'sold');
+            INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, captured_at, authorization_key)
+            VALUES (ord_id, 'fixture-multi-' || ord_id, 'captured', pair.price * 2,
+                    ts - interval '1 day' + interval '1 minute', ts - interval '1 day' + interval '2 minutes', NULL);
+            INSERT INTO tickets (id) SELECT id FROM order_items WHERE order_id = ord_id;
+        END LOOP;
+
+        SELECT s.id, z.price INTO pay_seat, pay_price
+        FROM event_zones z JOIN event_seats s ON s.event_zone_id = z.id
+        WHERE z.event_id = pub_event AND s.seat_no = 14
+          AND NOT EXISTS (SELECT 1 FROM order_items i WHERE i.event_seat_id = s.id AND i.status IN ('held', 'sold'))
+        ORDER BY z.id, s.row_no LIMIT 1;
+        IF pay_seat IS NOT NULL THEN
+            INSERT INTO orders (user_id, contact_email, status, created_at, held_until)
+            VALUES (buyer.id, buyer.email, 'paying', ts, ts + interval '15 minutes')
+            RETURNING id INTO ord_id;
+            INSERT INTO order_items (order_id, event_seat_id, holder_first_name, holder_last_name, price, discount, status)
+            VALUES (ord_id, pay_seat, buyer.first_name, buyer.last_name, pay_price, 0, 'held');
+            INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, authorization_key)
+            VALUES (ord_id, 'fixture-paying-' || ord_id, 'accepted', pay_price, ts + interval '1 minute', NULL);
+        END IF;
+    END IF;
+END $$;
 
 COMMIT;
 ANALYZE;

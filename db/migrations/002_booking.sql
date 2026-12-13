@@ -163,9 +163,6 @@ SELECT e.venue_id, e.id AS event_id, e.name, coalesce(sum(m.amount), 0) AS net_r
        dense_rank() OVER (PARTITION BY e.venue_id ORDER BY coalesce(sum(m.amount), 0) DESC) AS place
 FROM events e LEFT JOIN v_event_movements m ON m.event_id = e.id GROUP BY e.id;
 
-CREATE VIEW v_draft_events AS
-SELECT id, name, description, status FROM events WHERE status = 'draft' WITH LOCAL CHECK OPTION;
-
 CREATE MATERIALIZED VIEW mv_monthly_revenue AS
 SELECT e.venue_id, e.id AS event_id,
        date_trunc('month', m.booked_at AT TIME ZONE 'Europe/Moscow')::date AS month,

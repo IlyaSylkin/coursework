@@ -17,7 +17,6 @@ from psycopg_pool import ConnectionPool
 from pydantic import AwareDatetime, BaseModel, Field, StringConstraints
 
 from app import auth, money, reports, seating
-from app.yookassa import TestCheckout
 
 
 logger = logging.getLogger(__name__)
@@ -72,10 +71,10 @@ class Cancellation(BaseModel):
     reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 
 
-async def background_jobs(pool: ConnectionPool, payment_url: str | None, checkout: TestCheckout | None) -> None:
+async def background_jobs(pool: ConnectionPool, payment_url: str | None) -> None:
     while True:
         try:
-            await asyncio.to_thread(money.process_jobs, pool, payment_url, checkout)
+            await asyncio.to_thread(money.process_jobs, pool, payment_url)
         except psycopg.Error:
             logger.exception("Сбой фоновой обработки")
         await asyncio.sleep(2)
@@ -86,15 +85,13 @@ async def lifespan(application: FastAPI):
     secret = os.environ["COURSEWORK_TOKEN_SECRET"]
     if len(secret.encode()) < 32:
         raise RuntimeError("COURSEWORK_TOKEN_SECRET должен содержать минимум 32 байта")
-    checkout = TestCheckout.configured()
     pool = ConnectionPool(os.environ["COURSEWORK_DATABASE_URL"], kwargs={"row_factory": dict_row},
                           min_size=1, max_size=8, open=False)
     pool.open(wait=True)
     application.state.pool = pool
     application.state.secret = secret
     application.state.payment_url = os.environ.get("COURSEWORK_EMULATOR_URL")
-    application.state.checkout = checkout
-    task = asyncio.create_task(background_jobs(pool, application.state.payment_url, checkout))
+    task = asyncio.create_task(background_jobs(pool, application.state.payment_url))
     try:
         yield
     finally:
@@ -184,6 +181,8 @@ def events(request: Request, q: Annotated[str, Query(max_length=100)] = "",
            limit: Annotated[int, Query(ge=1, le=100)] = 30,
            offset: Annotated[int, Query(ge=0)] = 0,
            sort: Annotated[str, Query(pattern="^(soon|late)$")] = "soon"):
+    escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    pattern = f"%{escaped}%"
     with database(request) as conn:
         return conn.execute(
             """
@@ -191,12 +190,13 @@ def events(request: Request, q: Annotated[str, Query(max_length=100)] = "",
                    v.name AS venue, v.city,
                    now() >= e.sales_start AND now() < e.sales_end AS sales_open
             FROM events e JOIN venues v ON v.id = e.venue_id
-            WHERE e.status = 'published' AND e.starts_at > now() AND (e.name ILIKE %s OR v.name ILIKE %s)
+            WHERE e.status = 'published' AND e.starts_at > now()
+              AND (e.name ILIKE %s ESCAPE '\\' OR v.name ILIKE %s ESCAPE '\\')
             ORDER BY CASE WHEN %s = 'soon' THEN e.starts_at END ASC,
                      CASE WHEN %s = 'late' THEN e.starts_at END DESC, e.id
             LIMIT %s OFFSET %s
             """,
-            (f"%{q}%", f"%{q}%", sort, sort, limit, offset),
+            (pattern, pattern, sort, sort, limit, offset),
         ).fetchall()
 
 
@@ -364,7 +364,7 @@ def get_order(conn: psycopg.Connection, user_id: int, order_id: int) -> dict:
         """,
         (order_id,),
     ).fetchall()
-    payment = conn.execute("SELECT id, status, provider, confirmation_url, provider_review_reason FROM payments WHERE order_id = %s ORDER BY id DESC LIMIT 1", (order_id,)).fetchone()
+    payment = conn.execute("SELECT id, status FROM payments WHERE order_id = %s ORDER BY id DESC LIMIT 1", (order_id,)).fetchone()
     refunds = conn.execute("SELECT id, order_item_id, amount, reason, status FROM refunds WHERE order_id = %s ORDER BY id", (order_id,)).fetchall()
     return {**order, "positions": places, "amount": sum(item["amount"] for item in places),
             "payment": payment, "refunds": refunds}
@@ -391,19 +391,15 @@ def orders(request: Request, user_id: User, limit: Annotated[int, Query(ge=1, le
 
 @app.get("/api/orders/{order_id}")
 def order(request: Request, user_id: User, order_id: int):
-    with database(request, user_id) as conn:
+    with database(request) as conn:
         return get_order(conn, user_id, order_id)
 
 
 @app.post("/api/orders/{order_id}/pay", status_code=202)
 def pay(request: Request, user_id: User, order_id: int):
-    checkout = request.app.state.checkout
-    if not checkout and not request.app.state.payment_url:
+    if not request.app.state.payment_url:
         raise HTTPException(503, "Платёжный провайдер недоступен")
     with database(request, user_id) as conn:
-        if checkout:
-            return conn.execute("SELECT request_checkout(%s, %s, %s) AS payment_id",
-                                (order_id, user_id, checkout.return_url(order_id))).fetchone()
         return conn.execute("SELECT request_payment(%s, %s) AS payment_id", (order_id, user_id)).fetchone()
 
 
@@ -440,8 +436,8 @@ def revenue(request: Request, user_id: User):
 
 
 @app.get("/api/public-config")
-def public_config(request: Request):
-    return {"payment_mode": "yookassa_test" if request.app.state.checkout else "emulator"}
+def public_config():
+    return {"payment_mode": "emulator"}
 
 
 @app.get("/api/organizer/reports/{name}")

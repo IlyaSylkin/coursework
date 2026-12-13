@@ -62,20 +62,6 @@ CREATE TABLE event_organizers (
     PRIMARY KEY (event_id, organizer_id)
 );
 
-CREATE TABLE artists (
-    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    full_name varchar(100) NOT NULL,
-    stage_name varchar(100),
-    birth_date date,
-    description text
-);
-
-CREATE TABLE event_artists (
-    event_id integer REFERENCES events (id) ON DELETE CASCADE,
-    artist_id integer REFERENCES artists (id) ON DELETE CASCADE,
-    PRIMARY KEY (event_id, artist_id)
-);
-
 CREATE TABLE event_zones (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     event_id integer NOT NULL REFERENCES events (id) ON DELETE CASCADE,

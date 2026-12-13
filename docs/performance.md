@@ -1,12 +1,14 @@
 # Замеры PostgreSQL
 
-PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2). 222 350 строк в местах, заказах, позициях и платежах. Заказов 50 085. По 5 измерений после прогрева каждого варианта.
+PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1). 219 553 строк в местах, заказах, позициях и платежах. Заказов 49 101. По 5 измерений после прогрева каждого варианта.
 
 | Запрос и индекс | Без выбранного индекса | С индексом |
 | --- | --- | --- |
-| Заказы одного покупателя · `orders_user_idx` | 1.394 мс · 570 hit / 0 read · Seq Scan | 0.012 мс · 12 hit / 0 read · Bitmap Heap Scan + Bitmap Index Scan (orders_user_idx) |
-| Списания за выбранные сутки · `payments_captured_date_idx` | 2.464 мс · 935 hit / 0 read · Seq Scan | 0.244 мс · 291 hit / 0 read · Index Only Scan (payments_captured_date_idx) |
-| Старые возвраты в обработке · `refunds_pending_age_idx` | 0.323 мс · 61 hit / 0 read · Seq Scan | 0.028 мс · 24 hit / 0 read · Index Scan (refunds_pending_age_idx) |
+| Заказы одного покупателя · `orders_user_idx` | 1.194 мс · 564 hit / 0 read · Seq Scan | 0.009 мс · 12 hit / 0 read · Bitmap Heap Scan + Bitmap Index Scan (orders_user_idx) |
+| Списания за выбранные сутки · `payments_captured_date_idx` | 2.430 мс · 2598 hit / 0 read · Seq Scan | 0.583 мс · 1545 hit / 0 read · Index Only Scan (payments_captured_date_idx) |
+| Старые возвраты в обработке · `refunds_pending_age_idx` | 0.262 мс · 61 hit / 0 read · Seq Scan | 0.012 мс · 24 hit / 0 read · Index Scan (refunds_pending_age_idx) |
+| Отчёт выручки по зонам (аналитика) · `one_capture_per_order` | 99.351 мс · 2667 hit / 0 read · Seq Scan | 93.161 мс · 2667 hit / 0 read · Seq Scan |
+| Вставка 5 000 заказов (влияние на запись) · `orders_user_idx` | 98.886 мс (без индекса) | 86.149 мс (с индексом) |
 
 В первом запросе индекс ограничивает чтение заказами одного пользователя. PostgreSQL собирает адреса через Bitmap Index Scan и читает нужные страницы таблицы. Во втором случае индекс с условием `captured` отбирает списания нужных суток, поэтому соединения обрабатывают меньше строк. В третьем частичный индекс упорядочивает только открытые возвраты и позволяет остановиться по `LIMIT`.
 

@@ -29,4 +29,4 @@ FOR EACH ROW EXECUTE FUNCTION guard_event_layout();
 CREATE TRIGGER event_seat_draft_only BEFORE INSERT OR UPDATE OR DELETE ON event_seats
 FOR EACH ROW EXECUTE FUNCTION guard_event_layout();
 
-INSERT INTO schema_migrations (version) VALUES (7);
+INSERT INTO schema_migrations (version) VALUES (6);

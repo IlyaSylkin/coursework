@@ -9,7 +9,6 @@ let activeEvent;
 let editingDraft;
 let editedVenue;
 let reportOffset = 0;
-let paymentMode = "emulator";
 let orderRefresh;
 
 function message(text = '') {
@@ -23,9 +22,10 @@ async function api(path, {method = 'GET', body} = {}) {
     body = JSON.stringify(body);
   }
   const response = await fetch(`/api${path}`, {method, headers, body});
-  const data = await response.json();
+  const isJson = (response.headers.get('content-type') || '').includes('application/json');
+  const data = isJson ? await response.json() : null;
   if (!response.ok) {
-    const detail = typeof data.detail === 'string' ? data.detail : 'Проверьте значения полей';
+    const detail = data && typeof data.detail === 'string' ? data.detail : `Ошибка сервера (${response.status})`;
     throw new Error(detail);
   }
   return data;
@@ -164,18 +164,11 @@ function showOrder(order) {
   ui('h3', `Заказ № ${order.id} · ${states[order.status]}`, receipt);
   ui('p', `${money.format(order.amount)}${order.status === 'held' ? ` · бронь до ${dateTime(order.held_until)}` : ''}`, receipt);
   const pending = ['created', 'accepted', 'voiding'].includes(order.payment?.status);
-  if (order.payment?.provider_review_reason) {
-    ui('p', 'Платёж на сверке. Повторный запуск ожидает решения оператора.', receipt);
-  }
   if (order.status === 'held' && !pending) {
-    action(paymentMode === 'yookassa_test' ? 'Оплатить через тестовую ЮKassa' : 'Оплатить в эмуляторе', receipt, async () => {
+    action('Оплатить в эмуляторе', receipt, async () => {
       await api(`/orders/${order.id}/pay`, {method: 'POST', body: {}});
       await refreshOrder(order.id);
     });
-  }
-  if (order.payment?.confirmation_url && order.payment.status === 'created' && !order.payment.provider_review_reason && order.status === 'held') {
-    const link = ui('a', 'Открыть страницу тестовой оплаты', receipt);
-    link.href = order.payment.confirmation_url;
   }
   for (const position of order.positions) {
     if (!position.ticket_id) continue;
@@ -194,7 +187,7 @@ function showOrder(order) {
   for (const refund of order.refunds) {
     ui('p', `Возврат № ${refund.id} · ${money.format(refund.amount)} · ${refund.status === 'done' ? 'Подтверждён' : 'В обработке'}`, receipt);
   }
-  if (((pending || order.status === 'paying') && !order.payment?.provider_review_reason) || order.refunds.some((refund) => refund.status === 'pending')) {
+  if (pending || order.status === 'paying' || order.refunds.some((refund) => refund.status === 'pending')) {
     orderRefresh = setTimeout(() => perform(() => refreshOrder(order.id)), 2000);
   }
 }
@@ -411,7 +404,6 @@ element('report-prev').onclick = () => perform(async () => { reportOffset = Math
 element('report-next').onclick = () => perform(async () => { reportOffset += 20; await reportPage(); });
 
 perform(async () => {
-  paymentMode = (await api('/public-config')).payment_mode;
   await tab('afisha');
   const returnedOrder = new URLSearchParams(location.search).get('order_id');
   if (returnedOrder && /^\d+$/.test(returnedOrder) && token) await refreshOrder(returnedOrder);
