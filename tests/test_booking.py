@@ -81,6 +81,10 @@ class BookingTest(unittest.TestCase):
         status, details = api(organizer_path, token=organizer_token)
         self.assertEqual(status, 200, details)
         self.assertEqual(len(details["zones"]), 2)
+        zone = next(z for z in details["zones"] if z["name"] == "Танцпол")
+        price_path = f"{organizer_path}/zones/{zone['id']}/price"
+        self.assertEqual(api(price_path, {"price": 0}, organizer_token, method="PUT")[0], 422)
+        self.assertEqual(api(price_path, {"price": 150}, organizer_token, method="PUT")[0], 200)
         self.assertEqual(api(organizer_path, token=buyer_token)[0], 404)
         status, changed = api(organizer_path, {"venue_id": venue, "name": "Тестовая публикация после правки", **dates},
                               organizer_token, method="PUT")
@@ -88,12 +92,16 @@ class BookingTest(unittest.TestCase):
         self.assertEqual(api(organizer_path, token=organizer_token)[1]["name"], "Тестовая публикация после правки")
         status, published = api(organizer_path + "/publish", b"", organizer_token)
         self.assertEqual(status, 200, published)
+        self.assertEqual(api(price_path, {"price": 200}, organizer_token, method="PUT")[0], 409)
+        # Символы LIKE в поиске трактуются как часть текста.
+        self.assertNotIn(event_id, [e["id"] for e in api("/api/events?q=%25")[1]])
         self.assertEqual(api(organizer_path + "/seats/import", csv_bytes, organizer_token, content_type)[0], 409)
         self.assertEqual(api(organizer_path, token=organizer_token, method="DELETE")[0], 409)
         with self.assertRaises(psycopg.errors.CheckViolation), psycopg.connect(DSN) as conn:
             conn.execute("UPDATE event_zones SET price = 999 WHERE event_id = %s", (event_id,))
         status, layout = api(f"/api/events/{event_id}/seats")
         self.assertEqual(status, 200, layout)
+        self.assertEqual(next(s["price"] for s in layout["seats"] if s["zone"] == "Танцпол"), 150)
         first, second = [seat["event_seat_id"] for seat in layout["seats"] if seat["zone"] == "Партер"]
 
         def competing_order():
