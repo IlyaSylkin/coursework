@@ -147,44 +147,38 @@
 <line x1="1410.0" y1="986.0" x2="970.0" y2="986.0" stroke="#2e8b3d" stroke-width="1.4"/>
 <polygon points="960.0,986.0 971.0,981.5 971.0,990.5" fill="#2e8b3d"/>
 <text x="1185.0" y="981.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A04 Квитанция брони или отказ</text>
-<rect x="30" y="1197.0" width="220" height="232.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<rect x="30" y="1234.0" width="220" height="158.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
 <text x="140.0" y="1309.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E5</text>
 <text x="140.0" y="1326.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Платёжный сервис</text>
-<line x1="230.0" y1="1429.0" x2="250.0" y2="1409.0" stroke="#000" stroke-width="2"/>
-<line x1="680.0" y1="1228.0" x2="260.0" y2="1228.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,1228.0 261.0,1223.5 261.0,1232.5" fill="#3a3a3a"/>
-<text x="465.0" y="1223.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P10 Запрос создания двухстадийного платежа</text>
-<line x1="250.0" y1="1265.0" x2="670.0" y2="1265.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="680.0,1265.0 669.0,1269.5 669.0,1260.5" fill="#3a3a3a"/>
-<text x="465.0" y="1260.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P11 Состояние блокировки оплаты</text>
-<line x1="680.0" y1="1302.0" x2="260.0" y2="1302.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,1302.0 261.0,1297.5 261.0,1306.5" fill="#3a3a3a"/>
-<text x="465.0" y="1297.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P27 Команда списания или отмены блокировки</text>
-<line x1="250.0" y1="1339.0" x2="670.0" y2="1339.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="680.0,1339.0 669.0,1343.5 669.0,1334.5" fill="#3a3a3a"/>
-<text x="465.0" y="1334.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P29 Окончательный результат списания</text>
+<line x1="230.0" y1="1392.0" x2="250.0" y2="1372.0" stroke="#000" stroke-width="2"/>
+<line x1="680.0" y1="1265.0" x2="260.0" y2="1265.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,1265.0 261.0,1260.5 261.0,1269.5" fill="#3a3a3a"/>
+<text x="465.0" y="1260.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P10 Авторизация суммы заказа</text>
+<line x1="250.0" y1="1302.0" x2="670.0" y2="1302.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,1302.0 669.0,1306.5 669.0,1297.5" fill="#3a3a3a"/>
+<text x="465.0" y="1297.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P11 Состояние блокировки оплаты</text>
+<line x1="680.0" y1="1339.0" x2="260.0" y2="1339.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,1339.0 261.0,1334.5 261.0,1343.5" fill="#3a3a3a"/>
+<text x="465.0" y="1334.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P27 Команда списания или отмены блокировки</text>
 <line x1="250.0" y1="1376.0" x2="670.0" y2="1376.0" stroke="#3a3a3a" stroke-width="1.4"/>
 <polygon points="680.0,1376.0 669.0,1380.5 669.0,1371.5" fill="#3a3a3a"/>
-<text x="465.0" y="1371.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P32 Внешний ID платежа и ссылка подтверждения</text>
-<line x1="680.0" y1="1413.0" x2="260.0" y2="1413.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,1413.0 261.0,1408.5 261.0,1417.5" fill="#3a3a3a"/>
-<text x="465.0" y="1408.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P36 Запрос состояния платежа</text>
-<rect x="30" y="1451.0" width="220" height="158.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
-<text x="140.0" y="1526.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
-<text x="140.0" y="1543.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
-<line x1="230.0" y1="1609.0" x2="250.0" y2="1589.0" stroke="#000" stroke-width="2"/>
+<text x="465.0" y="1371.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P29 Окончательный результат списания</text>
+<rect x="30" y="1414.0" width="220" height="158.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="1489.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
+<text x="140.0" y="1506.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
+<line x1="230.0" y1="1572.0" x2="250.0" y2="1552.0" stroke="#000" stroke-width="2"/>
+<line x1="680.0" y1="1445.0" x2="260.0" y2="1445.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,1445.0 261.0,1440.5 261.0,1449.5" fill="#3a3a3a"/>
+<text x="465.0" y="1440.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P12 Состояние заказа, билеты и возвраты</text>
 <line x1="680.0" y1="1482.0" x2="260.0" y2="1482.0" stroke="#3a3a3a" stroke-width="1.4"/>
 <polygon points="250.0,1482.0 261.0,1477.5 261.0,1486.5" fill="#3a3a3a"/>
-<text x="465.0" y="1477.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P12 Состояние заказа, билеты и возвраты</text>
-<line x1="680.0" y1="1519.0" x2="260.0" y2="1519.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,1519.0 261.0,1514.5 261.0,1523.5" fill="#3a3a3a"/>
-<text x="465.0" y="1514.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P33 Ссылка на страницу тестовой оплаты</text>
+<text x="465.0" y="1477.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P33 Номер принятой попытки оплаты</text>
+<line x1="250.0" y1="1519.0" x2="670.0" y2="1519.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,1519.0 669.0,1523.5 669.0,1514.5" fill="#3a3a3a"/>
+<text x="465.0" y="1514.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P34 Запрос оплаты заказа</text>
 <line x1="250.0" y1="1556.0" x2="670.0" y2="1556.0" stroke="#3a3a3a" stroke-width="1.4"/>
 <polygon points="680.0,1556.0 669.0,1560.5 669.0,1551.5" fill="#3a3a3a"/>
-<text x="465.0" y="1551.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P34 Запрос оплаты заказа</text>
-<line x1="250.0" y1="1593.0" x2="670.0" y2="1593.0" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="680.0,1593.0 669.0,1597.5 669.0,1588.5" fill="#3a3a3a"/>
-<text x="465.0" y="1588.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P35 Запрос состояния заказа</text>
+<text x="465.0" y="1551.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P35 Запрос состояния заказа</text>
 <rect x="1410" y="1070.0" width="240" height="84.0" fill="#f4f4f4"/>
 <path d="M 1650 1070.0 H 1410 V 1154.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
 <line x1="1452.0" y1="1070.0" x2="1452.0" y2="1154.0" stroke="#000" stroke-width="1.2"/>
@@ -256,29 +250,26 @@
 <line x1="1410.0" y1="1720.0" x2="970.0" y2="1720.0" stroke="#2e8b3d" stroke-width="1.4"/>
 <polygon points="960.0,1720.0 971.0,1715.5 971.0,1724.5" fill="#2e8b3d"/>
 <text x="1185.0" y="1715.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A31 ID попытки и сумма</text>
-<rect x="30" y="1912.5" width="220" height="84.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
-<text x="140.0" y="1950.5" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
-<text x="140.0" y="1967.5" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
-<line x1="230.0" y1="1996.5" x2="250.0" y2="1976.5" stroke="#000" stroke-width="2"/>
-<line x1="250.0" y1="1943.5" x2="670.0" y2="1943.5" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="680.0,1943.5 669.0,1948.0 669.0,1939.0" fill="#3a3a3a"/>
-<text x="465.0" y="1938.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P13 Заявление на возврат</text>
-<line x1="680.0" y1="1980.5" x2="260.0" y2="1980.5" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,1980.5 261.0,1976.0 261.0,1985.0" fill="#3a3a3a"/>
-<text x="465.0" y="1975.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P14 Состояние возврата или отказ</text>
-<rect x="30" y="2018.5" width="220" height="121.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<rect x="30" y="1931.0" width="220" height="84.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
+<text x="140.0" y="1969.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E1</text>
+<text x="140.0" y="1986.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Покупатель</text>
+<line x1="230.0" y1="2015.0" x2="250.0" y2="1995.0" stroke="#000" stroke-width="2"/>
+<line x1="250.0" y1="1962.0" x2="670.0" y2="1962.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,1962.0 669.0,1966.5 669.0,1957.5" fill="#3a3a3a"/>
+<text x="465.0" y="1957.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P13 Заявление на возврат</text>
+<line x1="680.0" y1="1999.0" x2="260.0" y2="1999.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,1999.0 261.0,1994.5 261.0,2003.5" fill="#3a3a3a"/>
+<text x="465.0" y="1994.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P14 Состояние возврата или отказ</text>
+<rect x="30" y="2037.0" width="220" height="84.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
 <text x="140.0" y="2075.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E5</text>
 <text x="140.0" y="2092.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Платёжный сервис</text>
-<line x1="230.0" y1="2139.5" x2="250.0" y2="2119.5" stroke="#000" stroke-width="2"/>
-<line x1="680.0" y1="2049.5" x2="260.0" y2="2049.5" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,2049.5 261.0,2045.0 261.0,2054.0" fill="#3a3a3a"/>
-<text x="465.0" y="2044.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P15 Распоряжение на возврат</text>
-<line x1="250.0" y1="2086.5" x2="670.0" y2="2086.5" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="680.0,2086.5 669.0,2091.0 669.0,2082.0" fill="#3a3a3a"/>
-<text x="465.0" y="2081.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P16 Состояние операции возврата</text>
-<line x1="680.0" y1="2123.5" x2="260.0" y2="2123.5" stroke="#3a3a3a" stroke-width="1.4"/>
-<polygon points="250.0,2123.5 261.0,2119.0 261.0,2128.0" fill="#3a3a3a"/>
-<text x="465.0" y="2118.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P30 Запрос состояния возврата</text>
+<line x1="230.0" y1="2121.0" x2="250.0" y2="2101.0" stroke="#000" stroke-width="2"/>
+<line x1="680.0" y1="2068.0" x2="260.0" y2="2068.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="250.0,2068.0 261.0,2063.5 261.0,2072.5" fill="#3a3a3a"/>
+<text x="465.0" y="2063.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P15 Распоряжение на возврат</text>
+<line x1="250.0" y1="2105.0" x2="670.0" y2="2105.0" stroke="#3a3a3a" stroke-width="1.4"/>
+<polygon points="680.0,2105.0 669.0,2109.5 669.0,2100.5" fill="#3a3a3a"/>
+<text x="465.0" y="2100.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P16 Состояние операции возврата</text>
 <rect x="1410" y="1804.0" width="240" height="84.0" fill="#f4f4f4"/>
 <path d="M 1650 1804.0 H 1410 V 1888.0 H 1650" fill="none" stroke="#000" stroke-width="1.6"/>
 <line x1="1452.0" y1="1804.0" x2="1452.0" y2="1888.0" stroke="#000" stroke-width="1.2"/>
@@ -331,7 +322,7 @@
 <text x="1185.0" y="2190.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q27 Выборка возвратов для сверки</text>
 <line x1="1410.0" y1="2232.0" x2="970.0" y2="2232.0" stroke="#2e8b3d" stroke-width="1.4"/>
 <polygon points="960.0,2232.0 971.0,2227.5 971.0,2236.5" fill="#2e8b3d"/>
-<text x="1185.0" y="2227.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A27 Внешние ID ожидающих возвратов</text>
+<text x="1185.0" y="2227.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A27 Сумма, платёж и ключ попытки</text>
 <rect x="30" y="2422.0" width="220" height="84.0" fill="#fde9d0" stroke="#000" stroke-width="2.5"/>
 <text x="140.0" y="2460.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">E2</text>
 <text x="140.0" y="2477.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#000" font-weight="normal">Организатор</text>
