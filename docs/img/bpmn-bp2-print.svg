@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1324" height="737" viewBox="0 0 1324 737">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="662.0" y="38.0" font-family="DejaVu Sans" font-size="19" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">BP2. Возврат билетов (функция F4)</text>
+<rect x="12" y="52" width="1300" height="200" fill="#fbfbfb" stroke="#888" stroke-width="1.2"/>
+<rect x="12" y="52" width="46" height="200" fill="#f2f2f2" stroke="#888" stroke-width="1.2"/>
+<g transform="translate(35.0,152.0) rotate(-90)"><text x="0" y="5.0" font-family="DejaVu Sans" font-size="13.5" font-weight="bold" text-anchor="middle">Покупатель</text></g>
+<polyline points="121.0,152.0 185.5,152.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="194.5,152.0 183.5,157.0 183.5,147.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="289.0,152.0 359.0,152.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="368.0,152.0 357.0,157.0 357.0,147.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="404.0,152.0 486.7,152.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="495.7,152.0 484.7,157.0 484.7,147.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="1047.8,152.0 1169.3,152.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="1178.3,152.0 1167.3,157.0 1167.3,147.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<circle cx="241.8" cy="187.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="241.8,191.0 241.8,277.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="241.8,287.5 236.8,276.5 246.8,276.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="386.0" cy="283.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="386.0,279.5 386.0,180.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="386.0,170.0 391.0,181.0 381.0,181.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="642.0" cy="323.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="646.0,323.5 714.6,323.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="724.6,323.5 713.6,328.5 713.6,318.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="891.4" cy="283.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="891.4,279.5 891.4,152.0 1001.8,152.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1011.8,152.0 1000.8,157.0 1000.8,147.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="325.0" cy="363.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="325.0,367.5 325.0,428.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="325.0,438.5 320.0,427.5 330.0,427.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="791.2" cy="363.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="791.2,367.5 791.2,428.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="791.2,438.5 786.2,427.5 796.2,427.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="1157.5" cy="363.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="1157.5,367.5 1157.5,428.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1157.5,438.5 1152.5,427.5 1162.5,427.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="1040.9" cy="498.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="1040.9,502.5 1040.9,571.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1040.9,581.5 1035.9,570.5 1045.9,570.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="1146.4" cy="577.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="1146.4,573.5 1146.4,504.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1146.4,494.5 1151.4,505.5 1141.4,505.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="1035.4" cy="434.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="1035.4,430.5 1035.4,180.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1035.4,170.0 1040.4,181.0 1030.4,181.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="103" cy="152.0" r="18" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<rect x="194.5" y="121.0" width="94.5" height="62.0" rx="11" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="241.8" y="148.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Заявление</text>
+<text x="241.8" y="164.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">на возврат</text>
+<circle cx="386.04999999999995" cy="152.0" r="18" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<circle cx="386.04999999999995" cy="152.0" r="14" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="378.0" y="146.5" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="378.0,146.5 386.0,153.0 394.0,146.5" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="513.7" cy="152.0" r="18" fill="#fff" stroke="#000" stroke-width="4.5"/>
+<circle cx="1029.85" cy="152.0" r="18" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<rect x="1021.8" y="146.5" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="1021.8,146.5 1029.8,153.0 1037.8,146.5" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="1196.35" cy="152.0" r="18" fill="#fff" stroke="#000" stroke-width="4.5"/>
+<rect x="485.9" y="287.5" width="152.1" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="485.9" y="287.5" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="570.0" y="320.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F1.7 Отмена</text>
+<text x="570.0" y="336.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">мероприятия</text>
+<rect x="175.1" y="287.5" width="269.7" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="175.1" y="287.5" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="318.0" y="320.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F4.1 Возврат</text>
+<text x="318.0" y="336.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">по заявлению</text>
+<rect x="724.6" y="287.5" width="227.6" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="724.6" y="287.5" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="846.4" y="312.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F4.2 Возврат</text>
+<text x="846.4" y="328.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">при отмене</text>
+<text x="846.4" y="344.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">мероприятия</text>
+<rect x="191.8" y="438.5" width="1037.8" height="56.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="191.8" y="438.5" width="16" height="56.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="718.7" y="463.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F4.3 Учёт проведения возврата</text>
+<text x="718.7" y="479.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Запуск по таймеру</text>
+<rect x="1095.3" y="287.5" width="142.1" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="1095.3" y="287.5" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="1174.4" y="320.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F3.3 Выдача</text>
+<text x="1174.4" y="336.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">билетов</text>
+<rect x="214.0" y="581.5" width="1015.7" height="56.0" fill="#fbfbfb" stroke="#000" stroke-width="1.7"/>
+<rect x="214.0" y="581.5" width="16" height="56.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="729.8" y="614.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Платёжный эмулятор</text>
+<rect x="80.3" y="172.1" width="43.3" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="103.0" y="185.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Старт</text>
+<rect x="336.7" y="113.1" width="96.7" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="386.0" y="126.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Получен ответ</text>
+<rect x="464.3" y="172.1" width="96.7" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="513.7" y="185.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Ответ получен</text>
+<rect x="993.8" y="98.7" width="70.0" height="33.3" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1029.8" y="111.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Проверить</text>
+<text x="1029.8" y="126.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">статус</text>
+<rect x="1140.3" y="172.1" width="110.0" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1196.3" y="185.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Статус известен</text>
+<rect x="137.0" y="226.6" width="96.7" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="233.8" y="239.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P13 Заявление</text>
+<rect x="392.0" y="220.1" width="70.0" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="394.0" y="233.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P14 Ответ</text>
+<rect x="665.3" y="303.6" width="30.0" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="681.3" y="316.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#333333" font-weight="normal" font-style="normal">I01</text>
+<rect x="861.5" y="132.1" width="130.1" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="927.5" y="145.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#333333" font-weight="normal" font-style="normal">P14 Возврат принят</text>
+<rect x="213.6" y="383.2" width="103.4" height="33.3" fill="#ffffff" fill-opacity="0.88"/>
+<text x="317.0" y="396.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">Обязательство</text>
+<text x="317.0" y="410.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">доступно в БД3</text>
+<rect x="679.8" y="383.2" width="103.4" height="33.3" fill="#ffffff" fill-opacity="0.88"/>
+<text x="783.2" y="396.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">Обязательства</text>
+<text x="783.2" y="410.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">доступны в БД3</text>
+<rect x="992.8" y="383.2" width="156.7" height="33.3" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1149.5" y="396.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">I03 Возврат по позиции</text>
+<text x="1149.5" y="410.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">без билета</text>
+<rect x="889.5" y="522.2" width="143.4" height="33.3" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1032.9" y="535.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P15 Возврат с ключом</text>
+<text x="1032.9" y="549.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">идемпотентности</text>
+<rect x="1152.4" y="529.4" width="156.7" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1154.4" y="542.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P16 Результат возврата</text>
+<rect x="904.0" y="255.4" width="123.4" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1027.4" y="268.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P14 Итог возврата</text>
+<text x="16.0" y="703.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">I01  Сведения об отмене мероприятия       БД3  Данные о платежах и возвратах       I03  Обязательство по позиции без билета</text>
+<text x="16.0" y="718.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">Сплошные стрелки показывают порядок действий. Пунктирные стрелки обозначают сообщения между участниками.</text>
+</svg>

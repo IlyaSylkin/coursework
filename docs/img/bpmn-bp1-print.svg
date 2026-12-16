@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1383" height="821" viewBox="0 0 1383 821">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="691.5" y="38.0" font-family="DejaVu Sans" font-size="19" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">BP1. Покупка билета: путь покупателя (функции F2, F3)</text>
+<rect x="12" y="52" width="1359" height="469" fill="#fbfbfb" stroke="#888" stroke-width="1.2"/>
+<rect x="12" y="52" width="46" height="469" fill="#f2f2f2" stroke="#888" stroke-width="1.2"/>
+<g transform="translate(35.0,286.5) rotate(-90)"><text x="0" y="5.0" font-family="DejaVu Sans" font-size="13.5" font-weight="bold" text-anchor="middle">Покупатель</text></g>
+<polyline points="1191.6,188.5 1244.2,317.2" fill="none" stroke="#777" stroke-width="1.1" stroke-dasharray="2,3"/>
+<polyline points="121.0,167.5 139.7,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="148.7,167.5 137.7,172.5 137.7,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="242.7,167.5 272.9,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="281.9,167.5 270.9,172.5 270.9,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="375.9,167.5 382.0,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="391.0,167.5 380.0,172.5 380.0,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="445.0,167.5 456.7,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="465.7,167.5 454.7,172.5 454.7,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="418.0,194.5 418.0,281.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="418.0,290.0 413.0,279.0 423.0,279.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="400.0,308.0 290.2,308.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="281.2,308.0 292.2,303.0 292.2,313.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="227.2,308.0 219.7,308.0 219.7,207.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="219.7,198.5 224.7,209.5 214.7,209.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="254.2,335.0 254.2,388.9" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="254.2,397.9 249.2,386.9 259.2,386.9" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="501.7,167.5 596.0,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="605.0,167.5 594.0,172.5 594.0,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="699.0,167.5 814.0,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="823.0,167.5 812.0,172.5 812.0,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="877.0,167.5 1156.0,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="1165.0,167.5 1154.0,172.5 1154.0,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="850.0,194.5 850.0,281.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="850.0,290.0 845.0,279.0 855.0,279.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="1201.0,167.5 1246.0,167.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="1255.0,167.5 1244.0,172.5 1244.0,162.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="868.0,308.0 890.5,308.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="899.5,308.0 888.5,313.0 888.5,303.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="953.5,308.0 989.5,308.0" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="998.5,308.0 987.5,313.0 987.5,303.0" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="926.5,335.0 926.5,407.4 989.5,407.4" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="998.5,407.4 987.5,412.4 987.5,402.4" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="1025.5,281.0 1025.5,223.1 692.0,223.1 692.0,207.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="692.0,198.5 697.0,209.5 687.0,209.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="1052.5,308.0 1097.5,308.0 1097.5,330.7" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="1097.5,339.7 1092.5,328.7 1102.5,328.7" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="1025.5,434.4 1025.5,501.1 1340.5,501.1 1340.5,75.0 195.7,75.0 195.7,127.5" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="195.7,136.5 190.7,125.5 200.7,125.5" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="1052.5,407.4 1097.5,407.4 1097.5,384.7" fill="none" stroke="#000" stroke-width="1.6"/>
+<polygon points="1097.5,375.7 1102.5,386.7 1092.5,386.7" fill="#000" stroke="#000" stroke-width="1.2"/>
+<circle cx="172.7" cy="202.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="172.7,206.5 172.7,536.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="172.7,546.0 167.7,535.0 177.7,535.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="195.7" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="195.7,538.0 195.7,208.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="195.7,198.5 200.7,209.5 190.7,209.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="328.9" cy="202.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="328.9,206.5 328.9,536.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="328.9,546.0 323.9,535.0 333.9,535.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="483.7" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="483.7,538.0 483.7,195.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="483.7,185.5 488.7,196.5 478.7,196.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="418.0" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="418.0,538.0 418.0,336.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="418.0,326.0 423.0,337.0 413.0,337.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="503.0" cy="582.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="507.0,582.0 544.8,582.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="554.8,582.0 543.8,587.0 543.8,577.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="602.5" cy="622.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="602.5,626.0 602.5,666.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="602.5,676.0 597.5,665.0 607.5,665.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="724.0" cy="672.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="724.0,668.0 724.0,628.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="724.0,618.0 729.0,629.0 719.0,629.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="773.5" cy="622.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="773.5,626.0 773.5,666.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="773.5,676.0 768.5,665.0 778.5,665.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="1012.0" cy="672.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="1012.0,668.0 1012.0,628.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1012.0,618.0 1017.0,629.0 1007.0,629.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="795.1" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="795.1,538.0 795.1,308.0 822.0,308.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="832.0,308.0 821.0,313.0 821.0,303.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="1183.0" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="1183.0,538.0 1183.0,195.5" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="1183.0,185.5 1188.0,196.5 1178.0,196.5" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="992.8" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="992.8,538.0 992.8,450.0 860.0,450.0 860.0,336.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="860.0,326.0 865.0,337.0 855.0,337.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="840.0" cy="542.0" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="840.0,538.0 840.0,336.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="840.0,326.0 845.0,337.0 835.0,337.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="622.0" cy="202.5" r="4" fill="#fff" stroke="#555555" stroke-width="1.2"/>
+<polyline points="622.0,206.5 622.0,536.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="7,5"/>
+<polygon points="622.0,546.0 617.0,535.0 627.0,535.0" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+<circle cx="103" cy="167.5" r="18" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<rect x="148.7" y="136.5" width="94.0" height="62.0" rx="11" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="195.7" y="164.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Открыть</text>
+<text x="195.7" y="180.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">афишу</text>
+<rect x="281.9" y="136.5" width="94.0" height="62.0" rx="11" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="328.9" y="164.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Выбрать</text>
+<text x="328.9" y="180.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">места</text>
+<polygon points="418.0,140.5 445.0,167.5 418.0,194.5 391.0,167.5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="418.0" cy="167.5" r="12" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="418.0" cy="167.5" r="9" fill="none" stroke="#000" stroke-width="1.1"/>
+<polygon points="418.0,161.5 423.7,165.6 421.5,172.4 414.5,172.4 412.3,165.6" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="483.70000000000005" cy="167.5" r="18" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<circle cx="483.70000000000005" cy="167.5" r="14" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="475.7" y="162.0" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="475.7,162.0 483.7,168.5 491.7,162.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="418.0" cy="308.0" r="18" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<circle cx="418.0" cy="308.0" r="14" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="410.0" y="302.5" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="410.0,302.5 418.0,309.0 426.0,302.5" fill="none" stroke="#000" stroke-width="1.1"/>
+<polygon points="254.2,281.0 281.2,308.0 254.2,335.0 227.2,308.0" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<polyline points="245.2,299.0 263.2,317.0" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="245.2,317.0 263.2,299.0" fill="none" stroke="#000" stroke-width="3"/>
+<circle cx="254.2" cy="415.91999999999996" r="18" fill="#fff" stroke="#000" stroke-width="4.5"/>
+<rect x="605.0" y="136.5" width="94.0" height="62.0" rx="11" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="652.0" y="164.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Оплатить</text>
+<text x="652.0" y="180.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">заказ</text>
+<polygon points="850.0000000000001,140.5 877.0000000000001,167.5 850.0000000000001,194.5 823.0000000000001,167.5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="850.0000000000001" cy="167.5" r="12" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="850.0000000000001" cy="167.5" r="9" fill="none" stroke="#000" stroke-width="1.1"/>
+<polygon points="850.0,161.5 855.7,165.6 853.5,172.4 846.5,172.4 844.3,165.6" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="1183.0" cy="167.5" r="18" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<circle cx="1183.0" cy="167.5" r="14" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="1175.0" y="162.0" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="1175.0,162.0 1183.0,168.5 1191.0,162.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<circle cx="850.0000000000001" cy="308.0" r="18" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<circle cx="850.0000000000001" cy="308.0" r="14" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="842.0" y="302.5" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polyline points="842.0,302.5 850.0,309.0 858.0,302.5" fill="none" stroke="#000" stroke-width="1.1"/>
+<polygon points="926.5,281.0 953.5,308.0 926.5,335.0 899.5,308.0" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<polyline points="917.5,299.0 935.5,317.0" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="917.5,317.0 935.5,299.0" fill="none" stroke="#000" stroke-width="3"/>
+<polygon points="1025.5,281.0 1052.5,308.0 1025.5,335.0 998.5,308.0" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<polyline points="1016.5,299.0 1034.5,317.0" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="1016.5,317.0 1034.5,299.0" fill="none" stroke="#000" stroke-width="3"/>
+<polygon points="1025.5,380.4 1052.5,407.4 1025.5,434.4 998.5,407.4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<polyline points="1016.5,398.4 1034.5,416.4" fill="none" stroke="#000" stroke-width="3"/>
+<polyline points="1016.5,416.4 1034.5,398.4" fill="none" stroke="#000" stroke-width="3"/>
+<circle cx="1273" cy="167.5" r="18" fill="#fff" stroke="#000" stroke-width="4.5"/>
+<circle cx="1097.5" cy="357.7" r="18" fill="#fff" stroke="#000" stroke-width="4.5"/>
+<path d="M 1238.2 320.24 H 1259.2 L 1268.2 329.24 V 358.24 H 1238.2 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="1259.2,320.2 1259.2,329.2 1268.2,329.2" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="106.6" y="546.0" width="144.0" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="106.6" y="546.0" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="186.6" y="578.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F2.1</text>
+<text x="186.6" y="594.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Афиша</text>
+<rect x="283.0" y="546.0" width="216.0" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="283.0" y="546.0" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="399.0" y="578.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F2.2</text>
+<text x="399.0" y="594.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Бронирование</text>
+<rect x="554.8" y="546.0" width="100.8" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="554.8" y="546.0" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="613.2" y="570.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F3.1</text>
+<text x="613.2" y="586.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Запрос</text>
+<text x="613.2" y="602.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">оплаты</text>
+<rect x="670.0" y="546.0" width="142.2" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="670.0" y="546.0" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="749.1" y="570.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F3.2</text>
+<text x="749.1" y="586.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Решение о</text>
+<text x="749.1" y="602.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">списании</text>
+<rect x="980.5" y="546.0" width="256.5" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="980.5" y="546.0" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="1116.8" y="578.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F3.3</text>
+<text x="1116.8" y="594.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Выдача билетов</text>
+<rect x="823.9" y="546.0" width="137.7" height="72.0" fill="#eef4fc" stroke="#000" stroke-width="1.7"/>
+<rect x="823.9" y="546.0" width="16" height="72.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="900.7" y="570.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">F3.4</text>
+<text x="900.7" y="586.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Снятие</text>
+<text x="900.7" y="602.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">брони</text>
+<rect x="553.0" y="676.0" width="756.0" height="56.0" fill="#fbfbfb" stroke="#000" stroke-width="1.7"/>
+<rect x="553.0" y="676.0" width="16" height="56.0" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/>
+<text x="939.0" y="708.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">Платёжный эмулятор</text>
+<rect x="80.3" y="187.6" width="43.3" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="103.0" y="200.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Старт</text>
+<rect x="224.9" y="245.7" width="56.7" height="33.3" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="254.2" y="258.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Выбрать</text>
+<text x="254.2" y="273.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">заново?</text>
+<rect x="278.2" y="407.3" width="43.3" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="280.2" y="420.2" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Конец</text>
+<rect x="430.9" y="109.6" width="76.7" height="33.3" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="432.9" y="122.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Ответ</text>
+<text x="432.9" y="136.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">на заявку?</text>
+<rect x="425.9" y="331.0" width="43.4" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="427.9" y="343.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Отказ</text>
+<rect x="491.6" y="190.5" width="43.4" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="493.6" y="203.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Бронь</text>
+<rect x="771.8" y="109.6" width="63.4" height="33.3" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="835.2" y="122.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#000" font-weight="normal" font-style="normal">Итог</text>
+<text x="835.2" y="136.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#000" font-weight="normal" font-style="normal">покупки?</text>
+<rect x="796.8" y="268.5" width="43.4" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="840.1" y="281.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#000" font-weight="normal" font-style="normal">Отказ</text>
+<rect x="893.8" y="260.1" width="63.4" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="926.5" y="273.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Причина?</text>
+<rect x="1038.3" y="264.5" width="76.7" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1040.3" y="277.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Повторить?</text>
+<rect x="954.0" y="349.5" width="56.7" height="33.3" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1010.6" y="362.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#000" font-weight="normal" font-style="normal">Выбрать</text>
+<text x="1010.6" y="376.8" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#000" font-weight="normal" font-style="normal">заново?</text>
+<rect x="1121.5" y="349.1" width="43.3" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1123.5" y="362.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Конец</text>
+<rect x="1147.0" y="128.6" width="70.0" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1183.0" y="141.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Результат</text>
+<rect x="1274.2" y="324.0" width="61.0" height="32.1" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1276.2" y="336.5" font-family="DejaVu Sans" font-size="11" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Билеты и</text>
+<text x="1276.2" y="350.2" font-family="DejaVu Sans" font-size="11" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">возвраты</text>
+<rect x="1297.0" y="158.9" width="43.3" height="19.0" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1299.0" y="171.8" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Конец</text>
+<rect x="210.8" y="288.1" width="23.3" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="223.4" y="301.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#333333" font-weight="normal" font-style="normal">да</text>
+<rect x="260.2" y="344.1" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="262.2" y="357.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">нет</text>
+<rect x="953.3" y="311.1" width="43.4" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="976.0" y="324.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#333333" font-weight="normal" font-style="normal">отказ</text>
+<rect x="861.8" y="344.1" width="56.7" height="33.3" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="918.5" y="357.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">бронь</text>
+<text x="918.5" y="371.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">истекла</text>
+<rect x="994.2" y="246.1" width="23.3" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1017.5" y="259.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">да</text>
+<rect x="1064.5" y="288.1" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1066.5" y="301.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">нет</text>
+<rect x="1031.5" y="443.5" width="23.3" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1033.5" y="456.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">да</text>
+<rect x="1064.5" y="410.5" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1066.5" y="423.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">нет</text>
+<rect x="134.7" y="363.6" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="164.7" y="376.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P06</text>
+<rect x="201.7" y="363.6" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="203.7" y="376.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P07</text>
+<rect x="290.9" y="363.6" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="320.9" y="376.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P08</text>
+<rect x="489.7" y="357.1" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="491.7" y="370.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P09</text>
+<rect x="424.0" y="427.4" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="426.0" y="440.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P09</text>
+<rect x="510.9" y="562.1" width="30.0" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="526.9" y="575.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#333333" font-weight="normal" font-style="normal">I02</text>
+<rect x="564.5" y="638.4" width="30.0" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="594.5" y="651.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P10</text>
+<rect x="686.0" y="638.4" width="30.0" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="716.0" y="651.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P11</text>
+<rect x="779.5" y="638.4" width="30.0" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="781.5" y="651.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P27</text>
+<rect x="1018.0" y="638.4" width="30.0" height="18.9" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1020.0" y="651.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P29</text>
+<rect x="757.1" y="418.4" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="787.1" y="431.3" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P12</text>
+<rect x="1189.0" y="357.1" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="1191.0" y="370.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P12</text>
+<rect x="910.4" y="430.1" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="926.4" y="443.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#333333" font-weight="normal" font-style="normal">P12</text>
+<rect x="846.0" y="500.0" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="848.0" y="512.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#333333" font-weight="normal" font-style="normal">P12</text>
+<rect x="584.0" y="363.6" width="30.0" height="18.9" fill="#fbfbfb" fill-opacity="0.88"/>
+<text x="614.0" y="376.6" font-family="DejaVu Sans" font-size="11.5" text-anchor="end" fill="#333333" font-weight="normal" font-style="normal">P34</text>
+<text x="16.0" y="787.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">P06–P07  Афиша и места       P08–P09  Заявка и ответ о брони       I02  Бронь к оплате       P34  Запрос оплаты       P12  Итог покупки</text>
+<text x="16.0" y="802.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">P10–P11  Авторизация суммы и результат       P27  Списание или отмена блокировки       P29  Окончательный результат операции</text>
+</svg>

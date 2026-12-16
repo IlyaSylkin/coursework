@@ -18,10 +18,12 @@
 <polygon points="389.0,533.0 384.0,522.0 394.0,522.0" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.2"/>
 <polyline points="411.0,533.0 411.0,367.0" fill="none" stroke="#2e8b3d" stroke-width="1.5"/>
 <polygon points="411.0,357.0 416.0,368.0 406.0,368.0" fill="#2e8b3d" stroke="#2e8b3d" stroke-width="1.2"/>
-<text x="381.0" y="422.0" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#1f5fbf" font-weight="normal" font-style="normal">Q05 Запись попытки</text>
-<text x="381.0" y="435.5" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#1f5fbf" font-weight="normal" font-style="normal">и команды списания</text>
-<text x="381.0" y="454.4" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#2e8b3d" font-weight="normal" font-style="normal">A05 Попытка с</text>
-<text x="381.0" y="467.9" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#2e8b3d" font-weight="normal" font-style="normal">ключом списания</text>
+<text x="381.0" y="408.5" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#1f5fbf" font-weight="normal" font-style="normal">Q05 Итог</text>
+<text x="381.0" y="422.0" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#1f5fbf" font-weight="normal" font-style="normal">авторизации и</text>
+<text x="381.0" y="435.5" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#1f5fbf" font-weight="normal" font-style="normal">следующее задание</text>
+<text x="381.0" y="454.4" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#2e8b3d" font-weight="normal" font-style="normal">A05 Списание,</text>
+<text x="381.0" y="467.9" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#2e8b3d" font-weight="normal" font-style="normal">снятие блокировки</text>
+<text x="381.0" y="481.4" font-family="DejaVu Sans" font-size="11" text-anchor="end" fill="#2e8b3d" font-weight="normal" font-style="normal">или отказ</text>
 <path d="M 588.0 542 V 616 A 68.0 9 0 0 0 724.0 616 V 542" fill="#e9e9e9" stroke="#000" stroke-width="1.3"/>
 <ellipse cx="656.0" cy="542" rx="68.0" ry="9" fill="#e9e9e9" stroke="#000" stroke-width="1.3"/>
 <text x="656.0" y="566.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="bold" font-style="normal">БД2</text>
@@ -68,9 +70,9 @@
 <rect x="172.0" y="318.5" width="16" height="11" fill="#fff" stroke="#000" stroke-width="1.1"/>
 <polyline points="172.0,318.5 180.0,325.0 188.0,318.5" fill="none" stroke="#000" stroke-width="1.1"/>
 <rect x="378.0" y="291.0" width="300.0" height="66.0" rx="11" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
-<text x="528.0" y="312.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Проверить авторизацию и срок</text>
-<text x="528.0" y="328.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">При живой брони: held → paying</text>
-<text x="528.0" y="344.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">и сохранить команду списания [K5]</text>
+<text x="528.0" y="312.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Записать итог авторизации [K5]</text>
+<text x="528.0" y="328.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Для живой брони — paying и capture</text>
+<text x="528.0" y="344.5" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="normal" font-style="normal">Для истёкшей — задание void</text>
 <polygon points="876.0,297.0 903.0,324.0 876.0,351.0 849.0,324.0" fill="#fff" stroke="#000" stroke-width="1.5"/>
 <polyline points="867.0,315.0 885.0,333.0" fill="none" stroke="#000" stroke-width="3"/>
 <polyline points="867.0,333.0 885.0,315.0" fill="none" stroke="#000" stroke-width="3"/>
@@ -105,9 +107,9 @@
 <rect x="888.9" y="429.1" width="143.4" height="33.3" fill="#eef4fc" fill-opacity="0.88"/>
 <text x="890.9" y="442.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Сумма</text>
 <text x="890.9" y="456.4" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">заблокирована (P11)?</text>
-<rect x="1178.4" y="308.2" width="130.1" height="33.3" fill="#eef4fc" fill-opacity="0.88"/>
-<text x="1180.4" y="321.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Списание запрошено</text>
-<text x="1180.4" y="335.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">после COMMIT</text>
+<rect x="1178.4" y="308.2" width="136.7" height="33.3" fill="#eef4fc" fill-opacity="0.88"/>
+<text x="1180.4" y="321.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Списание по таймеру</text>
+<text x="1180.4" y="335.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">с прежним ключом</text>
 <rect x="1688.8" y="471.2" width="70.0" height="33.3" fill="#eef4fc" fill-opacity="0.88"/>
 <text x="1690.8" y="484.1" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">Отказ</text>
 <text x="1690.8" y="498.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#000" font-weight="normal" font-style="normal">отправлен</text>

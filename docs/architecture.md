@@ -2,7 +2,7 @@
 
 ## 3.1. Распределение ответственности и группы данных
 
-Веб-приложение на Python 3.12 использует FastAPI и Psycopg 3 [5]. Docker Compose запускает PostgreSQL 17, сервис миграций, приложение и учебный платёжный эмулятор (рисунок 6 приложения А).
+Веб-приложение на Python 3.12 использует FastAPI и Psycopg 3 [5]. Docker Compose запускает PostgreSQL 17, сервис миграций, приложение и учебный платёжный эмулятор (рисунок 4 приложения А).
 
 FastAPI проверяет входные данные и JWT, разбирает CSV и передаёт команды эмулятору. PostgreSQL выполняет составные операции, проверяет ограничения, ведёт аудит и рассчитывает отчёты. Такой выбор позволяет проверять конкурирующие операции там, где хранится общее состояние [4].
 
@@ -12,12 +12,12 @@ FastAPI проверяет входные данные и JWT, разбирае�
 | --- | --- |
 | Каталог и рассадка | `users`, `organizers`, `organizer_members`, `venues`, `venue_zones`, `seats`, `events`, `event_organizers`, `event_zones`, `event_seats`, `promo_codes`. |
 | Продажи и билеты | `orders`, `order_items`, `tickets`. |
-| Денежные операции | `payments`, `refunds`, `refund_attempts`, `event_cancellations`. |
+| Денежные операции | `payments`, `payment_operations`, `refunds`, `refund_attempts`, `event_cancellations`. |
 | Аудит и служебные | `audit_log` (триггерный аудит `events` и `orders`), `schema_migrations`. |
 
 ## 3.2. Границы транзакций и конкурентный доступ
 
-До HTTP-запроса система сохраняет команду с ключом идемпотентности. Ответ эмулятора фиксируется в следующей транзакции. Сетевой вызов выполняется без удержания блокировок PostgreSQL.
+До HTTP-запроса система сохраняет команду с ключом идемпотентности. Ответ эмулятора фиксируется в следующей транзакции. Обработчик выбирает готовую команду payment_operations через FOR UPDATE SKIP LOCKED и назначает время повтора до выхода из транзакции. При сетевом вызове блокировки PostgreSQL уже сняты.
 
 <!-- table: Атомарные бизнес-операции в PostgreSQL -->
 
@@ -26,7 +26,7 @@ FastAPI проверяет входные данные и JWT, разбирае�
 | Публикация (`publish_event`) | Проверка наличия мест и отсутствия пересечения по времени на площадке, перевод в `published` | `FOR UPDATE` на `events`, `FOR NO KEY UPDATE` на `venues` |
 | Бронирование (`book_order`) | Создание заказа и всех позиций с расчётом скидки и сроком 15 мин | `FOR SHARE` на `events` + уникальный индекс `uq_occupied_event_seat` |
 | Истечение брони (`expire_orders`) | Перевод просроченных `held`-заказов и их позиций в `expired` | `FOR UPDATE SKIP LOCKED` на `orders` |
-| Подготовка списания (`record_authorization`) | Проверка срока брони, перевод заказа в `paying` и генерация `capture_key` | `FOR UPDATE` на `orders` и `payments` |
+| Подготовка списания (`record_authorization`) | Проверка срока брони, перевод заказа в `paying` и создание задания capture с ключом | `FOR UPDATE` на `orders` и `payments` |
 | Фиксация списания (`record_capture`) | Статус `captured`, выпуск билетов по действующим позициям и создание возврата по отменённым | `FOR SHARE` на `events`, `FOR UPDATE` на `orders`, `payments`, `order_items` |
 | Принятие возврата (`request_refund`) | Расчёт ставки (100/50/30 %), аннулирование билета (`void`), освобождение места (`returned`) и запись в `refunds` | `FOR SHARE` на `events`, `FOR UPDATE` на `orders`, `payments`, `tickets` |
 | Отмена события (`cancel_event`) | Статус cancelled закрывает продажи. Одновременно создаётся задание в event_cancellations | Блокировка строки мероприятия FOR UPDATE |

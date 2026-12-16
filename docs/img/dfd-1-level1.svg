@@ -228,10 +228,10 @@
 <text x="1551.0" y="1604.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="normal">задания</text>
 <line x1="960.0" y1="1461.0" x2="1400.0" y2="1461.0" stroke="#1f5fbf" stroke-width="1.4"/>
 <polygon points="1410.0,1461.0 1399.0,1465.5 1399.0,1456.5" fill="#1f5fbf"/>
-<text x="1185.0" y="1456.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q05 Запись попытки и команды списания</text>
+<text x="1185.0" y="1456.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q05 Итог авторизации и следующее задание</text>
 <line x1="1410.0" y1="1498.0" x2="970.0" y2="1498.0" stroke="#2e8b3d" stroke-width="1.4"/>
 <polygon points="960.0,1498.0 971.0,1493.5 971.0,1502.5" fill="#2e8b3d"/>
-<text x="1185.0" y="1493.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A05 Попытка с ключом списания</text>
+<text x="1185.0" y="1493.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A05 Списание, снятие блокировки или отказ</text>
 <line x1="960.0" y1="1535.0" x2="1400.0" y2="1535.0" stroke="#1f5fbf" stroke-width="1.4"/>
 <polygon points="1410.0,1535.0 1399.0,1539.5 1399.0,1530.5" fill="#1f5fbf"/>
 <text x="1185.0" y="1530.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q26 Отметка платежа по результату списания</text>
@@ -246,7 +246,7 @@
 <text x="1185.0" y="1641.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A28 Номера распоряжений по позициям</text>
 <line x1="960.0" y1="1683.0" x2="1400.0" y2="1683.0" stroke="#1f5fbf" stroke-width="1.4"/>
 <polygon points="1410.0,1683.0 1399.0,1687.5 1399.0,1678.5" fill="#1f5fbf"/>
-<text x="1185.0" y="1678.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q31 Запись попытки и ключа создания</text>
+<text x="1185.0" y="1678.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">Q31 Запись попытки и задания авторизации</text>
 <line x1="1410.0" y1="1720.0" x2="970.0" y2="1720.0" stroke="#2e8b3d" stroke-width="1.4"/>
 <polygon points="960.0,1720.0 971.0,1715.5 971.0,1724.5" fill="#2e8b3d"/>
 <text x="1185.0" y="1715.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">A31 ID попытки и сумма</text>

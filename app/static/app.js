@@ -164,7 +164,9 @@ function showOrder(order) {
   ui('h3', `Заказ № ${order.id} · ${states[order.status]}`, receipt);
   ui('p', `${money.format(order.amount)}${order.status === 'held' ? ` · бронь до ${dateTime(order.held_until)}` : ''}`, receipt);
   const pending = ['created', 'accepted', 'voiding'].includes(order.payment?.status);
-  if (order.status === 'held' && !pending) {
+  if (order.payment?.needs_review) {
+    ui('p', 'Платёж требует проверки. Не оплачивайте повторно. Обратитесь в поддержку с номером заказа.', receipt);
+  } else if (order.status === 'held' && !pending) {
     action('Оплатить в эмуляторе', receipt, async () => {
       await api(`/orders/${order.id}/pay`, {method: 'POST', body: {}});
       await refreshOrder(order.id);
@@ -187,7 +189,8 @@ function showOrder(order) {
   for (const refund of order.refunds) {
     ui('p', `Возврат № ${refund.id} · ${money.format(refund.amount)} · ${refund.status === 'done' ? 'Подтверждён' : 'В обработке'}`, receipt);
   }
-  if (pending || order.status === 'paying' || order.refunds.some((refund) => refund.status === 'pending')) {
+  const processingPayment = (pending || order.status === 'paying') && !order.payment?.needs_review;
+  if (processingPayment || order.refunds.some((refund) => refund.status === 'pending')) {
     orderRefresh = setTimeout(() => perform(() => refreshOrder(order.id)), 2000);
   }
 }
