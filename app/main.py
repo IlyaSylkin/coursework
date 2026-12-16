@@ -364,7 +364,15 @@ def get_order(conn: psycopg.Connection, user_id: int, order_id: int) -> dict:
         """,
         (order_id,),
     ).fetchall()
-    payment = conn.execute("SELECT id, status FROM payments WHERE order_id = %s ORDER BY id DESC LIMIT 1", (order_id,)).fetchone()
+    payment = conn.execute(
+        """
+        SELECT p.id, p.status, EXISTS (
+            SELECT FROM payment_operations op WHERE op.payment_id = p.id AND op.status = 'review'
+        ) AS needs_review
+        FROM payments p WHERE p.order_id = %s ORDER BY p.id DESC LIMIT 1
+        """,
+        (order_id,),
+    ).fetchone()
     refunds = conn.execute("SELECT id, order_item_id, amount, reason, status FROM refunds WHERE order_id = %s ORDER BY id", (order_id,)).fetchall()
     return {**order, "positions": places, "amount": sum(item["amount"] for item in places),
             "payment": payment, "refunds": refunds}

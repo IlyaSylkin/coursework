@@ -116,11 +116,16 @@ class MoneyTest(unittest.TestCase):
                 conn.execute("UPDATE events SET status = 'published' WHERE id = %s", (event,))
             order = conn.execute("SELECT book_order(%s, %s)", (buyer, seats)).fetchone()[0]
             payment = conn.execute("SELECT request_payment(%s, %s)", (order, buyer)).fetchone()[0]
-            conn.execute("UPDATE payments SET provider_txn_id = %s, authorization_key = NULL WHERE id = %s", (f"manual-{uuid.uuid4()}", payment))
+            conn.execute("UPDATE payments SET provider_txn_id = %s WHERE id = %s", (f"manual-{uuid.uuid4()}", payment))
             conn.execute("SELECT record_authorization(%s, true)", (payment,))
+            # Результат в этом тесте передаём вручную после отмены события.
+            conn.execute("""
+                UPDATE payment_operations SET next_action_at = 'infinity'
+                WHERE payment_id = %s AND action = 'capture'
+            """, (payment,))
         with psycopg.connect(booking.DSN) as conn:
             self.assertEqual(conn.execute("SELECT status FROM orders WHERE id = %s", (order,)).fetchone()[0], "paying")
-            self.assertIsNotNone(conn.execute("SELECT capture_key FROM payments WHERE id = %s", (payment,)).fetchone()[0])
+            self.assertIsNotNone(conn.execute("SELECT idempotency_key FROM payment_operations WHERE payment_id = %s AND action = 'capture'", (payment,)).fetchone()[0])
             conn.execute("SELECT cancel_event(%s, %s, 'Тест отмены во время списания')", (events[0], organizer))
             conn.execute("SELECT process_cancellation(%s)", (events[0],))
             self.assertEqual(conn.execute("SELECT count(*) FROM refunds WHERE order_id = %s", (order,)).fetchone()[0], 0)

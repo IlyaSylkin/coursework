@@ -26,7 +26,8 @@ WITH returned AS (
     GROUP BY payment_id
 )
 SELECT p.id AS payment_id, p.status,
-       p.capture_key IS NOT NULL AS capture_requested,
+       EXISTS (SELECT FROM payment_operations op
+               WHERE op.payment_id = p.id AND op.action = 'capture') AS capture_requested,
        CASE WHEN p.status = 'captured' THEN p.amount ELSE 0 END AS charged,
        coalesce(r.pending, 0) AS pending, coalesce(r.done, 0) AS returned,
        CASE WHEN p.status = 'captured' THEN p.amount ELSE 0 END - coalesce(r.done, 0) AS net
@@ -35,7 +36,16 @@ LEFT JOIN returned r ON r.payment_id = p.id
 WHERE p.order_id = :'order_id'::integer
 ORDER BY p.id;
 
-\echo 3. Обязательства и отдельные попытки
+\echo 3. Отправки по операциям одного платежа
+SELECT op.payment_id, op.action, op.status, left(op.idempotency_key::text, 8) AS key_prefix,
+       op.created_at, op.send_count,
+       op.first_sent_at, op.last_sent_at, op.next_action_at, op.failure_reason
+FROM payment_operations op
+JOIN payments p ON p.id = op.payment_id
+WHERE p.order_id = :'order_id'::integer
+ORDER BY p.id, op.created_at, op.action;
+
+\echo 4. Обязательства и отдельные попытки
 SELECT r.id AS refund_id, r.order_item_id AS item_id, r.reason, r.amount,
        r.status AS refund_status, a.id AS attempt_id, a.status AS attempt_status, a.send_count
 FROM refunds r
@@ -43,7 +53,7 @@ LEFT JOIN refund_attempts a ON a.refund_id = r.id
 WHERE r.order_id = :'order_id'::integer
 ORDER BY r.id, a.id;
 
-\echo 4. Аудит заказа и связанных мероприятий
+\echo 5. Аудит заказа и связанных мероприятий
 SELECT a.id, a.entity, a.entity_id, a.operation,
        a.old_data ->> 'status' AS previous, a.new_data ->> 'status' AS current_status,
        a.actor_user_id

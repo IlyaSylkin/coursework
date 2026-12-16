@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
-# Две истории схемы, отдельный одноразовый PostgreSQL без портов и рабочих томов.
+# Проверка обновления схемы с возвратами в одноразовом PostgreSQL.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-for revision in b7d4348 d6636e6; do
-    git cat-file -e "$revision:db/setup.sql"
-done
-
 container=$(docker run --rm -d --network none -e POSTGRES_HOST_AUTH_METHOD=trust \
     -v "$PWD/db:/database:ro" postgres:17)
 trap 'docker stop --timeout 2 "$container" >/dev/null' EXIT
@@ -17,39 +13,120 @@ done
 run_sql() {
     docker exec -i "$container" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$@"
 }
-for revision in b7d4348 d6636e6; do
-    git archive "$revision" db | docker exec -i "$container" tar -xf - -C /tmp
-    docker exec "$container" createdb -U postgres "$revision"
-    run_sql "$revision" -f /tmp/db/setup.sql -f /tmp/db/seed_scenarios.sql
-    run_sql "$revision" <<'SQL'
-CREATE TEMP TABLE saved AS SELECT id, order_id, amount, status FROM payments;
-SELECT to_regclass('public.artists') IS NOT NULL AS old_release \gset
-\if :old_release
-    INSERT INTO artists (full_name) VALUES ('Тест');
-    INSERT INTO event_artists SELECT min(id), 1 FROM events;
-    UPDATE payments SET provider = 'yookassa_test', provider_txn_id = 'emulator-old',
-        return_url = 'test', external_payment_id = 'external-1' WHERE id = 1;
-\endif
+
+docker exec "$container" createdb -U postgres refund_upgrade
+run_sql refund_upgrade -f /database/migrations/001_initial.sql -f /database/migrations/002_booking.sql
+run_sql refund_upgrade <<'SQL'
+-- До версии 003 на позицию можно оформить только один возврат.
+INSERT INTO venues (name, city, latitude, longitude) VALUES ('Зал', 'Москва', 55, 37);
+INSERT INTO events (venue_id, name, sales_start, sales_end, starts_at, ends_at)
+VALUES (1, 'Джаз', now() - interval '1 day', now() + interval '7 days',
+        now() + interval '8 days', now() + interval '9 days');
+INSERT INTO event_zones (event_id, name, price) VALUES (1, 'Партер', 100);
+INSERT INTO event_seats (event_zone_id, row_no, seat_no) VALUES (1, 1, 1);
+INSERT INTO orders (contact_phone, status, held_until) VALUES ('123', 'paid', now() + interval '15 minutes');
+INSERT INTO order_items (order_id, event_seat_id, holder_first_name, holder_last_name, price, status)
+VALUES (1, 1, 'Иван', 'Иванов', 100, 'returned');
+INSERT INTO payments (order_id, provider_txn_id, status, amount, captured_at)
+VALUES (1, 'demo', 'captured', 100, now());
+INSERT INTO refunds (order_item_id, payment_id, order_id, rate, amount, status, completed_at)
+VALUES (1, 1, 1, 50, 50, 'done', now());
+SELECT id, order_item_id, amount, status FROM refunds;
+
+\i /database/setup.sql
+UPDATE events SET status = 'cancelled' WHERE id = 1;
+SELECT register_refund(1, 1, 'event_cancelled', 100, 50);
+\i /database/setup.sql
+SELECT id, order_item_id, amount, status, reason FROM refunds ORDER BY id;
+DO $$
+BEGIN
+    ASSERT (SELECT array_agg(version ORDER BY version) FROM schema_migrations) = ARRAY[1,2,3,4,5,6,7,8];
+    ASSERT to_regprocedure('public.guard_event_layout()') IS NOT NULL;
+    ASSERT (SELECT count(*) FROM pg_views WHERE schemaname = 'public' AND viewname LIKE 'report_%') = 8;
+    ASSERT (SELECT count(*) FROM payments) = 1;
+    ASSERT NOT EXISTS (SELECT FROM payment_operations WHERE status = 'pending');
+    ASSERT EXISTS (SELECT FROM payments WHERE id = 1 AND order_id = 1 AND status = 'captured' AND amount = 100);
+    ASSERT (SELECT count(*) FROM refunds) = 2;
+    ASSERT EXISTS (SELECT FROM refunds WHERE id = 1 AND order_item_id = 1 AND payment_id = 1
+                   AND reason = 'customer_request' AND amount = 50 AND status = 'done');
+    ASSERT EXISTS (SELECT FROM refunds WHERE order_item_id = 1 AND payment_id = 1
+                   AND reason = 'event_cancelled' AND amount = 50 AND status = 'pending');
+END $$;
+SQL
+
+# Обновление с 006 при уже поставленных командах. Сверяем все исходные атрибуты.
+docker exec "$container" createdb -U postgres payment_upgrade
+for script in db/migrations/00[1-6]_*.sql; do
+    run_sql payment_upgrade -f "/database/migrations/${script##*/}"
+done
+run_sql payment_upgrade <<'SQL'
+INSERT INTO orders (contact_phone, held_until)
+SELECT n::text, now() + interval '15 minutes' FROM generate_series(1, 4) AS n;
+INSERT INTO payments (order_id, provider_txn_id, status, amount, capture_key, capture_requested_at)
+VALUES (1, 'emulator-a', 'created', 100, NULL, NULL),
+       (2, 'emulator-b', 'accepted', 200, gen_random_uuid(), now()),
+       (3, 'emulator-c', 'voiding', 300, NULL, NULL);
+INSERT INTO payments (order_id, provider_txn_id, status, amount, authorization_key)
+VALUES (4, 'fixture-paying', 'accepted', 400, NULL);
+CREATE TEMP TABLE saved AS
+SELECT id, order_id, provider_txn_id, status, amount, created_at, captured_at FROM payments;
+CREATE TEMP TABLE keys AS
+SELECT id, authorization_key, capture_key, capture_requested_at FROM payments;
 \i /database/setup.sql
 \i /database/setup.sql
 DO $$
 BEGIN
-    ASSERT (SELECT array_agg(version ORDER BY version) FROM schema_migrations) = ARRAY[1,2,3,4,5,6,8];
-    ASSERT to_regclass('public.v_draft_events') IS NULL;
-    ASSERT to_regclass('public.artists') IS NULL;
-    ASSERT to_regprocedure('public.request_checkout(integer,integer,text)') IS NULL;
-    ASSERT to_regprocedure('public.guard_event_layout()') IS NOT NULL;
-    ASSERT (SELECT count(*) FROM pg_views WHERE schemaname = 'public' AND viewname LIKE 'report_%') = 8;
-    ASSERT NOT EXISTS (
-        SELECT FROM saved s FULL JOIN payments p USING (id)
-        WHERE (s.order_id, s.amount, s.status) IS DISTINCT FROM (p.order_id, p.amount, p.status)
-    );
-    IF current_database() = 'b7d4348' THEN
-        ASSERT (SELECT count(*) FROM coursework_legacy.event_artists) = 1;
-        ASSERT (SELECT external_payment_id FROM coursework_legacy.payment_details WHERE id = 1) = 'external-1';
-        ASSERT (SELECT provider_txn_id FROM payments WHERE id = 1) NOT LIKE 'emulator-%';
-    END IF;
+    ASSERT NOT EXISTS ((TABLE payments EXCEPT TABLE saved) UNION ALL (TABLE saved EXCEPT TABLE payments));
+    ASSERT (SELECT array_agg(action ORDER BY payment_id) FROM payment_operations WHERE status = 'pending')
+        = ARRAY['authorize', 'capture', 'void'];
+    ASSERT (SELECT bool_and(send_count = 0 AND first_sent_at = created_at AND last_sent_at IS NULL)
+            FROM payment_operations WHERE status = 'pending');
+    ASSERT (SELECT bool_and(op.idempotency_key = CASE WHEN action = 'capture' THEN k.capture_key
+                                                     ELSE k.authorization_key END)
+            FROM payment_operations op JOIN keys k ON k.id = op.payment_id);
+    ASSERT (SELECT op.created_at = k.capture_requested_at FROM payment_operations op
+            JOIN keys k ON k.id = op.payment_id WHERE op.payment_id = 2 AND action = 'capture');
+    ASSERT NOT EXISTS (SELECT FROM payment_operations WHERE payment_id = 4);
 END $$;
 SQL
-    echo "$revision OK"
+
+# В 007 уже есть отправленные запросы. Повтор после обновления должен сохранить
+# их ключи, счётчики, расписание и прежнюю границу в 24 часа.
+docker exec "$container" createdb -U postgres operation_upgrade
+for script in db/migrations/00[1-7]_*.sql; do
+    run_sql operation_upgrade -f "/database/migrations/${script##*/}"
 done
+run_sql operation_upgrade <<'SQL'
+INSERT INTO orders (contact_phone, held_until)
+SELECT n::text, now() + interval '15 minutes' FROM generate_series(1, 4) AS n;
+INSERT INTO payments (order_id, provider_txn_id, status, amount)
+SELECT id, 'emulator-' || id, 'created', 100 FROM orders ORDER BY id;
+UPDATE payments SET status = 'accepted', capture_key = gen_random_uuid(),
+    capture_requested_at = now() WHERE id IN (1, 3);
+UPDATE payments SET status = 'voiding' WHERE id = 2;
+UPDATE payment_operations SET first_sent_at = now(), last_sent_at = now(), send_count = 2,
+    retry_until = now() + interval '24 hours', next_action_at = now() + interval '1 minute'
+WHERE status = 'pending' AND payment_id <> 4;
+UPDATE payments SET status = 'captured', captured_at = now() WHERE id = 3;
+CREATE TEMP TABLE expected AS
+SELECT op.payment_id, op.action, op.status, op.send_count, op.first_sent_at, op.last_sent_at,
+       op.next_action_at, op.failure_reason, op.retry_until,
+       CASE WHEN op.action = 'capture' THEN p.capture_key ELSE p.authorization_key END AS idempotency_key
+FROM payment_operations op JOIN payments p ON p.id = op.payment_id;
+\i /database/setup.sql
+CREATE TEMP TABLE migrated AS TABLE payment_operations;
+\i /database/setup.sql
+DO $$
+BEGIN
+    ASSERT NOT EXISTS ((TABLE migrated EXCEPT TABLE payment_operations)
+                        UNION ALL (TABLE payment_operations EXCEPT TABLE migrated));
+    ASSERT (SELECT count(*) FROM payment_operations) = 7;
+    ASSERT NOT EXISTS (
+        TABLE expected EXCEPT
+        SELECT payment_id, action, status, send_count, first_sent_at, last_sent_at,
+               next_action_at, failure_reason, first_sent_at + interval '24 hours', idempotency_key
+        FROM payment_operations
+    );
+END $$;
+SQL
+echo "001–008 OK"

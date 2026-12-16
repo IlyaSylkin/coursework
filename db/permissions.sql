@@ -23,8 +23,11 @@ GRANT EXECUTE ON FUNCTION publish_event(integer, integer), book_order(integer, i
 GRANT SELECT, INSERT ON payments, refunds, refund_attempts, event_cancellations, tickets TO coursework_app;
 -- Отзываем широкую выдачу предыдущих версий при обновлении существующей БД.
 REVOKE UPDATE ON payments, refunds, refund_attempts, event_cancellations, tickets FROM coursework_app;
-GRANT UPDATE (status, captured_at, capture_key, capture_requested_at)
+GRANT UPDATE (status, captured_at)
     ON payments TO coursework_app;
+GRANT SELECT, INSERT (payment_id, action) ON payment_operations TO coursework_app;
+GRANT UPDATE (status, send_count, first_sent_at, last_sent_at, next_action_at, failure_reason)
+    ON payment_operations TO coursework_app;
 GRANT UPDATE (status, completed_at) ON refunds TO coursework_app;
 GRANT UPDATE (status, provider_refund_id, failure_reason, first_sent_at, last_sent_at, send_count, next_action_at)
     ON refund_attempts TO coursework_app;

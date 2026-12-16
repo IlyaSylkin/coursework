@@ -1,16 +1,24 @@
 \set ON_ERROR_STOP on
-\if :{?migration_transaction}
-\else
-    BEGIN;
-\endif
+BEGIN;
+
 SELECT to_regclass('public.schema_migrations') IS NULL AS needs_initial \gset
 \if :needs_initial
     \ir migrations/001_initial.sql
 \endif
-SELECT NOT EXISTS (SELECT FROM schema_migrations WHERE version = 2) AS needs_booking,
-       NOT EXISTS (SELECT FROM schema_migrations WHERE version = 3) AS needs_refunds,
-       NOT EXISTS (SELECT FROM schema_migrations WHERE version = 4) AS needs_money_flow,
-       NOT EXISTS (SELECT FROM schema_migrations WHERE version = 8) AS needs_reconcile \gset
+
+SELECT
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 2) AS needs_booking,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 3) AS needs_refunds,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 4) AS needs_money_flow,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 5) AS needs_analytics,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 6) AS needs_seating_integrity,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 7) AS needs_payment_operations,
+    -- В ранней сборке номер 8 был занят служебным скриптом.
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 8)
+        OR EXISTS (SELECT FROM information_schema.columns WHERE table_schema = 'public'
+                   AND table_name = 'payments' AND column_name = 'authorization_key') AS needs_operation_keys
+\gset
+
 \if :needs_booking
     \ir migrations/002_booking.sql
 \endif
@@ -20,22 +28,18 @@ SELECT NOT EXISTS (SELECT FROM schema_migrations WHERE version = 2) AS needs_boo
 \if :needs_money_flow
     \ir migrations/004_money_flow.sql
 \endif
--- 007 зарезервирована за прежней версией защиты рассадки.
-\if :needs_reconcile
-    \ir migrations/008_reconcile.sql
-\endif
-SELECT NOT EXISTS (SELECT FROM schema_migrations WHERE version = 5) AS needs_analytics,
-       NOT EXISTS (SELECT FROM schema_migrations WHERE version = 6) AS needs_seating_integrity \gset
 \if :needs_analytics
     \ir migrations/005_analytics.sql
 \endif
 \if :needs_seating_integrity
     \ir migrations/006_seating_integrity.sql
 \endif
-\if :needs_reconcile
-    INSERT INTO schema_migrations (version) VALUES (8);
+\if :needs_payment_operations
+    \ir migrations/007_payment_operations.sql
 \endif
-\if :{?migration_transaction}
-\else
-    COMMIT;
+
+\if :needs_operation_keys
+    \ir migrations/008_operation_keys.sql
 \endif
+
+COMMIT;

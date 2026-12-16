@@ -1,4 +1,5 @@
 """Отправка сохранённых заданий провайдеру и запись результата."""
+import http.client
 import json
 import logging
 import urllib.error
@@ -20,28 +21,95 @@ def send(url: str, action: str, operation: dict, key) -> dict:
         return json.load(response)
 
 
+def prepare_payment(conn: Connection) -> dict | None:
+    """Резервируем одну отправку до HTTP. После сбоя задание снова станет доступно."""
+    operation = conn.execute(
+        """
+        SELECT op.payment_id, op.action, op.send_count, p.provider_txn_id, p.amount,
+               op.idempotency_key, op.first_sent_at + interval '24 hours' <= now() AS expired
+        FROM payment_operations op
+        JOIN payments p ON p.id = op.payment_id
+        WHERE op.status = 'pending' AND op.next_action_at <= now()
+          AND p.status = CASE op.action WHEN 'authorize' THEN 'created'
+                          WHEN 'capture' THEN 'accepted' ELSE 'voiding' END
+        ORDER BY op.next_action_at, op.payment_id
+        LIMIT 1 FOR UPDATE OF op SKIP LOCKED
+        """
+    ).fetchone()
+    if operation is None:
+        return None
+
+    if operation["expired"]:
+        payment_error(conn, operation, "Окно повтора истекло", review=True)
+        return {**operation, "needs_review": True}
+
+    # Увеличиваем интервал между повторами с 5 секунд до минуты.
+    delay = min(60, 5 * 2 ** min(operation["send_count"], 4))
+    conn.execute(
+        """
+        UPDATE payment_operations
+        SET first_sent_at = coalesce(first_sent_at, now()), last_sent_at = now(),
+            send_count = send_count + 1,
+            next_action_at = least(now() + make_interval(secs => %s),
+                                   coalesce(first_sent_at, now()) + interval '24 hours')
+        WHERE payment_id = %s AND action = %s
+        """,
+        (delay, operation["payment_id"], operation["action"]),
+    )
+    operation["send_count"] += 1
+    return operation
+
+
+def payment_error(conn: Connection, operation: dict, reason: str, *, review: bool) -> None:
+    # Запоздавшая ошибка не должна затереть уже полученный результат или новую отправку.
+    conn.execute(
+        """
+        UPDATE payment_operations
+        SET failure_reason = %s,
+            status = CASE WHEN %s THEN 'review' ELSE 'pending' END,
+            next_action_at = CASE WHEN %s THEN NULL ELSE next_action_at END
+        WHERE payment_id = %s AND action = %s AND status = 'pending' AND send_count = %s
+        """,
+        (reason, review, review, operation["payment_id"], operation["action"], operation["send_count"]),
+    )
+
+
 def process_payments(pool: ConnectionPool, url: str) -> None:
-    with pool.connection() as conn:
-        payments = conn.execute(
-            """
-            SELECT id, status, provider_txn_id, amount, authorization_key, capture_key FROM payments
-            WHERE status IN ('created', 'accepted', 'voiding') AND authorization_key IS NOT NULL
-            ORDER BY id LIMIT 20
-            """
-        ).fetchall()
-    for payment in payments:
-        action = {"created": "authorize", "accepted": "capture", "voiding": "void"}[payment["status"]]
-        key = payment["capture_key"] if action == "capture" else payment["authorization_key"]
-        try:
-            result = send(url, action, payment, key)
-        except (OSError, ValueError):
-            logger.warning("Операция %s ожидает сверки (%s)", payment["id"], action)
-            continue
+    for _ in range(20):
         with pool.connection() as conn:
-            if action == "authorize":
-                conn.execute("SELECT record_authorization(%s, %s)", (payment["id"], result["status"] == "authorized"))
+            operation = prepare_payment(conn)
+        if operation is None:
+            return
+        if operation.get("needs_review"):
+            continue
+
+        action = operation["action"]
+        try:
+            result = send(url, action, operation, operation["idempotency_key"])
+        except urllib.error.HTTPError as exc:
+            permanent = 400 <= exc.code < 500 and exc.code not in {408, 429}
+            with pool.connection() as conn:
+                payment_error(conn, operation, f"Провайдер вернул HTTP {exc.code}", review=permanent)
+            continue
+        except (OSError, ValueError, http.client.HTTPException) as exc:
+            with pool.connection() as conn:
+                payment_error(conn, operation, f"Нет ответа от провайдера ({type(exc).__name__})", review=False)
+            continue
+
+        with pool.connection() as conn:
+            expected = ("authorized", "declined", "canceled") if action == "authorize" else ("succeeded", "canceled")
+            if not isinstance(result, dict) or result.get("id") != operation["provider_txn_id"]:
+                payment_error(conn, operation, "Не совпал идентификатор платежа", review=True)
+            elif result.get("status") == "pending":
+                continue
+            elif result.get("status") not in expected:
+                payment_error(conn, operation, "Неизвестный ответ провайдера", review=True)
+            elif action == "authorize":
+                conn.execute("SELECT record_authorization(%s, %s)",
+                             (operation["payment_id"], result["status"] == "authorized"))
             else:
-                conn.execute("SELECT record_capture(%s, %s)", (payment["id"], result["status"] == "succeeded"))
+                conn.execute("SELECT record_capture(%s, %s)",
+                             (operation["payment_id"], result["status"] == "succeeded"))
 
 
 def process_cancellations(pool: ConnectionPool) -> None:
