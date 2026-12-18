@@ -143,7 +143,10 @@ class BookingTest(unittest.TestCase):
 
         status, spare = api("/api/orders", {"seat_ids": [first]}, competitor_token)
         self.assertEqual(status, 201, spare)
-        with psycopg.connect(DSN) as conn:
+        # Блокировка при проверке FK не должна помешать снятию просроченной брони.
+        with psycopg.connect(DSN) as reader, psycopg.connect(DSN) as conn:
+            reader.execute("SELECT id FROM orders WHERE id = %s FOR KEY SHARE", (spare["id"],))
+            conn.execute("SET LOCAL lock_timeout = '2s'")
             conn.execute("UPDATE orders SET created_at = now() - interval '20 minutes', held_until = now() - interval '5 minutes' WHERE id = %s", (spare["id"],))
             conn.execute("SELECT expire_orders()")
             expired = conn.execute("SELECT status FROM order_items WHERE order_id = %s", (spare["id"],)).fetchone()[0]

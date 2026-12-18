@@ -25,7 +25,7 @@ FastAPI проверяет входные данные и JWT, разбирае�
 | --- | --- | --- |
 | Публикация (`publish_event`) | Проверка наличия мест и отсутствия пересечения по времени на площадке, перевод в `published` | `FOR UPDATE` на `events`, `FOR NO KEY UPDATE` на `venues` |
 | Бронирование (`book_order`) | Создание заказа и всех позиций с расчётом скидки и сроком 15 мин | `FOR SHARE` на `events` + уникальный индекс `uq_occupied_event_seat` |
-| Истечение брони (`expire_orders`) | Перевод просроченных `held`-заказов и их позиций в `expired` | `FOR UPDATE SKIP LOCKED` на `orders` |
+| Истечение брони (`expire_orders`) | Перевод просроченных `held`-заказов и их позиций в `expired` | `FOR NO KEY UPDATE SKIP LOCKED` на `orders` |
 | Подготовка списания (`record_authorization`) | Проверка срока брони, перевод заказа в `paying` и создание задания capture с ключом | `FOR UPDATE` на `orders` и `payments` |
 | Фиксация списания (`record_capture`) | Статус `captured`, выпуск билетов по действующим позициям и создание возврата по отменённым | `FOR SHARE` на `events`, `FOR UPDATE` на `orders`, `payments`, `order_items` |
 | Принятие возврата (`request_refund`) | Расчёт ставки (100/50/30 %), аннулирование билета (`void`), освобождение места (`returned`) и запись в `refunds` | `FOR SHARE` на `events`, `FOR UPDATE` на `orders`, `payments`, `tickets` |

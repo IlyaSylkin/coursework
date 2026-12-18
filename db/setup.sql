@@ -16,7 +16,8 @@ SELECT
     -- В ранней сборке номер 8 был занят служебным скриптом.
     NOT EXISTS (SELECT FROM schema_migrations WHERE version = 8)
         OR EXISTS (SELECT FROM information_schema.columns WHERE table_schema = 'public'
-                   AND table_name = 'payments' AND column_name = 'authorization_key') AS needs_operation_keys
+                   AND table_name = 'payments' AND column_name = 'authorization_key') AS needs_operation_keys,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 9) AS needs_expire_orders
 \gset
 
 \if :needs_booking
@@ -40,6 +41,9 @@ SELECT
 
 \if :needs_operation_keys
     \ir migrations/008_operation_keys.sql
+\endif
+\if :needs_expire_orders
+    \ir migrations/009_expire_orders.sql
 \endif
 
 COMMIT;

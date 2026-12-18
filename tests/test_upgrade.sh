@@ -40,7 +40,7 @@ SELECT register_refund(1, 1, 'event_cancelled', 100, 50);
 SELECT id, order_item_id, amount, status, reason FROM refunds ORDER BY id;
 DO $$
 BEGIN
-    ASSERT (SELECT array_agg(version ORDER BY version) FROM schema_migrations) = ARRAY[1,2,3,4,5,6,7,8];
+    ASSERT (SELECT array_agg(version ORDER BY version) FROM schema_migrations) = ARRAY[1,2,3,4,5,6,7,8,9];
     ASSERT to_regprocedure('public.guard_event_layout()') IS NOT NULL;
     ASSERT (SELECT count(*) FROM pg_views WHERE schemaname = 'public' AND viewname LIKE 'report_%') = 8;
     ASSERT (SELECT count(*) FROM payments) = 1;
@@ -129,4 +129,21 @@ BEGIN
     );
 END $$;
 SQL
-echo "001–008 OK"
+# Обновление с 008 сохраняет заказы и применяет новую функцию снятия брони.
+docker exec "$container" createdb -U postgres expiry_upgrade
+for script in db/migrations/00[1-8]_*.sql; do
+    run_sql expiry_upgrade -f "/database/migrations/${script##*/}"
+done
+run_sql expiry_upgrade <<'SQL'
+INSERT INTO orders (contact_phone, created_at, held_until)
+VALUES ('123', now() - interval '20 minutes', now() - interval '5 minutes');
+\i /database/setup.sql
+\i /database/setup.sql
+DO $$
+BEGIN
+    ASSERT expire_orders() = 1;
+    ASSERT EXISTS (SELECT FROM orders WHERE id = 1 AND status = 'expired');
+    ASSERT expire_orders() = 0;
+END $$;
+SQL
+echo "001–009 OK"
