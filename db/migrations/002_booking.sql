@@ -4,6 +4,7 @@ FROM order_items i
 JOIN event_seats s ON s.id = i.event_seat_id
 JOIN event_zones z ON z.id = s.event_zone_id;
 
+-- Показываем доступность на момент чтения. При бронировании место защищает уникальный индекс.
 CREATE VIEW v_event_seating AS
 SELECT z.event_id, z.name AS zone, z.price, s.id AS event_seat_id, s.row_no, s.seat_no,
        NOT EXISTS (
@@ -16,6 +17,7 @@ LANGUAGE plpgsql AS $$
 DECLARE
     draft events%ROWTYPE;
 BEGIN
+    -- 1. Проверяем права организатора и блокируем событие на время публикации.
     SELECT e.* INTO draft FROM events e
     WHERE e.id = p_event_id AND EXISTS (
         SELECT 1 FROM event_organizers eo
@@ -30,6 +32,7 @@ BEGIN
         RAISE EXCEPTION 'Мероприятие нельзя опубликовать' USING ERRCODE = '23514';
     END IF;
 
+    -- 2. Проверяем наличие мест и минимальную цену во всех зонах.
     IF NOT EXISTS (
         SELECT 1 FROM event_zones z JOIN event_seats s ON s.event_zone_id = z.id
         WHERE z.event_id = p_event_id
@@ -39,7 +42,7 @@ BEGIN
         RAISE EXCEPTION 'Для публикации нужны места с ценой от 1 ₽' USING ERRCODE = '23514';
     END IF;
 
-    -- Сериализуем публикации разных мероприятий на одной площадке.
+    -- 3. По очереди проверяем расписание для всех публикаций на одной площадке.
     PERFORM 1 FROM venues WHERE id = draft.venue_id FOR NO KEY UPDATE;
     IF EXISTS (
         SELECT 1 FROM events e WHERE e.venue_id = draft.venue_id AND e.id <> p_event_id
@@ -61,6 +64,7 @@ DECLARE
     purchase_id integer;
     buyer users%ROWTYPE;
 BEGIN
+    -- 1. Принимаем от 1 до 20 мест без повторов.
     IF p_seats IS NULL OR cardinality(p_seats) NOT BETWEEN 1 AND 20 OR cardinality(p_seats) <> (
         SELECT count(DISTINCT seat) FROM unnest(p_seats) AS seat
     ) THEN
@@ -68,7 +72,8 @@ BEGIN
     END IF;
 
     SELECT * INTO STRICT buyer FROM users WHERE id = p_user_id;
-    -- SHARE совместим с другой бронью и конфликтует с отменой и изменениями события.
+
+    -- 2. FOR SHARE допускает параллельные брони и задерживает отмену события до конца транзакции.
     PERFORM e.id FROM events e
     WHERE e.id IN (
         SELECT z.event_id FROM event_seats s JOIN event_zones z ON z.id = s.event_zone_id
@@ -76,6 +81,7 @@ BEGIN
     ) ORDER BY e.id FOR SHARE;
     booked_at := clock_timestamp();
 
+    -- 3. Проверяем окно продаж для каждого места. Если хотя бы одно не подходит, отклоняем весь набор.
     SELECT sum(z.price) INTO subtotal
     FROM event_seats s JOIN event_zones z ON z.id = s.event_zone_id
     JOIN events e ON e.id = z.event_id
@@ -86,6 +92,7 @@ BEGIN
         RAISE EXCEPTION 'Одно из мест не выставлено на продажу' USING ERRCODE = '23514';
     END IF;
 
+    -- 4. Проверяем срок промокода по московской дате и считаем скидку на весь заказ.
     IF p_promo_code IS NOT NULL THEN
         SELECT * INTO promo FROM promo_codes
         WHERE code = upper(btrim(p_promo_code))
@@ -99,16 +106,18 @@ BEGIN
         END;
     END IF;
 
+    -- 5. Создаём заказ на 15 минут. Билеты появятся после подтверждения списания.
     INSERT INTO orders (user_id, promo_code_id, contact_email, created_at, held_until)
     VALUES (buyer.id, promo.id, buyer.email, booked_at, booked_at + interval '15 minutes')
     RETURNING id INTO purchase_id;
 
-    -- Накопленное округление распределяет скидку с точностью до копейки.
+    -- 6. Разность округлённых накопленных скидок сохраняет общую сумму до копейки.
     WITH priced AS (
         SELECT s.id, z.price, sum(z.price) OVER (ORDER BY s.id) AS running_price
         FROM event_seats s JOIN event_zones z ON z.id = s.event_zone_id
         WHERE s.id = ANY(p_seats)
     )
+    -- 7. Здесь uq_occupied_event_seat разрешает спор за место. Конфликт откатывает весь заказ.
     INSERT INTO order_items (order_id, event_seat_id, holder_first_name, holder_last_name, price, discount)
     SELECT purchase_id, id, buyer.first_name, buyer.last_name, price,
            round(discount_total * running_price / subtotal, 2)
@@ -117,6 +126,7 @@ BEGIN
     RETURN purchase_id;
 END $$;
 
+-- Первая версия снятия брони. В 009 блокировка ослаблена до FOR NO KEY UPDATE.
 CREATE FUNCTION expire_orders(p_limit integer DEFAULT 100) RETURNS integer
 LANGUAGE sql AS $$
     WITH due AS (
@@ -131,6 +141,7 @@ LANGUAGE sql AS $$
     SELECT count(*)::integer FROM expired;
 $$;
 
+-- Списание увеличивает выручку, подтверждённый возврат уменьшает её в день выплаты.
 CREATE VIEW v_event_movements AS
 SELECT loc.event_id, p.captured_at AS booked_at, i.price - i.discount AS amount
 FROM payments p
@@ -142,6 +153,7 @@ SELECT loc.event_id, r.completed_at, -r.amount
 FROM refunds r JOIN v_order_item_locations loc ON loc.order_item_id = r.order_item_id
 WHERE r.status = 'done';
 
+-- Суммируем выплаты до соединения с билетами, чтобы доплата не дублировала строку билета.
 CREATE VIEW v_ticket_register AS
 WITH returned AS (
     SELECT order_item_id, sum(amount) AS amount FROM refunds WHERE status = 'done' GROUP BY order_item_id
@@ -169,6 +181,7 @@ SELECT e.venue_id, e.id AS event_id,
        sum(m.amount) AS net_revenue
 FROM v_event_movements m JOIN events e ON e.id = m.event_id
 GROUP BY e.venue_id, e.id, month;
+-- Уникальная пара позволяет обновлять сводку через REFRESH MATERIALIZED VIEW CONCURRENTLY.
 CREATE UNIQUE INDEX monthly_revenue_key ON mv_monthly_revenue (event_id, month);
 
 INSERT INTO schema_migrations (version) VALUES (2);

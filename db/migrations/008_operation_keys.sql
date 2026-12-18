@@ -67,18 +67,23 @@ DECLARE
     purchase orders%ROWTYPE;
     attempt payments%ROWTYPE;
 BEGIN
+    -- 1. Блокируем сначала заказ, затем платёж. Так авторизация согласуется со снятием брони.
     SELECT o.* INTO STRICT purchase FROM orders o JOIN payments p ON p.order_id = o.id
     WHERE p.id = p_payment_id FOR UPDATE OF o;
     SELECT * INTO STRICT attempt FROM payments WHERE id = p_payment_id FOR UPDATE;
+
+    -- 2. Пропускаем повтор ответа. После отказа новая попытка возможна, пока действует бронь.
     IF attempt.status <> 'created' THEN RETURN; END IF;
     IF NOT p_accepted THEN
         UPDATE payments SET status = 'declined' WHERE id = p_payment_id;
     ELSIF purchase.status = 'held' AND purchase.held_until > clock_timestamp()
         AND attempt.amount = (SELECT sum(price - discount) FROM order_items
                               WHERE order_id = purchase.id AND status = 'held') THEN
+        -- 3. Бронь действует и сумма совпала. Таймер пропустит paying, триггер создаст capture.
         UPDATE orders SET status = 'paying' WHERE id = purchase.id;
         UPDATE payments SET status = 'accepted' WHERE id = p_payment_id;
     ELSE
+        -- 4. Деньги заблокированы, но списывать их нельзя. Триггер поставит команду void.
         UPDATE payments SET status = 'voiding' WHERE id = p_payment_id;
     END IF;
 END $$;
@@ -88,6 +93,7 @@ LANGUAGE plpgsql AS $$
 DECLARE
     reason text;
 BEGIN
+    -- Смена статуса платежа завершает предыдущую команду. Повтор того же статуса пропускаем.
     IF TG_OP = 'UPDATE' THEN
         IF NEW.status = OLD.status THEN
             RETURN NULL;
@@ -104,7 +110,8 @@ BEGIN
         WHERE payment_id = NEW.id AND status IN ('pending', 'review');
     END IF;
 
-    -- Новая попытка начинается с created. Готовые учебные платежи при загрузке не отправляем.
+    -- В той же транзакции создаём следующую команду со своим UUID. Отправка начнётся после COMMIT.
+    -- При INSERT начинаем с created. Уже оплаченные заказы при загрузке пропускаем.
     IF NEW.status = 'created' OR (TG_OP = 'UPDATE' AND NEW.status IN ('accepted', 'voiding')) THEN
         INSERT INTO payment_operations (payment_id, action)
         VALUES (NEW.id, CASE NEW.status

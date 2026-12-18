@@ -5,6 +5,7 @@ SELECT NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'coursework_app') AS nee
     CREATE ROLE coursework_app LOGIN PASSWORD :'app_password';
 \endif
 
+-- FastAPI подключается под отдельной ролью. Запись в журнал аудита выполняет триггер БД.
 GRANT CONNECT ON DATABASE :"DBNAME" TO coursework_app;
 GRANT USAGE ON SCHEMA public TO coursework_app;
 GRANT SELECT ON users, organizers, organizer_members, venues, venue_zones, seats, events,
@@ -17,6 +18,7 @@ GRANT UPDATE (name) ON venues TO coursework_app;
 GRANT USAGE ON SEQUENCE users_id_seq, events_id_seq, event_zones_id_seq, event_seats_id_seq,
     orders_id_seq, order_items_id_seq TO coursework_app;
 
+-- Убираем общее право вызова функций и выдаём его прикладной роли явно.
 REVOKE ALL ON FUNCTION publish_event(integer, integer), book_order(integer, integer[], text), expire_orders(integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION publish_event(integer, integer), book_order(integer, integer[], text), expire_orders(integer) TO coursework_app;
 

@@ -30,6 +30,7 @@ SELECT loc.event_id, r.id AS refund_id, r.order_item_id, r.requested_at, r.amoun
        coalesce(a.status, 'new') AS attempt_status, a.failure_reason
 FROM refunds r JOIN v_order_item_locations loc ON loc.order_item_id = r.order_item_id
 LEFT JOIN LATERAL (
+    -- При отсутствии попыток LEFT JOIN сохраняет обязательство со статусом new в отчёте.
     SELECT status, failure_reason FROM refund_attempts WHERE refund_id = r.id ORDER BY id DESC LIMIT 1
 ) a ON true
 WHERE r.status = 'pending';
@@ -47,6 +48,7 @@ WITH movement_months AS (
     SELECT organizer_id, min(month)::timestamp AS first_month, max(month)::timestamp AS last_month
     FROM movement_months GROUP BY organizer_id
 ), calendar AS (
+    -- Заполняем пропуски, чтобы LAG сравнивал соседние календарные месяцы.
     SELECT b.organizer_id, gs.month::date AS month FROM boundaries b
     CROSS JOIN LATERAL generate_series(b.first_month, b.last_month, interval '1 month') gs(month)
 ), totals AS (
@@ -94,6 +96,7 @@ SELECT e.id AS event_id, e.name, count(o.id) AS total_orders,
 FROM events e LEFT JOIN scoped_orders s ON s.event_id = e.id
 LEFT JOIN orders o ON o.id = s.order_id GROUP BY e.id;
 
+-- По каждой причине разделяем подтверждённые выплаты и суммы, которые ещё предстоит вернуть.
 CREATE VIEW report_refund_reasons AS
 SELECT loc.event_id, r.reason, count(*) AS total_requests,
        count(*) FILTER (WHERE r.status = 'done') AS confirmed_requests,

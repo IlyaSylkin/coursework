@@ -1,5 +1,5 @@
 -- В одной попытке оплаты у авторизации, списания и снятия блокировки разные повторы.
--- Ключи остаются в payments. Эмулятор различает операции по (action, key).
+-- До миграции 008 ключи хранятся в payments. Эмулятор различает операции по (action, key).
 CREATE TABLE payment_operations (
     payment_id integer NOT NULL REFERENCES payments (id) ON DELETE RESTRICT,
     action text NOT NULL CHECK (action IN ('authorize', 'capture', 'void')),
@@ -21,6 +21,7 @@ CREATE TABLE payment_operations (
     )
 );
 
+-- Пока исход операции неизвестен, вторая команда по этому платежу запрещена.
 CREATE UNIQUE INDEX one_open_payment_operation ON payment_operations (payment_id)
     WHERE status IN ('pending', 'review');
 CREATE INDEX payment_operations_due_idx ON payment_operations (next_action_at, payment_id)
@@ -35,8 +36,7 @@ SELECT id,
 FROM payments
 WHERE status IN ('created', 'accepted', 'voiding') AND authorization_key IS NOT NULL;
 
--- Переход состояния платежа и смена задания фиксируются одной транзакцией,
--- включая прямые вызовы request_payment, record_authorization и record_capture.
+-- Смена статуса платежа и запись задания атомарны. В 008 тело функции обновляется.
 CREATE FUNCTION schedule_payment_operation() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE

@@ -27,6 +27,7 @@ CREATE TABLE venues (
     longitude numeric(9,6) NOT NULL CHECK (longitude BETWEEN -180 AND 180)
 );
 
+-- Зоны и места площадки служат шаблоном при создании мероприятия.
 CREATE TABLE venue_zones (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     venue_id integer NOT NULL REFERENCES venues (id) ON DELETE CASCADE,
@@ -62,6 +63,7 @@ CREATE TABLE event_organizers (
     PRIMARY KEY (event_id, organizer_id)
 );
 
+-- У события своя рассадка. Правки шаблона не влияют на места в продаже.
 CREATE TABLE event_zones (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     event_id integer NOT NULL REFERENCES events (id) ON DELETE CASCADE,
@@ -101,6 +103,7 @@ CREATE TABLE orders (
     CHECK (contact_phone IS NOT NULL OR contact_email IS NOT NULL),
     CHECK (held_until = created_at + interval '15 minutes')
 );
+-- Обработчик просроченных броней выбирает самые ранние сроки среди заказов в held.
 CREATE INDEX orders_expiration_idx ON orders (held_until, id) WHERE status = 'held';
 CREATE INDEX orders_user_idx ON orders (user_id, id);
 
@@ -118,6 +121,7 @@ CREATE TABLE order_items (
     UNIQUE (id, order_id),
     UNIQUE (order_id, event_seat_id)
 );
+-- Только одна позиция может удерживать место или продавать его. После возврата место доступно снова.
 CREATE UNIQUE INDEX uq_occupied_event_seat ON order_items (event_seat_id) WHERE status IN ('held', 'sold');
 
 CREATE TABLE tickets (
@@ -127,6 +131,7 @@ CREATE TABLE tickets (
     item_status text GENERATED ALWAYS AS (
         CASE WHEN status = 'void' THEN 'returned' ELSE 'sold' END
     ) STORED NOT NULL,
+    -- При возврате билет и позицию обновляем по очереди. Согласованность проверяем к COMMIT.
     FOREIGN KEY (id, item_status) REFERENCES order_items (id, status) DEFERRABLE INITIALLY DEFERRED
 );
 
@@ -145,6 +150,7 @@ CREATE TABLE payments (
     CHECK ((capture_key IS NULL) = (capture_requested_at IS NULL)),
     UNIQUE (id, order_id)
 );
+-- Повторять попытки оплаты можно, подтвердить списание по заказу можно только один раз.
 CREATE UNIQUE INDEX one_capture_per_order ON payments (order_id) WHERE status = 'captured';
 
 -- Первая версия допускала одно обязательство на позицию.
@@ -160,6 +166,7 @@ CREATE TABLE refunds (
     status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done')),
     CHECK ((status = 'done') = (completed_at IS NOT NULL)),
     CHECK (completed_at >= requested_at),
+    -- Общий order_id в двух внешних ключах связывает возврат с платежом того же заказа.
     FOREIGN KEY (order_item_id, order_id) REFERENCES order_items (id, order_id) ON DELETE RESTRICT,
     FOREIGN KEY (payment_id, order_id) REFERENCES payments (id, order_id) ON DELETE RESTRICT
 );
@@ -177,13 +184,16 @@ CREATE TABLE audit_log (
 );
 CREATE INDEX audit_log_entity_idx ON audit_log (entity, entity_id, id);
 
+-- Триггер пишет в журнал с правами владельца функции. Приложению прямой доступ на запись не нужен.
 CREATE FUNCTION audit_entity() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $$
 BEGIN
     INSERT INTO public.audit_log (entity, entity_id, operation, actor_user_id, old_data, new_data)
     VALUES (
         TG_TABLE_NAME, coalesce(NEW.id, OLD.id), TG_OP,
+        -- FastAPI задаёт ID на время транзакции. Для фоновых операций оставляем NULL.
         nullif(current_setting('app.actor_id', true), '')::integer,
+        -- У вставки нет прежней версии строки, у удаления нет новой.
         CASE WHEN TG_OP <> 'INSERT' THEN to_jsonb(OLD) END,
         CASE WHEN TG_OP <> 'DELETE' THEN to_jsonb(NEW) END
     );
@@ -201,12 +211,17 @@ DECLARE
     item order_items%ROWTYPE;
     total numeric;
 BEGIN
+    -- 1. По ID билета находим позицию. Блокируем сначала заказ, затем перечитываем позицию.
     SELECT * INTO STRICT item FROM order_items WHERE id = NEW.id;
     SELECT * INTO STRICT purchase FROM orders WHERE id = item.order_id FOR UPDATE;
     SELECT * INTO STRICT item FROM order_items WHERE id = NEW.id FOR UPDATE;
+
+    -- 2. Выдать билет можно только на проданную позицию оплаченного заказа.
     IF NEW.status <> 'active' OR item.status <> 'sold' OR purchase.status <> 'paid' THEN
         RAISE EXCEPTION 'Для выдачи требуется проданная позиция оплаченного заказа' USING ERRCODE = '23514';
     END IF;
+
+    -- 3. Сверяем списание со стоимостью всего заказа с учётом скидок.
     SELECT sum(price - discount) INTO total FROM order_items WHERE order_id = purchase.id;
     IF total <= 0 OR NOT EXISTS (
         SELECT FROM payments WHERE order_id = purchase.id AND status = 'captured' AND amount = total

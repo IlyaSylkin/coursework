@@ -1,11 +1,13 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
+-- При первом запуске создаём исходную схему и журнал миграций.
 SELECT to_regclass('public.schema_migrations') IS NULL AS needs_initial \gset
 \if :needs_initial
     \ir migrations/001_initial.sql
 \endif
 
+-- Применяем пропущенные версии по порядку. Ошибка откатывает весь текущий запуск.
 SELECT
     NOT EXISTS (SELECT FROM schema_migrations WHERE version = 2) AS needs_booking,
     NOT EXISTS (SELECT FROM schema_migrations WHERE version = 3) AS needs_refunds,
