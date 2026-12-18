@@ -81,10 +81,10 @@
 <polygon points="3555.0,588.0 3550.2,576.5 3559.8,576.5" fill="#1f5fbf"/>
 <polyline points="3565.0,588.0 3565.0,561.0 2855.0,561.0 2855.0,588.0" fill="none" stroke="#2e8b3d" stroke-width="1.5"/>
 <polygon points="2855.0,588.0 2850.2,576.5 2859.8,576.5" fill="#2e8b3d"/>
-<rect x="2862.0" y="529.5" width="100.6" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
-<text x="2864.0" y="541.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">X10 → P10, P27</text>
-<rect x="2982.6" y="529.5" width="73.0" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
-<text x="2984.6" y="541.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">← P11, P29</text>
+<rect x="2862.0" y="529.5" width="135.1" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2864.0" y="541.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">X10 → P10, P27, P37</text>
+<rect x="3017.1" y="529.5" width="107.5" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
+<text x="3019.1" y="541.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">← P11, P29, P36</text>
 <polyline points="3430.0,625.0 3520.0,625.0" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
 <polygon points="3520.0,625.0 3508.5,629.8 3508.5,620.2" fill="#1f5fbf"/>
 <polyline points="3520.0,635.0 3430.0,635.0" fill="none" stroke="#2e8b3d" stroke-width="1.5"/>
@@ -96,10 +96,10 @@
 <polygon points="4050.0,625.0 4038.5,629.8 4038.5,620.2" fill="#1f5fbf"/>
 <polyline points="4050.0,635.0 3750.0,635.0" fill="none" stroke="#2e8b3d" stroke-width="1.5"/>
 <polygon points="3750.0,635.0 3761.5,630.2 3761.5,639.8" fill="#2e8b3d"/>
-<rect x="3832.4" y="604.5" width="135.1" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
-<text x="3900.0" y="616.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">X12 → P10, P15, P27</text>
-<rect x="3846.2" y="644.5" width="107.5" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
-<text x="3900.0" y="656.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">← P11, P16, P29</text>
+<rect x="3815.2" y="604.5" width="169.6" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
+<text x="3900.0" y="616.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#1f5fbf" font-weight="normal">X12 → P10, P15, P27, P37</text>
+<rect x="3829.0" y="644.5" width="142.0" height="16.4" fill="#ffffff" fill-opacity="0.85"/>
+<text x="3900.0" y="656.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#2e8b3d" font-weight="normal">← P11, P16, P29, P36</text>
 <polyline points="1409.0,672.0 1409.0,833.0" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
 <polygon points="1409.0,833.0 1404.2,821.5 1413.8,821.5" fill="#1f5fbf"/>
 <polyline points="1421.0,833.0 1421.0,672.0" fill="none" stroke="#2e8b3d" stroke-width="1.5"/>
@@ -150,12 +150,14 @@
 <polygon points="2809.0,833.0 2804.2,821.5 2813.8,821.5" fill="#1f5fbf"/>
 <polyline points="2821.0,833.0 2821.0,672.0" fill="none" stroke="#2e8b3d" stroke-width="1.5"/>
 <polygon points="2821.0,672.0 2825.8,683.5 2816.2,683.5" fill="#2e8b3d"/>
-<rect x="2827.0" y="721.0" width="66.1" height="30.8" fill="#ffffff" fill-opacity="0.85"/>
-<text x="2829.0" y="732.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">Q05, Q26,</text>
-<text x="2829.0" y="746.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">Q28, Q31</text>
-<rect x="2827.0" y="753.0" width="66.1" height="30.8" fill="#ffffff" fill-opacity="0.85"/>
-<text x="2829.0" y="764.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">A05, A26,</text>
-<text x="2829.0" y="778.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">A28, A31</text>
+<rect x="2827.0" y="705.0" width="66.1" height="45.1" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2829.0" y="716.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">Q05, Q26,</text>
+<text x="2829.0" y="730.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">Q28, Q31,</text>
+<text x="2829.0" y="745.2" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#1f5fbf" font-weight="normal">Q32</text>
+<rect x="2827.0" y="752.0" width="66.1" height="45.1" fill="#ffffff" fill-opacity="0.85"/>
+<text x="2829.0" y="763.5" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">A05, A26,</text>
+<text x="2829.0" y="777.9" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">A28, A31,</text>
+<text x="2829.0" y="792.2" font-family="DejaVu Sans" font-size="11.5" text-anchor="start" fill="#2e8b3d" font-weight="normal">A32</text>
 <path d="M2767.0,841.0 A48.0,8 0 0,1 2863.0,841.0 L2863.0,889.0 A48.0,8 0 0,1 2767.0,889.0 Z" fill="#e2e2e2" stroke="#000" stroke-width="1.4"/>
 <path d="M2767.0,841.0 A48.0,8 0 0,0 2863.0,841.0" fill="none" stroke="#000" stroke-width="1.4"/>
 <text x="2815.0" y="874.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">БД3</text>
@@ -360,7 +362,7 @@
 <text x="2332.5" y="131.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Браузер покупателя</text>
 <rect x="4050.0" y="594.0" width="250.0" height="72.0" fill="#fde9d0" stroke="#000" stroke-width="1.5"/>
 <text x="4175.0" y="624.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#000" font-weight="bold">ESO5</text>
-<text x="4175.0" y="641.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Платёжный эмулятор</text>
+<text x="4175.0" y="641.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#000" font-weight="normal">Платёжный сервис</text>
 <rect x="65.0" y="952.0" width="3720.0" height="170" rx="6" fill="#eeeeee" stroke="#888" stroke-width="1.2"/>
 <text x="79.0" y="976.0" font-family="DejaVu Sans" font-size="13.5" text-anchor="start" fill="#333" font-weight="bold">Группы данных — части одной БД PostgreSQL 17 (под компонентом нарисованы те группы, к которым он обращается)</text>
 <path d="M455.0,1017.0 A125.0,8 0 0,1 705.0,1017.0 L705.0,1097.0 A125.0,8 0 0,1 455.0,1097.0 Z" fill="#e2e2e2" stroke="#000" stroke-width="1.4"/>

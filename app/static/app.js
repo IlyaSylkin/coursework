@@ -10,6 +10,7 @@ let editingDraft;
 let editedVenue;
 let reportOffset = 0;
 let orderRefresh;
+let paymentMode;
 
 function message(text = '') {
   element('status').textContent = text;
@@ -163,11 +164,17 @@ function showOrder(order) {
   const states = {held: 'Забронирован', paying: 'Идёт списание', paid: 'Оплачен', expired: 'Бронь истекла', cancelled: 'Отменён'};
   ui('h3', `Заказ № ${order.id} · ${states[order.status]}`, receipt);
   ui('p', `${money.format(order.amount)}${order.status === 'held' ? ` · бронь до ${dateTime(order.held_until)}` : ''}`, receipt);
-  const pending = ['created', 'accepted', 'voiding'].includes(order.payment?.status);
+  const pending = ['created', 'pending', 'waiting_for_capture'].includes(order.payment?.status);
   if (order.payment?.needs_review) {
     ui('p', 'Платёж требует проверки. Не оплачивайте повторно. Обратитесь в поддержку с номером заказа.', receipt);
-  } else if (order.status === 'held' && !pending) {
-    action('Оплатить в эмуляторе', receipt, async () => {
+  } else if (order.payment?.confirmation_url) {
+    ui('p', 'Тестовый магазин ЮKassa. Используйте только тестовую карту.', receipt);
+    action('Перейти к оплате в ЮKassa', receipt, () => location.assign(order.payment.confirmation_url));
+  } else if (pending) {
+    ui('p', order.payment.status === 'created' ? 'Создаём платёж…' : 'Проверяем результат оплаты…', receipt);
+  } else if (order.status === 'held') {
+    if (order.payment?.status === 'canceled') ui('p', 'Платёж отменён. Можно повторить до конца брони.', receipt);
+    action(paymentMode === 'yookassa_test' ? 'Оплатить через ЮKassa (тест)' : 'Оплатить в эмуляторе', receipt, async () => {
       await api(`/orders/${order.id}/pay`, {method: 'POST', body: {}});
       await refreshOrder(order.id);
     });
@@ -408,6 +415,11 @@ element('report-next').onclick = () => perform(async () => { reportOffset += 20;
 
 perform(async () => {
   await tab('afisha');
+  paymentMode = (await api('/public-config')).payment_mode;
   const returnedOrder = new URLSearchParams(location.search).get('order_id');
-  if (returnedOrder && /^\d+$/.test(returnedOrder) && token) await refreshOrder(returnedOrder);
+  if (returnedOrder && /^\d+$/.test(returnedOrder) && token) {
+    await refreshOrder(returnedOrder);
+    element('receipt').scrollIntoView({block: 'center'});
+    history.replaceState(null, '', location.pathname);
+  }
 });

@@ -25,7 +25,8 @@ GRANT EXECUTE ON FUNCTION publish_event(integer, integer), book_order(integer, i
 GRANT SELECT, INSERT ON payments, refunds, refund_attempts, event_cancellations, tickets TO coursework_app;
 -- Отзываем широкую выдачу предыдущих версий при обновлении существующей БД.
 REVOKE UPDATE ON payments, refunds, refund_attempts, event_cancellations, tickets FROM coursework_app;
-GRANT UPDATE (status, captured_at)
+GRANT UPDATE (status, captured_at, provider_txn_id, confirmation_url, next_check_at, expires_at,
+              cancellation_reason, review_reason)
     ON payments TO coursework_app;
 GRANT SELECT, INSERT (payment_id, action) ON payment_operations TO coursework_app;
 GRANT UPDATE (status, send_count, first_sent_at, last_sent_at, next_action_at, failure_reason)
@@ -37,10 +38,10 @@ GRANT UPDATE (processed_at) ON event_cancellations TO coursework_app;
 GRANT UPDATE (status) ON tickets TO coursework_app;
 GRANT SELECT ON v_event_movements, v_ticket_register, v_event_ranking, mv_monthly_revenue TO coursework_app;
 GRANT USAGE ON SEQUENCE payments_id_seq, refunds_id_seq, refund_attempts_id_seq TO coursework_app;
-REVOKE ALL ON FUNCTION request_payment(integer, integer), record_authorization(integer, boolean),
+REVOKE ALL ON FUNCTION request_payment(integer, integer, text, text), record_authorization(integer, boolean),
     register_refund(integer, integer, text, integer, numeric), record_capture(integer, boolean),
     request_refund(integer, integer), cancel_event(integer, integer, text), process_cancellation(integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION request_payment(integer, integer), record_authorization(integer, boolean),
+GRANT EXECUTE ON FUNCTION request_payment(integer, integer, text, text), record_authorization(integer, boolean),
     register_refund(integer, integer, text, integer, numeric), record_capture(integer, boolean),
     request_refund(integer, integer), cancel_event(integer, integer, text), process_cancellation(integer) TO coursework_app;
 

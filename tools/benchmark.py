@@ -16,7 +16,7 @@ CASES = (
         SELECT loc.event_id, count(*), sum(i.price - i.discount)
         FROM payments p JOIN order_items i ON i.order_id = p.order_id
         JOIN v_order_item_locations loc ON loc.order_item_id = i.id
-        WHERE p.status = 'captured' AND p.captured_at >= %s AND p.captured_at < %s
+        WHERE p.status = 'succeeded' AND p.captured_at >= %s AND p.captured_at < %s
         GROUP BY loc.event_id ORDER BY loc.event_id
     """),
     ("Старые возвраты в обработке", "refunds_pending_age_idx", """
@@ -62,7 +62,7 @@ def run(conn, runs):
     if not marker or size < 100_000:
         raise SystemExit("Нужна отдельная база с большим набором seed_scenarios.sql")
     buyer = conn.execute("SELECT user_id FROM orders GROUP BY user_id ORDER BY abs(count(*) - 10), user_id LIMIT 1").fetchone()[0]
-    day = conn.execute("SELECT date_trunc('day', max(captured_at)) FROM payments WHERE status = 'captured'").fetchone()[0]
+    day = conn.execute("SELECT date_trunc('day', max(captured_at)) FROM payments WHERE status = 'succeeded'").fetchone()[0]
     cutoff = conn.execute("SELECT statement_timestamp() - interval '24 hours'").fetchone()[0]
     version = conn.execute("SHOW server_version").fetchone()[0]
     formatted_size = f"{size:,}".replace(",", " ")

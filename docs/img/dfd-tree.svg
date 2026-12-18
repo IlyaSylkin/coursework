@@ -79,8 +79,8 @@
 <line x1="650.0" y1="380.0" x2="872.0" y2="380.0" stroke="#000" stroke-width="1"/>
 <text x="761.0" y="373.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#000" font-weight="bold">F3.1</text>
 <text x="761.0" y="398.0" font-family="DejaVu Sans" font-size="13.5" text-anchor="middle" fill="#000" font-weight="normal">Подготовка оплаты</text>
-<text x="761.0" y="417.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#555" font-weight="normal">I02, P34, по времени → P10,</text>
-<text x="761.0" y="432.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#555" font-weight="normal">P33</text>
+<text x="761.0" y="417.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#555" font-weight="normal">I02, P34, P36, по времени →</text>
+<text x="761.0" y="432.0" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" fill="#555" font-weight="normal">P10, P33, P37</text>
 <text x="761.0" y="448.0" font-family="DejaVu Sans" font-size="11" text-anchor="middle" fill="#1f5fbf" font-weight="normal">спецификация: BPMN F3.1</text>
 <rect x="650" y="473.0" width="222" height="105" rx="9" fill="#f3f8fd" stroke="#000" stroke-width="1.3"/>
 <line x1="650.0" y1="497.0" x2="872.0" y2="497.0" stroke="#000" stroke-width="1"/>

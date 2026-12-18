@@ -25,12 +25,13 @@ WITH returned AS (
     WHERE order_id = :'order_id'::integer
     GROUP BY payment_id
 )
-SELECT p.id AS payment_id, p.status,
+SELECT p.id AS payment_id, p.provider, p.provider_txn_id, p.status, p.next_check_at,
+       p.cancellation_reason, p.review_reason,
        EXISTS (SELECT FROM payment_operations op
                WHERE op.payment_id = p.id AND op.action = 'capture') AS capture_requested,
-       CASE WHEN p.status = 'captured' THEN p.amount ELSE 0 END AS charged,
+       CASE WHEN p.status = 'succeeded' THEN p.amount ELSE 0 END AS charged,
        coalesce(r.pending, 0) AS pending, coalesce(r.done, 0) AS returned,
-       CASE WHEN p.status = 'captured' THEN p.amount ELSE 0 END - coalesce(r.done, 0) AS net
+       CASE WHEN p.status = 'succeeded' THEN p.amount ELSE 0 END - coalesce(r.done, 0) AS net
 FROM payments p
 LEFT JOIN returned r ON r.payment_id = p.id
 WHERE p.order_id = :'order_id'::integer

@@ -18,7 +18,7 @@
 <line x1="230.0" y1="427.0" x2="250.0" y2="407.0" stroke="#000" stroke-width="2"/>
 <line x1="680.0" y1="374.0" x2="260.0" y2="374.0" stroke="#3a3a3a" stroke-width="1.4"/>
 <polygon points="250.0,374.0 261.0,369.5 261.0,378.5" fill="#3a3a3a"/>
-<text x="465.0" y="369.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P15 Распоряжение на возврат</text>
+<text x="465.0" y="369.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P15 Возврат или запрос статуса</text>
 <line x1="250.0" y1="411.0" x2="670.0" y2="411.0" stroke="#3a3a3a" stroke-width="1.4"/>
 <polygon points="680.0,411.0 669.0,415.5 669.0,406.5" fill="#3a3a3a"/>
 <text x="465.0" y="406.0" font-family="DejaVu Sans" font-size="12.5" text-anchor="middle" fill="#3a3a3a" font-weight="normal">P16 Состояние операции возврата</text>

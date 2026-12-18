@@ -151,7 +151,7 @@
 <text x="2332.5" y="131.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Браузер покупателя</text>
 <rect x="4050.0" y="594.0" width="250.0" height="72.0" fill="#f7f7f7" stroke="#d0d0d0" stroke-width="1.5"/>
 <text x="4175.0" y="624.0" font-family="DejaVu Sans" font-size="13" text-anchor="middle" fill="#9a9a9a" font-weight="bold">ESO5</text>
-<text x="4175.0" y="641.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Платёжный эмулятор</text>
+<text x="4175.0" y="641.0" font-family="DejaVu Sans" font-size="12" text-anchor="middle" fill="#9a9a9a" font-weight="normal">Платёжный сервис</text>
 <polyline points="1056.5,150.0 1056.5,302.0" fill="none" stroke="#8e44ad" stroke-width="2.6"/>
 <polygon points="1056.5,302.0 1051.2,289.4 1061.8,289.4" fill="#8e44ad"/>
 <rect x="1001.3" y="217.0" width="47.2" height="17.0" fill="#ffffff" fill-opacity="0.85"/>

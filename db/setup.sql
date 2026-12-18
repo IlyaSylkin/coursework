@@ -19,7 +19,8 @@ SELECT
     NOT EXISTS (SELECT FROM schema_migrations WHERE version = 8)
         OR EXISTS (SELECT FROM information_schema.columns WHERE table_schema = 'public'
                    AND table_name = 'payments' AND column_name = 'authorization_key') AS needs_operation_keys,
-    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 9) AS needs_expire_orders
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 9) AS needs_expire_orders,
+    NOT EXISTS (SELECT FROM schema_migrations WHERE version = 10) AS needs_checkout
 \gset
 
 \if :needs_booking
@@ -46,6 +47,9 @@ SELECT
 \endif
 \if :needs_expire_orders
     \ir migrations/009_expire_orders.sql
+\endif
+\if :needs_checkout
+    \ir migrations/010_checkout.sql
 \endif
 
 COMMIT;

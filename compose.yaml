@@ -32,6 +32,10 @@ services:
     build: .
     environment:
       COURSEWORK_DATABASE_URL: dbname=coursework host=db user=coursework_app password=${COURSEWORK_APP_PASSWORD:?Set the application database password}
+      COURSEWORK_PAYMENT_MODE: ${COURSEWORK_PAYMENT_MODE:-auto}
+      COURSEWORK_PUBLIC_ORIGIN: ${COURSEWORK_PUBLIC_ORIGIN:-http://localhost:${COURSEWORK_PORT:-8000}}
+      YOOKASSA_TEST_SHOP_ID: ${YOOKASSA_TEST_SHOP_ID:-}
+      YOOKASSA_TEST_SECRET_KEY: ${YOOKASSA_TEST_SECRET_KEY:-}
       COURSEWORK_EMULATOR_URL: http://payments:8001
       COURSEWORK_TOKEN_SECRET: ${COURSEWORK_TOKEN_SECRET:?Set a token signing secret}
     ports:

@@ -40,12 +40,12 @@ SELECT register_refund(1, 1, 'event_cancelled', 100, 50);
 SELECT id, order_item_id, amount, status, reason FROM refunds ORDER BY id;
 DO $$
 BEGIN
-    ASSERT (SELECT array_agg(version ORDER BY version) FROM schema_migrations) = ARRAY[1,2,3,4,5,6,7,8,9];
+    ASSERT (SELECT array_agg(version ORDER BY version) FROM schema_migrations) = ARRAY[1,2,3,4,5,6,7,8,9,10];
     ASSERT to_regprocedure('public.guard_event_layout()') IS NOT NULL;
     ASSERT (SELECT count(*) FROM pg_views WHERE schemaname = 'public' AND viewname LIKE 'report_%') = 8;
     ASSERT (SELECT count(*) FROM payments) = 1;
     ASSERT NOT EXISTS (SELECT FROM payment_operations WHERE status = 'pending');
-    ASSERT EXISTS (SELECT FROM payments WHERE id = 1 AND order_id = 1 AND status = 'captured' AND amount = 100);
+    ASSERT EXISTS (SELECT FROM payments WHERE id = 1 AND order_id = 1 AND status = 'succeeded' AND amount = 100);
     ASSERT (SELECT count(*) FROM refunds) = 2;
     ASSERT EXISTS (SELECT FROM refunds WHERE id = 1 AND order_item_id = 1 AND payment_id = 1
                    AND reason = 'customer_request' AND amount = 50 AND status = 'done');
@@ -69,16 +69,20 @@ VALUES (1, 'emulator-a', 'created', 100, NULL, NULL),
 INSERT INTO payments (order_id, provider_txn_id, status, amount, authorization_key)
 VALUES (4, 'fixture-paying', 'accepted', 400, NULL);
 CREATE TEMP TABLE saved AS
-SELECT id, order_id, provider_txn_id, status, amount, created_at, captured_at FROM payments;
+SELECT id, order_id, provider_txn_id,
+       CASE WHEN status IN ('accepted', 'voiding') THEN 'waiting_for_capture' ELSE status END AS status,
+       amount, created_at, captured_at FROM payments;
 CREATE TEMP TABLE keys AS
 SELECT id, authorization_key, capture_key, capture_requested_at FROM payments;
 \i /database/setup.sql
 \i /database/setup.sql
 DO $$
 BEGIN
-    ASSERT NOT EXISTS ((TABLE payments EXCEPT TABLE saved) UNION ALL (TABLE saved EXCEPT TABLE payments));
+    CREATE TEMP TABLE actual AS
+    SELECT id, order_id, provider_txn_id, status, amount, created_at, captured_at FROM payments;
+    ASSERT NOT EXISTS ((TABLE actual EXCEPT TABLE saved) UNION ALL (TABLE saved EXCEPT TABLE actual));
     ASSERT (SELECT array_agg(action ORDER BY payment_id) FROM payment_operations WHERE status = 'pending')
-        = ARRAY['authorize', 'capture', 'void'];
+        = ARRAY['create', 'capture', 'cancel'];
     ASSERT (SELECT bool_and(send_count = 0 AND first_sent_at = created_at AND last_sent_at IS NULL)
             FROM payment_operations WHERE status = 'pending');
     ASSERT (SELECT bool_and(op.idempotency_key = CASE WHEN action = 'capture' THEN k.capture_key
@@ -109,7 +113,8 @@ UPDATE payment_operations SET first_sent_at = now(), last_sent_at = now(), send_
 WHERE status = 'pending' AND payment_id <> 4;
 UPDATE payments SET status = 'captured', captured_at = now() WHERE id = 3;
 CREATE TEMP TABLE expected AS
-SELECT op.payment_id, op.action, op.status, op.send_count, op.first_sent_at, op.last_sent_at,
+SELECT op.payment_id, CASE op.action WHEN 'authorize' THEN 'create' WHEN 'void' THEN 'cancel' ELSE op.action END,
+       op.status, op.send_count, op.first_sent_at, op.last_sent_at,
        op.next_action_at, op.failure_reason, op.retry_until,
        CASE WHEN op.action = 'capture' THEN p.capture_key ELSE p.authorization_key END AS idempotency_key
 FROM payment_operations op JOIN payments p ON p.id = op.payment_id;
@@ -146,4 +151,4 @@ BEGIN
     ASSERT expire_orders() = 0;
 END $$;
 SQL
-echo "001–009 OK"
+echo "001–010 OK"

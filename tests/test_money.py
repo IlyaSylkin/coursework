@@ -76,7 +76,7 @@ class MoneyTest(unittest.TestCase):
         returned = self.eventual_order(order_id, buyer_token, lambda state: len(state["refunds"]) == 2 and all(r["status"] == "done" for r in state["refunds"]))
         self.assertEqual([r["amount"] for r in returned["refunds"]], [50, 50])
         with psycopg.connect(booking.DSN) as conn:
-            self.assertEqual(conn.execute("SELECT count(*) FROM payments WHERE order_id = %s AND status = 'captured'", (order_id,)).fetchone()[0], 1)
+            self.assertEqual(conn.execute("SELECT count(*) FROM payments WHERE order_id = %s AND status = 'succeeded'", (order_id,)).fetchone()[0], 1)
             self.assertEqual(conn.execute("SELECT count(*) FROM refund_attempts a JOIN refunds r ON r.id = a.refund_id WHERE r.order_id = %s AND a.status = 'succeeded'", (order_id,)).fetchone()[0], 2)
         status, report = booking.api("/api/organizer/revenue", token=organizer_token)
         self.assertEqual(status, 200, report)
@@ -116,7 +116,7 @@ class MoneyTest(unittest.TestCase):
                 conn.execute("UPDATE events SET status = 'published' WHERE id = %s", (event,))
             order = conn.execute("SELECT book_order(%s, %s)", (buyer, seats)).fetchone()[0]
             payment = conn.execute("SELECT request_payment(%s, %s)", (order, buyer)).fetchone()[0]
-            conn.execute("UPDATE payments SET provider_txn_id = %s WHERE id = %s", (f"manual-{uuid.uuid4()}", payment))
+            conn.execute("UPDATE payments SET status='pending', next_check_at=now(), provider_txn_id = %s WHERE id = %s", (f"manual-{uuid.uuid4()}", payment))
             conn.execute("SELECT record_authorization(%s, true)", (payment,))
             # Результат в этом тесте передаём вручную после отмены события.
             conn.execute("""

@@ -17,6 +17,7 @@ from psycopg_pool import ConnectionPool
 from pydantic import AwareDatetime, BaseModel, Field, StringConstraints
 
 from app import auth, money, reports, seating
+from app.yookassa import TestCheckout
 
 
 logger = logging.getLogger(__name__)
@@ -71,10 +72,10 @@ class Cancellation(BaseModel):
     reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 
 
-async def background_jobs(pool: ConnectionPool, payment_url: str | None) -> None:
+async def background_jobs(pool: ConnectionPool, payment_url: str | None, checkout: TestCheckout | None) -> None:
     while True:
         try:
-            await asyncio.to_thread(money.process_jobs, pool, payment_url)
+            await asyncio.to_thread(money.process_jobs, pool, payment_url, checkout)
         except psycopg.Error:
             logger.exception("Сбой фоновой обработки")
         await asyncio.sleep(2)
@@ -85,13 +86,14 @@ async def lifespan(application: FastAPI):
     secret = os.environ["COURSEWORK_TOKEN_SECRET"]
     if len(secret.encode()) < 32:
         raise RuntimeError("COURSEWORK_TOKEN_SECRET должен содержать минимум 32 байта")
+    application.state.checkout = TestCheckout.configured()
     pool = ConnectionPool(os.environ["COURSEWORK_DATABASE_URL"], kwargs={"row_factory": dict_row},
                           min_size=1, max_size=8, open=False)
     pool.open(wait=True)
     application.state.pool = pool
     application.state.secret = secret
     application.state.payment_url = os.environ.get("COURSEWORK_EMULATOR_URL")
-    task = asyncio.create_task(background_jobs(pool, application.state.payment_url))
+    task = asyncio.create_task(background_jobs(pool, application.state.payment_url, application.state.checkout))
     try:
         yield
     finally:
@@ -366,10 +368,13 @@ def get_order(conn: psycopg.Connection, user_id: int, order_id: int) -> dict:
     ).fetchall()
     payment = conn.execute(
         """
-        SELECT p.id, p.status, EXISTS (
+        SELECT p.id, p.status, p.provider, p.expires_at, p.cancellation_reason,
+               CASE WHEN o.status = 'held' AND o.held_until > clock_timestamp()
+                     AND p.status = 'pending' AND p.review_reason IS NULL THEN p.confirmation_url END AS confirmation_url,
+               p.review_reason IS NOT NULL OR EXISTS (
             SELECT FROM payment_operations op WHERE op.payment_id = p.id AND op.status = 'review'
         ) AS needs_review
-        FROM payments p WHERE p.order_id = %s ORDER BY p.id DESC LIMIT 1
+        FROM payments p JOIN orders o ON o.id = p.order_id WHERE p.order_id = %s ORDER BY p.id DESC LIMIT 1
         """,
         (order_id,),
     ).fetchone()
@@ -399,16 +404,26 @@ def orders(request: Request, user_id: User, limit: Annotated[int, Query(ge=1, le
 
 @app.get("/api/orders/{order_id}")
 def order(request: Request, user_id: User, order_id: int):
+    """Для своего заказа проверьте payment.status. При pending откройте payment.confirmation_url.
+    После возврата из ЮKassa запросите заказ ещё раз. При paid билеты находятся в positions."""
+
     with database(request) as conn:
         return get_order(conn, user_id, order_id)
 
 
 @app.post("/api/orders/{order_id}/pay", status_code=202)
 def pay(request: Request, user_id: User, order_id: int):
-    if not request.app.state.payment_url:
+    """Поставить создание платежа в очередь. Ответ 202 содержит локальный payment_id.
+    Ссылка тестового магазина появится в GET /api/orders/{order_id}."""
+    checkout = request.app.state.checkout
+    if not checkout and not request.app.state.payment_url:
         raise HTTPException(503, "Платёжный провайдер недоступен")
     with database(request, user_id) as conn:
-        return conn.execute("SELECT request_payment(%s, %s) AS payment_id", (order_id, user_id)).fetchone()
+        return conn.execute(
+            "SELECT request_payment(%s, %s, %s, %s) AS payment_id",
+            (order_id, user_id, "yookassa_test" if checkout else "emulator",
+             checkout.return_url(order_id) if checkout else None),
+        ).fetchone()
 
 
 @app.post("/api/tickets/{ticket_id}/refund", status_code=202)
@@ -444,8 +459,8 @@ def revenue(request: Request, user_id: User):
 
 
 @app.get("/api/public-config")
-def public_config():
-    return {"payment_mode": "emulator"}
+def public_config(request: Request):
+    return {"payment_mode": "yookassa_test" if request.app.state.checkout else "emulator"}
 
 
 @app.get("/api/organizer/reports/{name}")

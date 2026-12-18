@@ -17,7 +17,9 @@ DSN = os.getenv("COURSEWORK_TEST_DSN")
 
 
 @unittest.skipUnless(DSN, "Укажите COURSEWORK_TEST_DSN отдельной тестовой БД")
-class PaymentRetryTest(unittest.TestCase):
+class PaymentFixture(unittest.TestCase):
+    provider = "emulator"
+
     def setUp(self):
         # Одна незавершённая транзакция изолирует наши задания от работающего API.
         self.db = psycopg.connect(DSN, row_factory=dict_row)
@@ -35,7 +37,7 @@ class PaymentRetryTest(unittest.TestCase):
             ), e AS (
                 INSERT INTO events (venue_id, name, sales_start, sales_end, starts_at, ends_at)
                 SELECT id, 'Джаз', now() - interval '1 day', now() + interval '1 day',
-                       now() + interval '2 days', now() + interval '3 days' FROM v RETURNING id
+                       now() + interval '8 days', now() + interval '9 days' FROM v RETURNING id
             ), z AS (
                 INSERT INTO event_zones (event_id, name, price) SELECT id, 'Партер', 100 FROM e RETURNING id
             )
@@ -48,12 +50,17 @@ class PaymentRetryTest(unittest.TestCase):
         """, (seat,))
         self.db.execute("SET LOCAL ROLE coursework_app")
         self.order = self.db.execute("SELECT book_order(%s, ARRAY[%s]) AS id", (buyer, seat)).fetchone()["id"]
-        self.payment = self.db.execute("SELECT request_payment(%s, %s) AS id", (self.order, buyer)).fetchone()["id"]
+        self.buyer = buyer
+        self.return_url = f"http://localhost:8000/?order_id={self.order}" if self.provider == "yookassa_test" else None
+        self.payment = self.db.execute("SELECT request_payment(%s, %s, %s, %s) AS id",
+                                       (self.order, buyer, self.provider, self.return_url)).fetchone()["id"]
 
     def operation(self, action):
         return self.db.execute("SELECT * FROM payment_operations WHERE payment_id = %s AND action = %s",
                                (self.payment, action)).fetchone()
 
+
+class PaymentRetryTest(PaymentFixture):
     def test_lost_capture_response(self):
         calls = []
 
@@ -78,19 +85,20 @@ class PaymentRetryTest(unittest.TestCase):
                             (self.payment,))
             money.process_payments(self.pool, "local")
             self.assertEqual(calls, [row["idempotency_key"]] * 2)
-            self.assertNotEqual(row["idempotency_key"], self.operation("authorize")["idempotency_key"])
+            self.assertNotEqual(row["idempotency_key"], self.operation("create")["idempotency_key"])
             ledger = sqlite3.connect(folder + "/ops.sqlite")
             try:
                 self.assertEqual(ledger.execute("SELECT count(*) FROM operations WHERE action='capture'").fetchone()[0], 1)
             finally:
                 ledger.close()
-        self.assertEqual(self.operation("authorize")["send_count"], 1)
+        self.assertEqual(self.operation("create")["send_count"], 1)
         result = self.operation("capture")
         self.assertEqual((result["status"], result["send_count"], result["failure_reason"]), ("succeeded", 2, None))
         self.assertEqual(self.db.execute("SELECT count(*) AS n FROM tickets JOIN order_items USING(id) WHERE order_id = %s",
                                          (self.order,)).fetchone()["n"], 1)
 
     def test_expired_capture_needs_review(self):
+        self.db.execute("UPDATE payments SET status='pending', next_check_at=now(), provider_txn_id=gen_random_uuid()::text WHERE id=%s", (self.payment,))
         self.db.execute("SELECT record_authorization(%s, true)", (self.payment,))
         self.db.execute("""
             UPDATE payment_operations SET first_sent_at = now() - interval '24 hours',
@@ -108,18 +116,19 @@ class PaymentRetryTest(unittest.TestCase):
     def test_conflict_requires_review(self):
         with patch.object(money, "send", side_effect=HTTPError("local", 409, "conflict", {}, None)):
             money.process_payments(self.pool, "local")
-        row = self.operation("authorize")
+        row = self.operation("create")
         self.assertEqual(row["status"], "review")
         self.assertIn("409", row["failure_reason"])
         self.assertIsNone(money.prepare_payment(self.db))
 
     def test_late_authorization_schedules_void(self):
         self.db.execute("UPDATE orders SET status = 'expired' WHERE id = %s", (self.order,))
+        self.db.execute("UPDATE payments SET status='pending', next_check_at=now(), provider_txn_id=gen_random_uuid()::text WHERE id=%s", (self.payment,))
         self.db.execute("SELECT record_authorization(%s, true)", (self.payment,))
         op = money.prepare_payment(self.db)
-        self.assertEqual(op["action"], "void")
-        self.assertNotEqual(op["idempotency_key"], self.operation("authorize")["idempotency_key"])
+        self.assertEqual(op["action"], "cancel")
+        self.assertNotEqual(op["idempotency_key"], self.operation("create")["idempotency_key"])
         self.assertIsNone(money.prepare_payment(self.db))
         self.db.execute("SELECT record_capture(%s, false)", (self.payment,))
-        self.assertEqual(self.operation("void")["status"], "succeeded")
+        self.assertEqual(self.operation("cancel")["status"], "succeeded")
         self.assertIsNone(self.operation("capture"))

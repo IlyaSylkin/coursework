@@ -99,11 +99,11 @@ SELECT o.id, s.seat_id, s.first_name, s.last_name, s.price,
 FROM orders o JOIN seed_positions s ON s.seat_id = split_part(split_part(o.contact_email, '@', 1), '-', 3)::integer;
 
 INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, captured_at)
-SELECT o.id, 'fixture-payment-' || o.id, 'captured', i.price - i.discount, o.created_at + interval '2 minutes',
+SELECT o.id, 'fixture-payment-' || o.id, 'succeeded', i.price - i.discount, o.created_at + interval '2 minutes',
        o.created_at + interval '3 minutes'
 FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.status = 'paid';
 INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at)
-SELECT o.id, 'fixture-declined-' || o.id, 'declined', i.price - i.discount, o.created_at + interval '1 minute'
+SELECT o.id, 'fixture-declined-' || o.id, 'canceled', i.price - i.discount, o.created_at + interval '1 minute'
 FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.status = 'paid' AND o.id % 29 = 0;
 INSERT INTO tickets (id) SELECT id FROM order_items WHERE status = 'sold';
 
@@ -114,7 +114,7 @@ WITH selected AS (
            least(e.starts_at - interval '8 days', sp.anchor - interval '1 hour') AS requested_at,
            i.id % 71 <> 0 AS finished
     FROM order_items i JOIN v_order_item_locations loc ON loc.order_item_id = i.id
-    JOIN events e ON e.id = loc.event_id JOIN payments p ON p.order_id = i.order_id AND p.status = 'captured'
+    JOIN events e ON e.id = loc.event_id JOIN payments p ON p.order_id = i.order_id AND p.status = 'succeeded'
     CROSS JOIN seed_parameters sp
     WHERE e.status = 'cancelled' OR i.id % 11 = 0
 ), rated AS (
@@ -170,7 +170,7 @@ BEGIN
             VALUES (ord_id, pair.seat1, buyer.first_name, buyer.last_name, pair.price, 0, 'sold'),
                    (ord_id, pair.seat2, buyer.first_name, buyer.last_name, pair.price, 0, 'sold');
             INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at, captured_at)
-            VALUES (ord_id, 'fixture-multi-' || ord_id, 'captured', pair.price * 2,
+            VALUES (ord_id, 'fixture-multi-' || ord_id, 'succeeded', pair.price * 2,
                     ts - interval '1 day' + interval '1 minute', ts - interval '1 day' + interval '2 minutes');
             INSERT INTO tickets (id) SELECT id FROM order_items WHERE order_id = ord_id;
         END LOOP;
@@ -187,7 +187,7 @@ BEGIN
             INSERT INTO order_items (order_id, event_seat_id, holder_first_name, holder_last_name, price, discount, status)
             VALUES (ord_id, pay_seat, buyer.first_name, buyer.last_name, pay_price, 0, 'held');
             INSERT INTO payments (order_id, provider_txn_id, status, amount, created_at)
-            VALUES (ord_id, 'fixture-paying-' || ord_id, 'accepted', pay_price, ts + interval '1 minute');
+            VALUES (ord_id, 'fixture-paying-' || ord_id, 'waiting_for_capture', pay_price, ts + interval '1 minute');
         END IF;
     END IF;
 END $$;
