@@ -44,7 +44,7 @@ CREATE UNIQUE INDEX one_capture_per_order ON payments (order_id) WHERE status = 
 CREATE INDEX payments_captured_date_idx ON payments (captured_at, order_id) WHERE status = 'succeeded';
 CREATE INDEX payments_due_idx ON payments (next_check_at, id) WHERE status = 'pending';
 
--- POST создаёт объект платежа. Пока покупатель вводит данные, выполняются только проверки GET.
+-- Ставит в очередь create для нового платежа. После блокировки денег выбирает capture или cancel по статусу заказа.
 CREATE OR REPLACE FUNCTION schedule_payment_operation() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -79,6 +79,8 @@ END $$;
 ALTER TABLE payments ENABLE TRIGGER payment_operation_on_transition;
 
 DROP FUNCTION request_payment(integer, integer);
+
+-- Проверяет бронь и создаёт попытку оплаты либо возвращает ID текущего или уже успешного платежа.
 CREATE OR REPLACE FUNCTION request_payment(p_order_id integer, p_user_id integer,
                                            p_provider text DEFAULT 'emulator', p_return_url text DEFAULT NULL) RETURNS integer
 LANGUAGE plpgsql AS $$
@@ -131,6 +133,7 @@ BEGIN
     RETURN payment_id;
 END $$;
 
+-- Фиксирует ответ провайдера. Перед переходом заказа в paying проверяет срок брони, сумму и доступность событий.
 CREATE OR REPLACE FUNCTION record_authorization(p_payment_id integer, p_accepted boolean) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -166,6 +169,7 @@ BEGIN
     WHERE id = p_payment_id;
 END $$;
 
+-- Фиксирует результат списания. При успехе выдаёт билеты или оформляет возврат за недоступные позиции.
 CREATE OR REPLACE FUNCTION record_capture(p_payment_id integer, p_succeeded boolean) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -227,6 +231,7 @@ BEGIN
     END LOOP;
 END $$;
 
+-- Разрешает выдачу билета только для проданной позиции после полного списания по заказу.
 CREATE OR REPLACE FUNCTION check_ticket_issue() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
     purchase orders%ROWTYPE;
@@ -253,6 +258,7 @@ BEGIN
     RETURN NEW;
 END $$;
 
+-- Проверяет остаток по позиции и платежу и регистрирует обязательство один раз для каждой причины возврата.
 CREATE OR REPLACE FUNCTION register_refund(p_item integer, p_payment integer, p_reason text, p_rate integer, p_amount numeric)
 RETURNS integer LANGUAGE plpgsql AS $$
 DECLARE
@@ -287,6 +293,7 @@ BEGIN
     RETURN refund_id;
 END $$;
 
+-- Рассчитывает сумму возврата по времени до начала события. Принимая заявление, аннулирует билет и освобождает место.
 CREATE OR REPLACE FUNCTION request_refund(p_ticket_id integer, p_user_id integer) RETURNS integer
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -342,6 +349,7 @@ BEGIN
     RETURN refund_id;
 END $$;
 
+-- После отмены события снимает брони, аннулирует билеты и оформляет возврат остатка по оплаченным позициям.
 CREATE OR REPLACE FUNCTION process_cancellation(p_event_id integer) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE
     item record;

@@ -61,6 +61,7 @@ ALTER TABLE payments
     DROP COLUMN capture_key,
     DROP COLUMN capture_requested_at;
 
+-- Фиксирует отказ в авторизации или выбирает между списанием и снятием блокировки по сроку брони и сумме.
 CREATE OR REPLACE FUNCTION record_authorization(p_payment_id integer, p_accepted boolean) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -88,6 +89,7 @@ BEGIN
     END IF;
 END $$;
 
+-- Завершает предыдущую команду платежа и создаёт следующую с отдельным ключом идемпотентности.
 CREATE OR REPLACE FUNCTION schedule_payment_operation() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE

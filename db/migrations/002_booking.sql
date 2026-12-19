@@ -12,6 +12,7 @@ SELECT z.event_id, z.name AS zone, z.price, s.id AS event_seat_id, s.row_no, s.s
        ) AS available
 FROM event_zones z JOIN event_seats s ON s.event_zone_id = z.id;
 
+-- Публикует черновик после проверки прав организатора, рассадки, цен и расписания площадки.
 CREATE FUNCTION publish_event(p_event_id integer, p_user_id integer) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -54,6 +55,7 @@ BEGIN
     UPDATE events SET status = 'published' WHERE id = p_event_id;
 END $$;
 
+-- Бронирует все выбранные места на 15 минут, распределяет скидку по позициям и возвращает ID заказа.
 CREATE FUNCTION book_order(p_user_id integer, p_seats integer[], p_promo_code text DEFAULT NULL)
 RETURNS integer LANGUAGE plpgsql AS $$
 DECLARE
@@ -127,6 +129,7 @@ BEGIN
 END $$;
 
 -- Первая версия снятия брони. В 009 блокировка ослаблена до FOR NO KEY UPDATE.
+-- Освобождает места в просроченных заказах и возвращает число снятых броней.
 CREATE FUNCTION expire_orders(p_limit integer DEFAULT 100) RETURNS integer
 LANGUAGE sql AS $$
     WITH due AS (

@@ -185,6 +185,7 @@ CREATE TABLE audit_log (
 CREATE INDEX audit_log_entity_idx ON audit_log (entity, entity_id, id);
 
 -- Триггер пишет в журнал с правами владельца функции. Приложению прямой доступ на запись не нужен.
+-- Записывает в журнал автора операции и версии строки заказа или мероприятия до и после изменения.
 CREATE FUNCTION audit_entity() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $$
 BEGIN
@@ -205,6 +206,7 @@ FOR EACH ROW EXECUTE FUNCTION audit_entity();
 CREATE TRIGGER audit_orders AFTER INSERT OR UPDATE OR DELETE ON orders
 FOR EACH ROW EXECUTE FUNCTION audit_entity();
 
+-- Разрешает выдачу билета только для проданной позиции после полного списания по заказу.
 CREATE FUNCTION check_ticket_issue() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
     purchase orders%ROWTYPE;

@@ -6,6 +6,7 @@ ALTER TABLE payments
 CREATE UNIQUE INDEX one_payment_in_progress ON payments (order_id)
     WHERE status IN ('created', 'accepted', 'voiding');
 
+-- Проверяет бронь и создаёт попытку оплаты либо возвращает ID текущего или уже успешного платежа.
 CREATE FUNCTION request_payment(p_order_id integer, p_user_id integer) RETURNS integer
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -47,11 +48,11 @@ BEGIN
     -- 6. Создаём попытку оплаты. До подтверждения авторизации заказ остаётся в held.
     INSERT INTO payments (order_id, provider_txn_id, status, amount)
     VALUES (p_order_id, 'emulator-' || gen_random_uuid(), 'created', total) RETURNING id INTO payment_id;
-    -- 7. В итоговой схеме триггер из 007–008 уже записал команду authorize для фонового обработчика.
+    -- 7. В версиях 007–009 триггер добавляет команду authorize. С версии 010 используется create.
     RETURN payment_id;
 END $$;
 
--- В этой версии ключ списания хранится в payments. Актуальная функция находится в 008.
+-- Фиксирует ответ эмулятора и проверяет бронь. При разрешённом списании сохраняет его ключ в payments.
 CREATE FUNCTION record_authorization(p_payment_id integer, p_accepted boolean) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -75,6 +76,7 @@ BEGIN
     END IF;
 END $$;
 
+-- Проверяет остаток по позиции и платежу и регистрирует обязательство один раз для каждой причины возврата.
 CREATE FUNCTION register_refund(p_item integer, p_payment integer, p_reason text, p_rate integer, p_amount numeric)
 RETURNS integer LANGUAGE plpgsql AS $$
 DECLARE
@@ -109,6 +111,7 @@ BEGIN
     RETURN refund_id;
 END $$;
 
+-- Фиксирует результат списания. При успехе выдаёт билеты или оформляет возврат за недоступные позиции.
 CREATE FUNCTION record_capture(p_payment_id integer, p_succeeded boolean) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -170,6 +173,7 @@ BEGIN
     END LOOP;
 END $$;
 
+-- Рассчитывает сумму возврата по времени до начала события. Принимая заявление, аннулирует билет и освобождает место.
 CREATE FUNCTION request_refund(p_ticket_id integer, p_user_id integer) RETURNS integer
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -225,6 +229,7 @@ BEGIN
     RETURN refund_id;
 END $$;
 
+-- Закрывает продажи и сохраняет задание на обработку броней, билетов и возвратов.
 CREATE FUNCTION cancel_event(p_event_id integer, p_user_id integer, p_reason text) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -246,6 +251,7 @@ BEGIN
     INSERT INTO event_cancellations (event_id, reason) VALUES (p_event_id, p_reason);
 END $$;
 
+-- После отмены события снимает брони, аннулирует билеты и оформляет возврат остатка по оплаченным позициям.
 CREATE FUNCTION process_cancellation(p_event_id integer) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE
     item record;

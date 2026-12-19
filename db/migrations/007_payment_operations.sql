@@ -36,7 +36,7 @@ SELECT id,
 FROM payments
 WHERE status IN ('created', 'accepted', 'voiding') AND authorization_key IS NOT NULL;
 
--- Смена статуса платежа и запись задания атомарны. В 008 тело функции обновляется.
+-- По статусу платежа завершает предыдущую команду и при необходимости создаёт authorize, capture или void.
 CREATE FUNCTION schedule_payment_operation() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE

@@ -1,4 +1,4 @@
--- Рассадка опубликованного события остаётся неизменной даже при прямой записи SQL.
+-- Разрешает правки только в черновике. Запрещает перенос зоны на другое событие и места в другую зону.
 CREATE FUNCTION guard_event_layout() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
     event_id_for_layout integer;
