@@ -31,48 +31,58 @@ Price = Annotated[Decimal, Field(ge=1, max_digits=10, decimal_places=2)]
 
 
 class Credentials(BaseModel):
-    email: Email
-    password: Password
+    email: Email = Field(description="Электронная почта пользователя")
+    password: Password = Field(description="Пароль")
 
 
 class Registration(Credentials):
-    first_name: Name
-    last_name: Name
+    first_name: Name = Field(description="Имя покупателя")
+    last_name: Name = Field(description="Фамилия покупателя")
 
 
 class DraftFields(BaseModel):
-    venue_id: int = Field(gt=0)
-    name: Name
-    description: str | None = Field(default=None, max_length=4000)
-    sales_start: AwareDatetime
-    sales_end: AwareDatetime
-    starts_at: AwareDatetime
-    ends_at: AwareDatetime
+    venue_id: int = Field(gt=0, description="ID площадки из organizer/options")
+    name: Name = Field(description="Название мероприятия")
+    description: str | None = Field(default=None, max_length=4000, description="Описание для афиши")
+    sales_start: AwareDatetime = Field(description="Открытие продаж с часовым поясом")
+    sales_end: AwareDatetime = Field(description="Закрытие продаж с часовым поясом")
+    starts_at: AwareDatetime = Field(description="Начало мероприятия с часовым поясом")
+    ends_at: AwareDatetime = Field(description="Окончание мероприятия с часовым поясом")
 
 
 class Draft(DraftFields):
-    organizer_id: int = Field(gt=0)
+    organizer_id: int = Field(gt=0, description="ID организации текущего пользователя")
 
 
-def check_event_dates(draft: DraftFields) -> None:
+def check_event_dates(
+    draft: DraftFields,
+) -> None:
     if not draft.sales_start < draft.sales_end <= draft.starts_at < draft.ends_at:
         raise HTTPException(422, "Проверьте порядок дат продажи и мероприятия")
 
 
 class Booking(BaseModel):
-    seat_ids: list[Annotated[int, Field(gt=0)]] = Field(min_length=1, max_length=20)
-    promo_code: str | None = Field(default=None, max_length=20)
+    seat_ids: list[Annotated[int, Field(gt=0)]] = Field(
+        min_length=1, max_length=20, description="Идентификаторы event_seat_id"
+    )
+    promo_code: str | None = Field(default=None, max_length=20, description="Необязательный код скидки")
 
 
 class ZonePrice(BaseModel):
-    price: Price
+    price: Price = Field(description="Цена одного места в рублях, не менее 1 ₽")
 
 
 class Cancellation(BaseModel):
-    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)] = Field(
+        description="Причина отмены мероприятия"
+    )
 
 
-async def background_jobs(pool: ConnectionPool, payment_url: str | None, checkout: TestCheckout | None) -> None:
+async def background_jobs(
+    pool: ConnectionPool,
+    payment_url: str | None,
+    checkout: TestCheckout | None,
+) -> None:
     while True:
         try:
             await asyncio.to_thread(money.process_jobs, pool, payment_url, checkout)
@@ -82,7 +92,9 @@ async def background_jobs(pool: ConnectionPool, payment_url: str | None, checkou
 
 
 @asynccontextmanager
-async def lifespan(application: FastAPI):
+async def lifespan(
+    application: FastAPI,
+):
     secret = os.environ["COURSEWORK_TOKEN_SECRET"]
     if len(secret.encode()) < 32:
         raise RuntimeError("COURSEWORK_TOKEN_SECRET должен содержать минимум 32 байта")
@@ -108,14 +120,20 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
 @contextmanager
-def database(request: Request, actor: int | None = None):
+def database(
+    request: Request,
+    actor: int | None = None,
+):
     with request.app.state.pool.connection() as conn:
         if actor is not None:
             conn.execute("SELECT set_config('app.actor_id', %s, true)", (str(actor),))
         yield conn
 
 
-def current_user(request: Request, header: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> int:
+def current_user(
+    request: Request,
+    header: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> int:
     if header:
         try:
             return auth.token_user(header.credentials, request.app.state.secret)
@@ -128,7 +146,10 @@ User = Annotated[int, Depends(current_user)]
 
 
 @app.exception_handler(psycopg.Error)
-async def database_error(request: Request, error: psycopg.Error):
+async def database_error(
+    request: Request,
+    error: psycopg.Error,
+):
     if error.diag.constraint_name == "uq_occupied_event_seat":
         return JSONResponse({"detail": "Одно из выбранных мест уже занято"}, status_code=409)
     if error.sqlstate in {"23505", "23514", "23503", "P0002", "40P01", "40001"}:
@@ -145,15 +166,35 @@ def index():
     return FileResponse(static_dir / "index.html")
 
 
-@app.get("/health")
-def health(request: Request):
+@app.get(
+    "/health",
+    tags=["Служебные"],
+    summary="Проверить подключение к БД",
+    response_description="Состояние сервиса",
+)
+def health(
+    request: Request,
+):
+    """Проверяет доступность PostgreSQL через пул соединений."""
+
     with database(request) as conn:
         conn.execute("SELECT 1")
     return {"status": "ok"}
 
 
-@app.post("/api/auth/register", status_code=201)
-def register(request: Request, registration: Registration):
+@app.post(
+    "/api/auth/register",
+    status_code=201,
+    tags=["Аутентификация"],
+    summary="Зарегистрировать пользователя",
+    response_description="JWT-токен нового пользователя",
+)
+def register(
+    request: Request,
+    registration: Registration,
+):
+    """Создаёт учётную запись и выдаёт JWT. Занятый email возвращает 409."""
+
     hashed = auth.password_hash(registration.password)
     with database(request) as conn:
         user = conn.execute(
@@ -169,8 +210,18 @@ def register(request: Request, registration: Registration):
     return {"access_token": auth.issue_token(user["id"], request.app.state.secret), "token_type": "bearer"}
 
 
-@app.post("/api/auth/login")
-def login(request: Request, credentials: Credentials):
+@app.post(
+    "/api/auth/login",
+    tags=["Аутентификация"],
+    summary="Войти в систему",
+    response_description="JWT-токен пользователя",
+)
+def login(
+    request: Request,
+    credentials: Credentials,
+):
+    """Проверяет email и пароль. Срок действия JWT — два часа."""
+
     with database(request) as conn:
         user = conn.execute("SELECT id, password_hash FROM users WHERE lower(email) = %s", (credentials.email,)).fetchone()
     if not user or not user["password_hash"] or not auth.password_matches(credentials.password, user["password_hash"]):
@@ -178,11 +229,21 @@ def login(request: Request, credentials: Credentials):
     return {"access_token": auth.issue_token(user["id"], request.app.state.secret), "token_type": "bearer"}
 
 
-@app.get("/api/events")
-def events(request: Request, q: Annotated[str, Query(max_length=100)] = "",
-           limit: Annotated[int, Query(ge=1, le=100)] = 30,
-           offset: Annotated[int, Query(ge=0)] = 0,
-           sort: Annotated[str, Query(pattern="^(soon|late)$")] = "soon"):
+@app.get(
+    "/api/events",
+    tags=["Афиша"],
+    summary="Получить афишу",
+    response_description="Страница мероприятий",
+)
+def events(
+    request: Request,
+    q: Annotated[str, Query(max_length=100, description="Название события или площадки")] = "",
+    limit: Annotated[int, Query(ge=1, le=100, description="Размер страницы")] = 30,
+    offset: Annotated[int, Query(ge=0, description="Смещение")] = 0,
+    sort: Annotated[str, Query(pattern="^(soon|late)$", description="Порядок по дате начала")] = "soon",
+):
+    """Показывает опубликованные предстоящие события и признак открытых продаж."""
+
     escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     pattern = f"%{escaped}%"
     with database(request) as conn:
@@ -202,8 +263,18 @@ def events(request: Request, q: Annotated[str, Query(max_length=100)] = "",
         ).fetchall()
 
 
-@app.get("/api/events/{event_id}/seats")
-def event_seats(request: Request, event_id: int):
+@app.get(
+    "/api/events/{event_id}/seats",
+    tags=["Афиша"],
+    summary="Получить места мероприятия",
+    response_description="Рассадка, цены и доступность",
+)
+def event_seats(
+    request: Request,
+    event_id: int,
+):
+    """Для бронирования нужны свободные места (`available`) и открытые продажи (`sales_open`)."""
+
     with database(request) as conn:
         event = conn.execute(
             """
@@ -224,8 +295,18 @@ def event_seats(request: Request, event_id: int):
     return {**event, "seats": seats}
 
 
-@app.get("/api/organizer/options")
-def organizer_options(request: Request, user_id: User):
+@app.get(
+    "/api/organizer/options",
+    tags=["Мероприятия организатора"],
+    summary="Получить организации и площадки",
+    response_description="Доступные варианты для черновика",
+)
+def organizer_options(
+    request: Request,
+    user_id: User,
+):
+    """Список организаций ограничен членством текущего пользователя."""
+
     with database(request) as conn:
         organizers = conn.execute(
             "SELECT o.id, o.name FROM organizers o JOIN organizer_members m ON m.organizer_id = o.id WHERE m.user_id = %s ORDER BY o.name",
@@ -235,8 +316,18 @@ def organizer_options(request: Request, user_id: User):
     return {"organizers": organizers, "venues": venues}
 
 
-@app.get("/api/organizer/events")
-def organizer_events(request: Request, user_id: User):
+@app.get(
+    "/api/organizer/events",
+    tags=["Мероприятия организатора"],
+    summary="Получить свои мероприятия",
+    response_description="Список доступных мероприятий",
+)
+def organizer_events(
+    request: Request,
+    user_id: User,
+):
+    """Включает черновики, опубликованные и отменённые мероприятия организаций пользователя."""
+
     with database(request) as conn:
         return conn.execute(
             """
@@ -254,8 +345,20 @@ def organizer_events(request: Request, user_id: User):
         ).fetchall()
 
 
-@app.post("/api/organizer/events", status_code=201)
-def create_event(request: Request, user_id: User, draft: Draft):
+@app.post(
+    "/api/organizer/events",
+    status_code=201,
+    tags=["Мероприятия организатора"],
+    summary="Создать черновик",
+    response_description="ID и статус нового черновика",
+)
+def create_event(
+    request: Request,
+    user_id: User,
+    draft: Draft,
+):
+    """Создаёт черновик от имени организации, в которой состоит пользователь."""
+
     check_event_dates(draft)
     with database(request, user_id) as conn:
         member = conn.execute("SELECT 1 FROM organizer_members WHERE organizer_id = %s AND user_id = %s",
@@ -274,8 +377,19 @@ def create_event(request: Request, user_id: User, draft: Draft):
     return event
 
 
-@app.get("/api/organizer/events/{event_id}")
-def organizer_event(request: Request, user_id: User, event_id: int):
+@app.get(
+    "/api/organizer/events/{event_id}",
+    tags=["Мероприятия организатора"],
+    summary="Получить карточку мероприятия",
+    response_description="Карточка и зоны",
+)
+def organizer_event(
+    request: Request,
+    user_id: User,
+    event_id: int,
+):
+    """Карточка доступна участникам организаций мероприятия."""
+
     with database(request) as conn:
         event = conn.execute("""
             SELECT e.* FROM events e WHERE e.id = %s AND EXISTS (
@@ -289,8 +403,20 @@ def organizer_event(request: Request, user_id: User, event_id: int):
         return {**event, "zones": zones}
 
 
-@app.put("/api/organizer/events/{event_id}")
-def update_event(request: Request, user_id: User, event_id: int, draft: DraftFields):
+@app.put(
+    "/api/organizer/events/{event_id}",
+    tags=["Мероприятия организатора"],
+    summary="Изменить черновик",
+    response_description="ID и статус изменённого черновика",
+)
+def update_event(
+    request: Request,
+    user_id: User,
+    event_id: int,
+    draft: DraftFields,
+):
+    """При смене площадки удаляет прежнюю рассадку черновика."""
+
     check_event_dates(draft)
     with database(request, user_id) as conn:
         original = seating.lock_draft(conn, event_id, user_id)
@@ -304,16 +430,40 @@ def update_event(request: Request, user_id: User, event_id: int, draft: DraftFie
               draft.starts_at, draft.ends_at, event_id)).fetchone()
 
 
-@app.delete("/api/organizer/events/{event_id}")
-def delete_event(request: Request, user_id: User, event_id: int):
+@app.delete(
+    "/api/organizer/events/{event_id}",
+    tags=["Мероприятия организатора"],
+    summary="Удалить черновик",
+    response_description="Подтверждение удаления",
+)
+def delete_event(
+    request: Request,
+    user_id: User,
+    event_id: int,
+):
+    """Удаляет черновик вместе с его зонами и местами."""
+
     with database(request, user_id) as conn:
         seating.lock_draft(conn, event_id, user_id)
         conn.execute("DELETE FROM events WHERE id = %s", (event_id,))
     return {"deleted": True}
 
 
-@app.put("/api/organizer/events/{event_id}/zones/{zone_id}/price")
-def update_zone_price(request: Request, user_id: User, event_id: int, zone_id: int, price: ZonePrice):
+@app.put(
+    "/api/organizer/events/{event_id}/zones/{zone_id}/price",
+    tags=["Мероприятия организатора"],
+    summary="Назначить цену зоны",
+    response_description="ID, название и новая цена зоны",
+)
+def update_zone_price(
+    request: Request,
+    user_id: User,
+    event_id: int,
+    zone_id: int,
+    price: ZonePrice,
+):
+    """Цена действует для всех мест зоны. Изменение доступно до публикации."""
+
     with database(request, user_id) as conn:
         seating.lock_draft(conn, event_id, user_id)
         zone = conn.execute("UPDATE event_zones SET price = %s WHERE event_id = %s AND id = %s RETURNING id, name, price",
@@ -323,9 +473,21 @@ def update_zone_price(request: Request, user_id: User, event_id: int, zone_id: i
         return zone
 
 
-@app.post("/api/organizer/events/{event_id}/seats/import")
-def import_event_seats(request: Request, user_id: User, event_id: int,
-                       csv_file: Annotated[UploadFile, File()], price: Annotated[Price, Form()]):
+@app.post(
+    "/api/organizer/events/{event_id}/seats/import",
+    tags=["Мероприятия организатора"],
+    summary="Импортировать места из CSV",
+    response_description="Число добавленных, существующих и отклонённых мест",
+)
+def import_event_seats(
+    request: Request,
+    user_id: User,
+    event_id: int,
+    csv_file: Annotated[UploadFile, File(description="CSV с колонками zone,row,seat")],
+    price: Annotated[Price, Form(description="Цена мест новых зон в рублях")],
+):
+    """Принимает CSV в UTF-8 до 1 МиБ. Пустое поле `row` обозначает место без ряда."""
+
     content = csv_file.file.read(1_048_577)
     if len(content) > 1_048_576:
         raise HTTPException(413, "Максимальный размер файла — 1 МиБ")
@@ -335,21 +497,48 @@ def import_event_seats(request: Request, user_id: User, event_id: int,
         return seating.import_seats(conn, event_id, places, rejected, price)
 
 
-@app.post("/api/organizer/events/{event_id}/seats/template")
-def copy_event_template(request: Request, user_id: User, event_id: int, zone_price: ZonePrice):
+@app.post(
+    "/api/organizer/events/{event_id}/seats/template",
+    tags=["Мероприятия организатора"],
+    summary="Скопировать рассадку площадки",
+    response_description="Результат копирования мест",
+)
+def copy_event_template(
+    request: Request,
+    user_id: User,
+    event_id: int,
+    zone_price: ZonePrice,
+):
+    """Создаёт независимую копию рассадки. Цена применяется к новым зонам."""
+
     with database(request, user_id) as conn:
         draft = seating.lock_draft(conn, event_id, user_id)
         return seating.copy_template(conn, draft, zone_price.price)
 
 
-@app.post("/api/organizer/events/{event_id}/publish")
-def publish(request: Request, user_id: User, event_id: int):
+@app.post(
+    "/api/organizer/events/{event_id}/publish",
+    tags=["Мероприятия организатора"],
+    summary="Опубликовать мероприятие",
+    response_description="ID и статус published",
+)
+def publish(
+    request: Request,
+    user_id: User,
+    event_id: int,
+):
+    """Проверяет рассадку и отсутствие пересечений в расписании площадки."""
+
     with database(request, user_id) as conn:
         conn.execute("SELECT publish_event(%s, %s)", (event_id, user_id))
     return {"id": event_id, "status": "published"}
 
 
-def get_order(conn: psycopg.Connection, user_id: int, order_id: int) -> dict:
+def get_order(
+    conn: psycopg.Connection,
+    user_id: int,
+    order_id: int,
+) -> dict:
     order = conn.execute(
         "SELECT id, status, created_at, held_until FROM orders WHERE id = %s AND user_id = %s",
         (order_id, user_id),
@@ -383,17 +572,40 @@ def get_order(conn: psycopg.Connection, user_id: int, order_id: int) -> dict:
             "payment": payment, "refunds": refunds}
 
 
-@app.post("/api/orders", status_code=201)
-def book(request: Request, user_id: User, booking: Booking):
+@app.post(
+    "/api/orders",
+    status_code=201,
+    tags=["Заказы и билеты"],
+    summary="Забронировать места",
+    response_description="Созданный заказ и его позиции",
+)
+def book(
+    request: Request,
+    user_id: User,
+    booking: Booking,
+):
+    """Бронирует все выбранные места на 15 минут. Если хотя бы одно занято, возвращает 409."""
+
     with database(request, user_id) as conn:
         order_id = conn.execute("SELECT book_order(%s, %s, %s) AS id",
                                 (user_id, booking.seat_ids, booking.promo_code)).fetchone()["id"]
         return get_order(conn, user_id, order_id)
 
 
-@app.get("/api/orders")
-def orders(request: Request, user_id: User, limit: Annotated[int, Query(ge=1, le=100)] = 20,
-           before_id: Annotated[int | None, Query(gt=0)] = None):
+@app.get(
+    "/api/orders",
+    tags=["Заказы и билеты"],
+    summary="Получить историю заказов",
+    response_description="Страница заказов текущего пользователя",
+)
+def orders(
+    request: Request,
+    user_id: User,
+    limit: Annotated[int, Query(ge=1, le=100, description="Размер страницы")] = 20,
+    before_id: Annotated[int | None, Query(gt=0, description="Получить заказы с меньшим ID")] = None,
+):
+    """Заказы отсортированы по убыванию ID. Курсор следующей страницы — последний ID."""
+
     with database(request) as conn:
         if before_id is None:
             return conn.execute("SELECT id, status, created_at FROM orders WHERE user_id = %s ORDER BY id DESC LIMIT %s",
@@ -402,19 +614,37 @@ def orders(request: Request, user_id: User, limit: Annotated[int, Query(ge=1, le
                             (user_id, before_id, limit)).fetchall()
 
 
-@app.get("/api/orders/{order_id}")
-def order(request: Request, user_id: User, order_id: int):
-    """Для своего заказа проверьте payment.status. При pending откройте payment.confirmation_url.
-    После возврата из ЮKassa запросите заказ ещё раз. При paid билеты находятся в positions."""
+@app.get(
+    "/api/orders/{order_id}",
+    tags=["Заказы и билеты"],
+    summary="Получить состояние заказа",
+    response_description="Заказ, сумма, позиции, последний платёж и возвраты",
+)
+def order(
+    request: Request,
+    user_id: User,
+    order_id: int,
+):
+    """Во время оплаты возвращает `payment.confirmation_url`, после выдачи — коды билетов."""
 
     with database(request) as conn:
         return get_order(conn, user_id, order_id)
 
 
-@app.post("/api/orders/{order_id}/pay", status_code=202)
-def pay(request: Request, user_id: User, order_id: int):
-    """Поставить создание платежа в очередь. Ответ 202 содержит локальный payment_id.
-    Ссылка тестового магазина появится в GET /api/orders/{order_id}."""
+@app.post(
+    "/api/orders/{order_id}/pay",
+    status_code=202,
+    tags=["Заказы и билеты"],
+    summary="Начать оплату заказа",
+    response_description="ID попытки оплаты",
+)
+def pay(
+    request: Request,
+    user_id: User,
+    order_id: int,
+):
+    """Регистрирует попытку оплаты. Ссылка появится в `GET /api/orders/{order_id}`."""
+
     checkout = request.app.state.checkout
     if not checkout and not request.app.state.payment_url:
         raise HTTPException(503, "Платёжный провайдер недоступен")
@@ -426,22 +656,56 @@ def pay(request: Request, user_id: User, order_id: int):
         ).fetchone()
 
 
-@app.post("/api/tickets/{ticket_id}/refund", status_code=202)
-def refund(request: Request, user_id: User, ticket_id: int):
+@app.post(
+    "/api/tickets/{ticket_id}/refund",
+    status_code=202,
+    tags=["Заказы и билеты"],
+    summary="Сдать билет",
+    response_description="ID, сумма, причина и статус обязательства",
+)
+def refund(
+    request: Request,
+    user_id: User,
+    ticket_id: int,
+):
+    """Аннулирует билет и регистрирует возврат. Заявления принимаются от 72 часов до начала."""
+
     with database(request, user_id) as conn:
         refund_id = conn.execute("SELECT request_refund(%s, %s) AS id", (ticket_id, user_id)).fetchone()["id"]
         return conn.execute("SELECT id, amount, reason, status FROM refunds WHERE id = %s", (refund_id,)).fetchone()
 
 
-@app.post("/api/organizer/events/{event_id}/cancel")
-def cancel(request: Request, user_id: User, event_id: int, cancellation: Cancellation):
+@app.post(
+    "/api/organizer/events/{event_id}/cancel",
+    tags=["Мероприятия организатора"],
+    summary="Отменить мероприятие",
+    response_description="ID и статус cancelled",
+)
+def cancel(
+    request: Request,
+    user_id: User,
+    event_id: int,
+    cancellation: Cancellation,
+):
+    """Закрывает продажи и ставит в очередь обработку броней, билетов и возвратов."""
+
     with database(request, user_id) as conn:
         conn.execute("SELECT cancel_event(%s, %s, %s)", (event_id, user_id, cancellation.reason))
     return {"id": event_id, "status": "cancelled"}
 
 
-@app.get("/api/organizer/revenue")
-def revenue(request: Request, user_id: User):
+@app.get(
+    "/api/organizer/revenue",
+    tags=["Отчётность"],
+    summary="Получить выручку по мероприятиям",
+    response_description="Списания, подтверждённые возвраты и чистая выручка",
+)
+def revenue(
+    request: Request,
+    user_id: User,
+):
+    """Чистая выручка равна сумме списаний за вычетом подтверждённых возвратов."""
+
     with database(request) as conn:
         return conn.execute(
             """
@@ -458,16 +722,36 @@ def revenue(request: Request, user_id: User):
         ).fetchall()
 
 
-@app.get("/api/public-config")
-def public_config(request: Request):
+@app.get(
+    "/api/public-config",
+    tags=["Служебные"],
+    summary="Получить режим оплаты",
+    response_description="Режим платёжной интеграции",
+)
+def public_config(
+    request: Request,
+):
+    """Режим новых платежей — `yookassa_test` или `emulator`."""
+
     return {"payment_mode": "yookassa_test" if request.app.state.checkout else "emulator"}
 
 
-@app.get("/api/organizer/reports/{name}")
-def organizer_report(request: Request, user_id: User, name: reports.Report,
-                     event_id: Annotated[int | None, Query(gt=0)] = None,
-                     limit: Annotated[int, Query(ge=1, le=100)] = 50,
-                     offset: Annotated[int, Query(ge=0)] = 0):
+@app.get(
+    "/api/organizer/reports/{name}",
+    tags=["Отчётность"],
+    summary="Получить аналитический отчёт",
+    response_description="Страница строк выбранного отчёта",
+)
+def organizer_report(
+    request: Request,
+    user_id: User,
+    name: reports.Report,
+    event_id: Annotated[int | None, Query(gt=0, description="Фильтр по ID мероприятия")] = None,
+    limit: Annotated[int, Query(ge=1, le=100, description="Размер страницы")] = 50,
+    offset: Annotated[int, Query(ge=0, description="Смещение")] = 0,
+):
+    """Отчёт `monthly_turnover` формируется по организации без фильтра `event_id`."""
+
     if name == "monthly_turnover" and event_id is not None:
         raise HTTPException(422, "Выберите отчёт по одному мероприятию или уберите фильтр события")
     with database(request) as conn:

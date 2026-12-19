@@ -37,13 +37,22 @@ def connection():
     return conn
 
 
-@app.get("/health")
+@app.get("/health", summary="Проверить доступность эмулятора")
 def health():
     return {"status": "ok"}
 
 
-@app.post("/operations")
-def operate(operation: Operation, key: Annotated[uuid.UUID, Header(alias="Idempotence-Key")]):
+@app.post(
+    "/operations",
+    summary="Выполнить тестовую денежную операцию",
+    response_description="ID операции и результат",
+)
+def operate(
+    operation: Operation,
+    key: Annotated[uuid.UUID, Header(alias="Idempotence-Key", description="UUID команды")],
+):
+    """Повтор с тем же ключом и параметрами возвращает сохранённый результат."""
+
     cents = int(operation.amount * 100)
     action, payment_id = operation.action, operation.payment_id
     with closing(connection()) as db, db:
